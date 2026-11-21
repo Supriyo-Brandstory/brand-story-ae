@@ -21,7 +21,7 @@ Route::get('/social-media-marketing-agency-in-dubai', 'FrontendController@social
 // Route::get('/digital-marketing-strategy-dubai', 'FrontendController@digitalMarketingStrategyDubai', 'digitalmarketingstrategydubai');
 Route::get('/customlayout-1', 'FrontendController@customlayout_1', 'customlayout_1');
 Route::get('/customlayout-2', 'FrontendController@customlayout_2', 'customlayout_2');
-
+Route::get('/ecommerce-new', 'FrontendController@ecommerce2', 'ecommerce2');
 
 Route::get('/seo-services-in-dubai', 'FrontendController@seoServicesDubai', 'seoservicesdubai');
 // Route::get('/seo-services-company-in-dubai', 'FrontendController@seoServicesCompanyDubai', 'seoservicescompanydubai');

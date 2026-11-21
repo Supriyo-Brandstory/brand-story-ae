@@ -3997,4 +3997,8 @@ class FrontendController extends Controller
         ];
         return $this->view('tools/influencer-showcase', ['meta' => $meta]);
     }
+    public function ecommerce2()
+    {
+        return $this->view('ecommerce');
+    }
 }
