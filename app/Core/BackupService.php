@@ -110,8 +110,12 @@ class BackupService
             $stmt = $this->db->prepare("INSERT INTO backups (filename, status) VALUES (?, 'success')");
             $stmt->execute([$filename]);
 
-            // 4. Send Email
-            $this->sendBackupEmail($zipPath, $filename);
+            // 4. Send Email (non-fatal if email fails)
+            try {
+                $this->sendBackupEmail($zipPath, $filename);
+            } catch (Exception $mailEx) {
+                error_log("Backup created successfully but email sending failed: " . $mailEx->getMessage());
+            }
 
             // Cleanup temp SQL
             if (file_exists($sqlPath)) unlink($sqlPath);

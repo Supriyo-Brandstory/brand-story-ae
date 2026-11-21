@@ -382,6 +382,9 @@ Route::group(['prefix' => '/admin'], function () {
         Route::get('/backups', 'Admin\AdminBackupController@index', 'admin.backups.index');
         Route::post('/backups/settings', 'Admin\AdminBackupController@storeSettings', 'admin.backups.settings');
         Route::get('/backups/run', 'Admin\AdminBackupController@runBackup', 'admin.backups.run');
+        Route::post('/backups/delete-all', 'Admin\AdminBackupController@deleteAll', 'admin.backups.deleteAll');
+        Route::post('/backups/bulk-delete', 'Admin\AdminBackupController@bulkDelete', 'admin.backups.bulkDelete');
+        Route::post('/backups/clean-orphans', 'Admin\AdminBackupController@cleanOrphans', 'admin.backups.cleanOrphans');
         Route::get('/backups/{id}/download', 'Admin\AdminBackupController@download', 'admin.backups.download');
         Route::get('/backups/{id}/send', 'Admin\AdminBackupController@sendEmail', 'admin.backups.send');
         Route::post('/backups/{id}/delete', 'Admin\AdminBackupController@destroy', 'admin.backups.delete');
