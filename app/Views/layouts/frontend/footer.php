@@ -162,6 +162,70 @@
 </footer>
 
 <a href="javascript:" id="return-to-top" aria-label="Return to top"><span class="upIcon"></span></a>
+<a href="https://wa.me/971522831655" target="_blank" rel="noopener noreferrer" class="bs-whatsapp-float" aria-label="Chat with us on WhatsApp (+971 52 283 1655)" title="WhatsApp: +971 52 283 1655">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="#ffffff" aria-hidden="true">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.592 4.46 1.716 6.404L3.2 28.8l6.544-1.716a12.74 12.74 0 0 0 6.26 1.636h.004c7.056 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.752-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.368h-.004a10.55 10.55 0 0 1-5.38-1.472l-.384-.228-3.884 1.02 1.036-3.788-.252-.4a10.525 10.525 0 0 1-1.616-5.628c0-5.828 4.744-10.572 10.576-10.572 2.824 0 5.476 1.1 7.472 3.096a10.502 10.502 0 0 1 3.096 7.476c0 5.832-4.744 10.568-10.66 10.568zm5.796-7.92c-.316-.16-1.876-.924-2.168-1.032-.292-.108-.504-.16-.716.16-.212.316-.82 1.032-1.004 1.244-.184.212-.368.24-.684.08-.316-.16-1.336-.492-2.544-1.572-.94-.84-1.576-1.876-1.76-2.192-.184-.316-.02-.488.14-.648.144-.144.316-.368.476-.552.16-.184.212-.316.316-.528.104-.212.052-.4-.028-.552-.08-.16-.716-1.724-.98-2.36-.256-.62-.52-.536-.716-.544-.184-.008-.396-.012-.608-.012s-.556.08-.848.4c-.292.316-1.112 1.088-1.112 2.652s1.136 3.076 1.296 3.288c.16.212 2.236 3.416 5.42 4.792.756.328 1.348.524 1.808.668.76.244 1.452.208 2 .128.612-.092 1.876-.768 2.14-1.508.264-.74.264-1.376.184-1.508-.08-.132-.292-.212-.608-.372z"/>
+  </svg>
+</a>
+<style>
+  .bs-whatsapp-float {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45), 0 0 22px rgba(37, 211, 102, 0.25);
+    z-index: 9998;
+    text-decoration: none;
+    animation: bsWhatsappPulse 2.2s ease-in-out infinite;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  @keyframes bsWhatsappPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.45);
+    }
+    50% {
+      transform: scale(1.1);
+      box-shadow: 0 12px 34px rgba(37, 211, 102, 0.6), 0 0 0 14px rgba(37, 211, 102, 0);
+    }
+  }
+
+  .bs-whatsapp-float:hover {
+    animation-play-state: paused;
+    transform: translateY(-3px) scale(1.12);
+    background-color: #20bd5a;
+    box-shadow: 0 12px 34px rgba(37, 211, 102, 0.6), 0 0 28px rgba(37, 211, 102, 0.35);
+    color: #ffffff;
+  }
+
+  .bs-whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    .bs-whatsapp-float {
+      left: 16px;
+      bottom: 76px;
+      width: 52px;
+      height: 52px;
+    }
+
+    .bs-whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+</style>
 </div><!-- Page Content End-->
 <?php
 // Default Services List - can be overwritten by passing $stickyServices to the view

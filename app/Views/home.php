@@ -172,7 +172,7 @@
     </div>
 </section>
 
- <section class="premium-partner-banner-section">
+ <!-- <section class="premium-partner-banner-section">
     <div class="container">
         <div class="partner-banner-card">
             <div class="partner-banner-content">
@@ -203,7 +203,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
 
 <section class="premium-cs-section">
     <div class="container">
@@ -1711,7 +1711,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<section class="premium-adspend-banner-section">
+<!-- <section class="premium-adspend-banner-section">
     <div class="container">
         <div class="adspend-banner-card">
             <div class="adspend-banner-overlay"></div>
@@ -1732,7 +1732,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-</section>
+</section> -->
 
 
 <section class="premium-social-feed-section">
@@ -2291,28 +2291,6 @@ include __DIR__ . '/component/client_reviews.php';
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-headingsix1-6">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapsesix1-6" aria-expanded="false"
-                                    aria-controls="flush-collapsesix1-6">
-                                    Is digital marketing effective for businesses in Dubai?
-                                </button>
-                            </h4>
-                            <div id="flush-collapsesix1-6" class="accordion-collapse collapse"
-                                aria-labelledby="flush-headingsix1-6" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-2">Dubai is one of the best places to implement
-                                        digital marketing strategies. The emirate of Dubai has the highest internet
-                                        penetration in the UAE, and business owners can reach millions of people looking
-                                        for information about their services and products.</p>
-                                    <p class="fs-20 text-white mb-0">With a tech-savvy population, a booming e-commerce
-                                        scene, and high mobile usage, digital marketing helps brands in Dubai build
-                                        strong online visibility, drive targeted traffic, and stay competitive in a
-                                        fast-paced market.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
                             <h4 class="accordion-header" id="flush-headingseven1-7">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#flush-collapseseven1-7" aria-expanded="false"
@@ -2349,6 +2327,177 @@ include __DIR__ . '/component/client_reviews.php';
                                         consulting to help businesses define their unique positioning, create a
                                         consistent brand voice, and develop impactful go-to-market strategies that drive
                                         long-term growth.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-9">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-9" aria-expanded="false"
+                                    aria-controls="flush-collapse1-9">
+                                    Do You Provide Digital Marketing for D2C Businesses in Dubai, UAE?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-9" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-9" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">Yes. We help D2C brands in Dubai and across the UAE
+                                        sell directly to customers online. Our services include SEO, Google Ads, social
+                                        media ads, content and conversion-focused website improvements. We build the
+                                        plan around your product, your margins and your buyers. The goal is simple. We
+                                        want more qualified visitors, more orders and a lower cost for each sale.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-10">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-10" aria-expanded="false"
+                                    aria-controls="flush-collapse1-10">
+                                    Where are Most of Your Clients from?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-10" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-10" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">At BrandStory UAE, most of our clients are based in
+                                        Dubai, Abu Dhabi and the wider UAE. We also work with businesses from other
+                                        countries that want to enter the UAE market. They come to us because we know how
+                                        local buyers search, shop and decide. Our major clients are ICCA Dubai, Sharpa
+                                        Communications, TAKELEAP, HashedIn by Deloitte, Amazon Flex, CoverB, UNO
+                                        Capital, The Electronics Group.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-11">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-11" aria-expanded="false"
+                                    aria-controls="flush-collapse1-11">
+                                    How do I Know if My Digital Marketing Campaigns are Successful?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-11" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-11" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">Start with your goal. Then track the numbers that
+                                        match it. For sales, watch orders, revenue, cost per sale and return on ad
+                                        spend. For leads, watch the number of enquiries, cost per lead and how many turn
+                                        into customers. For SEO, watch organic traffic, keyword rankings and clicks from
+                                        Google. We share clear reports so you can see what is working and what needs a
+                                        fix.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-12">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-12" aria-expanded="false"
+                                    aria-controls="flush-collapse1-12">
+                                    What Digital Marketing Technique Would be The Best for My Business?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-12" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-12" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">It depends on your goal, your budget and your
+                                        market. SEO suits brands that want steady, long-term traffic. Google Ads suit
+                                        brands that need leads or sales fast. Social media ads work well for products
+                                        people like to see and share. Most brands get the best results from a mix. We
+                                        look at your business first. Then we suggest the channels that fit.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-13">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-13" aria-expanded="false"
+                                    aria-controls="flush-collapse1-13">
+                                    Will There be Instant Results?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-13" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-13" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">Not always. Paid ads can bring traffic within days.
+                                        Still, they need testing and fine-tuning to get the best return. SEO and content
+                                        take longer. Most brands see steady gains over a few months. Be wary of anyone
+                                        who promises overnight success. Good marketing builds over time.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-14">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-14" aria-expanded="false"
+                                    aria-controls="flush-collapse1-14">
+                                    What Industries Do You Serve?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-14" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-14" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">We work with businesses across many industries in
+                                        the UAE. These include real estate, healthcare and dental clinics, law firms,
+                                        e-commerce and D2C brands, and service businesses. Each industry has its own
+                                        buyers and rules. We shape the strategy to suit them.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-15">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-15" aria-expanded="false"
+                                    aria-controls="flush-collapse1-15">
+                                    Is Digital Marketing in Demand in Dubai?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-15" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-15" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">Yes. Dubai is a highly competitive and
+                                        digital-first market. Many people search, compare and buy online. Brands of
+                                        every size now compete for the same customers on Google, Instagram, TikTok and
+                                        other platforms. This is why businesses in Dubai keep investing in digital
+                                        marketing to stay visible.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-16">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-16" aria-expanded="false"
+                                    aria-controls="flush-collapse1-16">
+                                    Is it Worth Paying for Digital Marketing in Dubai?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-16" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-16" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">Yes, when it is done well. Your customers are
+                                        already online. Digital marketing puts your brand in front of them at the right
+                                        moment. Unlike many traditional channels, you can measure the results. You see
+                                        what you spend and what you earn. That makes it easier to adjust and grow.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-heading1-17">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse1-17" aria-expanded="false"
+                                    aria-controls="flush-collapse1-17">
+                                    Is it Worth Hiring a Digital Marketing Agency in Dubai?
+                                </button>
+                            </h4>
+                            <div id="flush-collapse1-17" class="accordion-collapse collapse"
+                                aria-labelledby="flush-heading1-17" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-0">For most businesses, yes. A digital marketing
+                                        agency in Dubai brings a full team under one roof. You get strategists,
+                                        writers, designers, ad specialists and SEO experts. You also save time and avoid
+                                        costly trial and error. A good agency knows the local market and tracks results
+                                        honestly. That lets you focus on running your business while we focus on
+                                        growing it.</p>
                                 </div>
                             </div>
                         </div>
@@ -2692,7 +2841,7 @@ include __DIR__ . '/component/client_reviews.php';
                     Inspired by the unity of the Arab Emirates and the heights of the Burj Khalifa, we design digital
                     transformation that elevates, inspires, and etches brands into the Skyline itself.
                 </p>
-                <h3 class="mt-4 text-white">We are a 360-Degree Digital Marketing Agency</h3>
+                <!-- <h3 class="mt-4 text-white">We are a 360-Degree Digital Marketing Agency</h3>
                 <p class="new-cta-footer-text">
                     Your audience is constantly evolving with time, shifting across social media, search engines, and
                     digital platforms. We craft targeted digital marketing campaigns and strategies that engage users,
@@ -2729,6 +2878,44 @@ include __DIR__ . '/component/client_reviews.php';
                     insights with results-focused strategies, we create campaigns that engage and convert. For us,
                     success is about conversions, brand credibility, and long-term customer loyalty. At BrandStory, we
                     don’t just market your business – we help build its digital legacy.
+                </p> -->
+
+                <h3 class="mt-4 text-white">Why Choose BrandStory as Your Digital Marketing Company in Dubai</h3>
+                <p class="new-cta-footer-text">
+                    <strong>5-Star Rated, Google Partner Certified.</strong> We hold a 5-star rating on Clutch and DesignRush, earned from real client reviews. We are also a Google Partner agency. Both show we run campaigns the right way.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>We Start With Your Revenue Target.</strong> Every plan begins with one question. What number do you want to hit? We work backwards from that figure and build the campaigns that get you there. Every channel, every budget and every report ties back to that goal.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>Built for the Dubai Market.</strong> Dubai buyers compare fast and decide faster. We know where they search, what they click and why they leave. We turn that knowledge into traffic that converts, not traffic that just looks good in a report.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>Every Dirham Is Tracked.</strong> We show you what you spend, what each channel earns and where the next dirham should go. We skip vanity metrics like likes and impressions that do not pay the bills. You get clear reports that show real leads, real sales and real returns.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>One Team, Every Channel.</strong> SEO, Google Ads, social media, content and branding sit under one roof. Your channels work together instead of competing for credit. That means a stronger message, less wasted spend and faster growth.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>Strategy Made for You.</strong> We skip the copy-paste packages. We study your product, your buyers and your rivals before we plan a single campaign. The result is a strategy that fits your brand and your market, not a template we use on every client.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>Testing Never Stops.</strong> We test ads, landing pages and keywords all the time. Winners get more budget. We cut losers fast. This keeps your cost per lead and cost per sale moving in the right direction.
+                </p>
+                <p class="new-cta-footer-text">
+                    <strong>Built for the Long Run.</strong> Quick spikes fade. Steady growth lasts. We build your SEO, content and brand so your traffic, leads and sales climb month after month, long after the first campaign ends.
+                </p>
+                <p class="new-cta-footer-text">
+                    Choose BrandStory when you want a Dubai digital marketing agency that treats your revenue as its own scorecard.
+                </p>
+
+                <h4 class="mt-4 text-white" style="font-size: 1.3rem;">Locations We Serve</h4>
+                <p class="new-cta-footer-text">
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-abu-dhabi/" class="text-white text-decoration-underline">Digital marketing Agency in Abu Dhabi</a>,
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-sharjah/" class="text-white text-decoration-underline">Digital Marketing Agency in Sharjah</a>,
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-sharjah/" class="text-white text-decoration-underline">Digital Marketing Agency in Ajman</a>,
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-fujairah/" class="text-white text-decoration-underline">Digital Marketing Agency in Fujairah</a>,
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-ras-al-khaimah/" class="text-white text-decoration-underline">Digital Marketing Agency in Ras Al Khaimah</a>
                 </p>
             </div>
 
