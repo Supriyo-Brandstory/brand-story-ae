@@ -5,8 +5,7 @@
             style="background-image: url('<?= base_url('assets/images/email/banner02.webp') ?>');">
             <div class="container">
                 <div class="premium-slide-content">
-                    <h1 class="premium-slide-title">The Best <span class="premium-purple-highlight">Digital
-                            Marketing <br>Agency</span> in Dubai, UAE</h1>
+                    <h1 class="premium-slide-title">Top-rated Digital Marketing <span class="premium-purple-highlight">Consulting Agency</span> in Dubai</h1>
                     <p class="premium-slide-subtitle">We are a trusted digital marketing partner for
                         <strong>950+ Businesses</strong> in Dubai, helping brands drive scalable Digital Growth with Marketing, Creativity, and Advanced Tech.
                     </p>
@@ -29,7 +28,7 @@
             <div class="container">
                 <div class="premium-slide-content">
                     <h1 class="premium-slide-title">ROI-Focused <span
-                            class="premium-purple-highlight">Growth Marketing </span><br>for Dubai’s Premier Brands</h1>
+                            class="premium-purple-highlight">Digital Marketing </span><br>for Dubai’s Premier Brands</h1>
                     <p class="premium-slide-subtitle">Established in 2012, BrandStory provides full-funnel Digital Marketing Services in Dubai, UAE, backed by <strong>100+ Experts</strong> and deep Local Marketing Expertise.</p>
                     <div class="premium-slide-actions">
                         <a href="/case-study/" class="premium-pill-btn">
