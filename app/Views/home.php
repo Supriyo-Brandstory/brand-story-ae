@@ -1305,7 +1305,7 @@
     </div>
 </section>
 
-<section class="premium-organic-cta-section">
+<!-- <section class="premium-organic-cta-section">
     <div class="container">
         <div class="organic-cta-card">
             <div class="organic-cta-content">
@@ -1344,7 +1344,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
 
 
 <section class="tools-section">
@@ -1710,7 +1710,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- <section class="premium-adspend-banner-section">
+<section class="premium-adspend-banner-section">
     <div class="container">
         <div class="adspend-banner-card">
             <div class="adspend-banner-overlay"></div>
@@ -1731,7 +1731,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-</section> -->
+</section>
 
 
 <section class="premium-social-feed-section">
