@@ -163,7 +163,7 @@
                         <!-- <li>We keep your business requirements at the center and build strategies to reach and engage your target audiences. Whether you are a new startup or an established enterprise, our cutting-edge digital marketing services in Dubai are designed to deliver remarkable results.</li> -->
                     </ul>
                     <div class="premium-perf-action">
-                        <a href="/services/" class="premium-perf-btn">Explore Our Service</a>
+                        <a href="#premium-services-section" class="premium-perf-btn">Explore Our Service</a>
                     </div>
                 </div>
             </div>
@@ -178,16 +178,16 @@
         <div class="bs-about-header">
             <div class="bs-about-title-wrap">
                 <h2 class="bs-about-title">
-                    <span class="bs-title-line-1">A little</span>
-                    <span class="bs-title-line-2">about us<span class="bs-accent-dot">.</span></span>
+                    <span class="bs-title-line-1">About Us</span>
+                    <span class="bs-title-line-2"> BrandStory<span class="bs-accent-dot">.</span></span>
                 </h2>
             </div>
             <div class="bs-about-intro-wrap">
                 <p class="bs-about-desc">
-                    BrandStory is a full-service digital marketing agency in Dubai bringing strategy, creativity, and advanced tech together since 2012. Trusted by 950+ businesses across the UAE, our work spans established industries, emerging platforms, and scalable digital growth.
+                    Most businesses don't need more marketing. They need marketing that works. That's what BrandStory has delivered for 950+ UAE brands from our Dubai office since 2012: clear plans, standout creative and digital marketing that brings explosive growth.
                 </p>
                 <a href="/about/" class="bs-about-link">
-                    <span>More about us</span>
+                    <span>More About Us</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M7 17L17 7M17 7H8M17 7V16"/>
                     </svg>
@@ -203,7 +203,7 @@
                     <div class="bs-stat-number">2012</div>
                     <div class="bs-stat-divider"></div>
                     <div class="bs-stat-info">
-                        <div class="bs-stat-label">Founded in Dubai</div>
+                        <div class="bs-stat-label">Dubai Born, UAE Grown</div>
                         <p class="bs-stat-desc">Our office is at G5, Al Meheri Plaza, Al Khabaisi Area, Deira Dubai.</p>
                     </div>
                 </div>
@@ -213,9 +213,9 @@
                     <div class="bs-stat-divider"></div>
                     <div class="bs-stat-info">
                         <div class="bs-stat-label">
-                            <span class="bs-inline-dot"></span>Specialists, one team
+                            <span class="bs-inline-dot"></span>Specialists, One mission
                         </div>
-                        <p class="bs-stat-desc">Over 100 digital marketing, SEO, creative &amp; tech experts by the pin.</p>
+                        <p class="bs-stat-desc">100+ experts across marketing, SEO, creative & tech, under one roof.</p>
                     </div>
                 </div>
 
@@ -312,8 +312,8 @@
         <!-- Bottom Dark Certified Partners Box -->
         <div class="bs-cert-card">
             <div class="bs-cert-header">
-                <h3 class="bs-cert-title">Certified, partnered and recognised</h3>
-                <p class="bs-cert-sub">The platforms we plan, build and run our clients’ work on every day.</p>
+                <h3 class="bs-cert-title">Officially certified, proudly partnered</h3>
+                <p class="bs-cert-sub">Tested, certified and trusted by the biggest names in digital marketing.</p>
             </div>
 
             <div class="bs-cert-grid">
@@ -547,9 +547,10 @@
         <?php include __DIR__ . '/component/client_section.php' ?>
     </div>
 </section>
-<section class="premium-services-section">
+
+    <section id="premium-services-section" class="premium-services-section">
     <div class="container">
-        <h2 class="premium-services-title">Experience Our Next-Level Digital Marketing <br>Services in Dubai, UAE</h2>
+        <h2 class="premium-services-title">Explore Next-Level Digital Marketing <br>Services in Dubai, UAE</h2>
         <div class="row g-4">
             <!-- Card 1: SEO -->
             <div class="col-lg-4 col-md-6">
