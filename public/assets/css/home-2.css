@@ -8443,7 +8443,7 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
 }
 
 .bs-about-section p.bs-about-desc {
-    font-size: 15px !important;
+    font-size: 16px !important;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.72);
     margin-bottom: 14px;
@@ -8506,7 +8506,7 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
 }
 
 .bs-stat-label {
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-weight: 600;
     color: #ffffff;
     margin-bottom: 4px;
@@ -8525,7 +8525,7 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
 }
 
 .bs-about-section p.bs-stat-desc {
-    font-size: 13px !important;
+    font-size: 15px !important;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.56);
     margin: 0;
@@ -8770,7 +8770,7 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
 }
 
 .bs-about-section p.bs-cert-sub {
-    font-size: 13.5px !important;
+    font-size: 15.5px !important;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.62);
     max-width: 290px;

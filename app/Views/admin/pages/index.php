@@ -2,8 +2,11 @@
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">Pages Management</h1>
         <div class="btn-toolbar mb-2 mb-md-0 gap-2">
+            <button type="button" class="btn btn-sm btn-success" id="bulkExportBtn" style="display: none;" onclick="exportSelectedPages()">
+                <i class="bi bi-download"></i> Export Selected (<span id="selectedExportCount">0</span>)
+            </button>
             <button type="button" class="btn btn-sm btn-danger" id="bulkDeleteBtn" style="display: none;" onclick="if(confirm('Are you sure you want to delete the selected pages?')) document.getElementById('bulkDeleteForm').submit();">
-                <i class="bi bi-trash"></i> Delete Selected
+                <i class="bi bi-trash"></i> Delete Selected (<span id="selectedDeleteCount">0</span>)
             </button>
             <?php if (!empty($pages) || (isset($total) && $total > 0)): ?>
                 <form action="<?= route('admin.pages.delete_all') ?>" method="POST" class="d-inline" onsubmit="return confirm('⚠️ WARNING: Are you sure you want to delete ALL pages? This action cannot be undone and will delete every page in the database.');">
@@ -24,9 +27,10 @@
 
     <div class="card shadow-sm">
         <div class="card-header bg-white py-3">
-            <div class="row align-items-center">
-                <div class="col">
-                    <form action="<?= route('admin.pages.index') ?>" method="GET" class="d-flex align-items-center gap-2">
+            <div class="row align-items-center g-3">
+                <div class="col-md-7">
+                    <form action="<?= route('admin.pages.index') ?>" method="GET" class="d-flex align-items-center gap-2 flex-wrap">
+                        <input type="hidden" name="per_page" value="<?= (int)($perPage ?? 10) ?>">
                         <div class="input-group" style="max-width: 360px;">
                             <input type="text" name="search" class="form-control" placeholder="Search by title or slug..." value="<?= htmlspecialchars($search ?? '') ?>">
                             <button class="btn btn-primary" type="submit">
@@ -34,9 +38,22 @@
                             </button>
                         </div>
                         <?php if (!empty($search)): ?>
-                            <a href="<?= route('admin.pages.index') ?>" class="btn btn-outline-secondary">Clear</a>
+                            <a href="<?= route('admin.pages.index') ?>?per_page=<?= (int)($perPage ?? 10) ?>" class="btn btn-outline-secondary">Clear</a>
                             <span class="text-muted ms-2 small">Found <?= (int)($total ?? 0) ?> result(s) for "<strong><?= htmlspecialchars($search) ?></strong>"</span>
                         <?php endif; ?>
+                    </form>
+                </div>
+                <div class="col-md-5 d-flex justify-content-md-end">
+                    <form action="<?= route('admin.pages.index') ?>" method="GET" class="d-flex align-items-center gap-2">
+                        <?php if (!empty($search)): ?>
+                            <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
+                        <?php endif; ?>
+                        <label for="per_page_input" class="form-label mb-0 small text-muted text-nowrap fw-semibold">Show rows:</label>
+                        <div class="input-group input-group-sm" style="width: 145px;">
+                            <input type="number" id="per_page_input" name="per_page" class="form-control" min="1" max="1000" value="<?= (int)($perPage ?? 10) ?>" title="Enter number of pages to display (1 - 1000)">
+                            <button class="btn btn-outline-primary" type="submit">Apply</button>
+                        </div>
+                        <span class="small text-muted text-nowrap">of <?= (int)($total ?? 0) ?></span>
                     </form>
                 </div>
             </div>
@@ -107,6 +124,11 @@
             <form action="" method="POST" id="singleDeleteForm" style="display: none;">
                 <?= csrf_token() ?>
             </form>
+
+            <form action="<?= route('admin.pages.bulk_export') ?>" method="POST" id="bulkExportForm" style="display: none;">
+                <?= csrf_token() ?>
+                <div id="bulkExportInputs"></div>
+            </form>
         </div>
         
         <?php if (isset($totalPages) && $totalPages > 1): ?>
@@ -167,14 +189,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const selectAll = document.getElementById('selectAllPages');
     const checkboxes = document.querySelectorAll('.page-checkbox');
     const bulkDeleteBtn = document.getElementById('bulkDeleteBtn');
+    const bulkExportBtn = document.getElementById('bulkExportBtn');
+    const selectedDeleteCount = document.getElementById('selectedDeleteCount');
+    const selectedExportCount = document.getElementById('selectedExportCount');
 
-    function updateBulkDeleteButton() {
-        const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
-        if(bulkDeleteBtn) {
+    function updateBulkActionButtons() {
+        const checkedBoxes = Array.from(checkboxes).filter(cb => cb.checked);
+        const count = checkedBoxes.length;
+        const anyChecked = count > 0;
+
+        if (bulkDeleteBtn) {
             bulkDeleteBtn.style.display = anyChecked ? 'inline-block' : 'none';
         }
+        if (bulkExportBtn) {
+            bulkExportBtn.style.display = anyChecked ? 'inline-block' : 'none';
+        }
+        if (selectedDeleteCount) selectedDeleteCount.textContent = count;
+        if (selectedExportCount) selectedExportCount.textContent = count;
         
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        const allChecked = checkboxes.length > 0 && count === checkboxes.length;
         if (selectAll && checkboxes.length > 0) {
             selectAll.checked = allChecked;
             selectAll.indeterminate = anyChecked && !allChecked;
@@ -186,14 +219,34 @@ document.addEventListener('DOMContentLoaded', function() {
             checkboxes.forEach(cb => {
                 cb.checked = selectAll.checked;
             });
-            updateBulkDeleteButton();
+            updateBulkActionButtons();
         });
     }
 
     checkboxes.forEach(cb => {
-        cb.addEventListener('change', updateBulkDeleteButton);
+        cb.addEventListener('change', updateBulkActionButtons);
     });
 });
+
+function exportSelectedPages() {
+    const checkedBoxes = document.querySelectorAll('.page-checkbox:checked');
+    if (checkedBoxes.length === 0) {
+        alert('Please select at least one page to export.');
+        return;
+    }
+
+    const container = document.getElementById('bulkExportInputs');
+    container.innerHTML = '';
+    checkedBoxes.forEach(cb => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'page_ids[]';
+        input.value = cb.value;
+        container.appendChild(input);
+    });
+
+    document.getElementById('bulkExportForm').submit();
+}
 
 function deleteSinglePage(actionUrl) {
     if (confirm('Are you sure you want to delete this page?')) {

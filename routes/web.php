@@ -421,6 +421,7 @@ Route::group(['prefix' => '/admin'], function () {
         Route::get('/pages/preview', 'Admin\AdminPageController@preview', 'admin.pages.preview');
         Route::post('/pages/preview', 'Admin\AdminPageController@preview', 'admin.pages.preview');
         Route::post('/pages/bulk-delete', 'Admin\AdminPageController@bulkDestroy', 'admin.pages.bulk_destroy');
+        Route::post('/pages/bulk-export', 'Admin\AdminPageController@bulkExport', 'admin.pages.bulk_export');
         Route::post('/pages/delete-all', 'Admin\AdminPageController@deleteAll', 'admin.pages.delete_all');
         Route::get('/pages/{id}/edit', 'Admin\AdminPageController@edit', 'admin.pages.edit');
         Route::post('/pages/{id}', 'Admin\AdminPageController@update', 'admin.pages.update');

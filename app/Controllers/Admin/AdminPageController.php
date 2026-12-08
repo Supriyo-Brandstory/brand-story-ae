@@ -21,7 +21,15 @@ class AdminPageController extends AdminBaseController
         
         $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
         if ($page < 1) $page = 1;
-        $perPage = 10;
+
+        if (isset($_GET['per_page']) && $_GET['per_page'] !== '') {
+            $perPage = (int)$_GET['per_page'];
+            $perPage = max(1, min(1000, $perPage));
+            $_SESSION['admin_pages_per_page'] = $perPage;
+        } else {
+            $perPage = (int)($_SESSION['admin_pages_per_page'] ?? 10);
+            $perPage = max(1, min(1000, $perPage));
+        }
         
         $paginatedData = $pageModel->searchPages($search, $perPage, $page);
 
@@ -312,6 +320,135 @@ class AdminPageController extends AdminBaseController
         exit;
     }
 
+    public function bulkExport()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ' . route('admin.pages.index'));
+            exit;
+        }
+
+        csrf_verify();
+
+        $rawIds = $_POST['page_ids'] ?? [];
+        $ids = array_values(array_unique(array_filter(array_map('intval', is_array($rawIds) ? $rawIds : []))));
+
+        if (empty($ids)) {
+            $_SESSION['error'] = "Please select at least one page to export.";
+            header('Location: ' . route('admin.pages.index'));
+            exit;
+        }
+
+        $pageModel = new Page();
+        $seoModel = new \App\Models\Seo();
+
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $pages = $pageModel->query("SELECT * FROM pages WHERE id IN ({$placeholders}) ORDER BY id ASC", $ids);
+
+        if (empty($pages)) {
+            $_SESSION['error'] = "No matching pages found to export.";
+            header('Location: ' . route('admin.pages.index'));
+            exit;
+        }
+
+        // Load SEO metadata for selected pages
+        $pageUrls = [];
+        foreach ($pages as $p) {
+            $pageUrls[] = '/' . ltrim($p['slug'], '/');
+        }
+        $seoMap = [];
+        if (!empty($pageUrls)) {
+            $urlPlaceholders = implode(',', array_fill(0, count($pageUrls), '?'));
+            $seoRows = $seoModel->query("SELECT * FROM seo WHERE page_url IN ({$urlPlaceholders})", $pageUrls);
+            foreach ($seoRows as $seoRow) {
+                $seoMap[$seoRow['page_url']] = $seoRow;
+            }
+        }
+
+        $zipTempFile = tempnam(sys_get_temp_dir(), 'pages_export_');
+        $zip = new \ZipArchive();
+        if ($zip->open($zipTempFile, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+            $_SESSION['error'] = "Failed to create export ZIP archive.";
+            header('Location: ' . route('admin.pages.index'));
+            exit;
+        }
+
+        // Prepare CSV summary inside ZIP
+        ob_start();
+        $csvOut = fopen('php://output', 'w');
+        fwrite($csvOut, "\xEF\xBB\xBF");
+        fputcsv($csvOut, ['id', 'title', 'slug', 'template', 'custom_class', 'meta_title', 'meta_description', 'created_at'], ',', '"', "\\");
+
+        $usedFilenames = [];
+        foreach ($pages as $page) {
+            $pageUrl = '/' . ltrim($page['slug'], '/');
+            $seo = $seoMap[$pageUrl] ?? [];
+
+            $metaTitle = !empty($seo['meta_title']) ? $seo['meta_title'] : $page['title'];
+            $metaDesc = $seo['meta_description'] ?? '';
+            $otherTags = $seo['other_script_or_tag'] ?? '';
+
+            // Build HTML file compatible with Bulk Upload ZIP
+            $html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n";
+            $html .= "    <meta charset=\"UTF-8\">\n";
+            $html .= "    <title>" . htmlspecialchars($metaTitle, ENT_QUOTES, 'UTF-8') . "</title>\n";
+            $html .= "    <meta name=\"description\" content=\"" . htmlspecialchars($metaDesc, ENT_QUOTES, 'UTF-8') . "\">\n";
+            $html .= "    <meta name=\"slug\" content=\"" . htmlspecialchars($page['slug'], ENT_QUOTES, 'UTF-8') . "\">\n";
+            if (!empty($page['template'])) {
+                $html .= "    <meta name=\"template\" content=\"" . htmlspecialchars($page['template'], ENT_QUOTES, 'UTF-8') . "\">\n";
+            }
+            if (!empty($page['custom_class'])) {
+                $html .= "    <meta name=\"custom_class\" content=\"" . htmlspecialchars($page['custom_class'], ENT_QUOTES, 'UTF-8') . "\">\n";
+            }
+            if (!empty($otherTags)) {
+                $html .= "    " . trim($otherTags) . "\n";
+            }
+            $html .= "</head>\n<body>\n";
+            $html .= ($page['content'] ?? '') . "\n";
+            $html .= "</body>\n</html>";
+
+            $baseFilename = preg_replace('/[^A-Za-z0-9\-_\/]/', '-', trim($page['slug'], '/'));
+            $baseFilename = str_replace('/', '_', $baseFilename) ?: ('page-' . $page['id']);
+            $htmlFilename = $baseFilename . '.html';
+            if (isset($usedFilenames[$htmlFilename])) {
+                $htmlFilename = $baseFilename . '-' . $page['id'] . '.html';
+            }
+            $usedFilenames[$htmlFilename] = true;
+
+            $zip->addFromString($htmlFilename, $html);
+
+            fputcsv($csvOut, [
+                $page['id'],
+                $page['title'],
+                $page['slug'],
+                $page['template'],
+                $page['custom_class'] ?? '',
+                $metaTitle,
+                $metaDesc,
+                $page['created_at'] ?? ''
+            ], ',', '"', "\\");
+        }
+
+        fclose($csvOut);
+        $csvContent = ob_get_clean();
+        $zip->addFromString('pages_export.csv', $csvContent);
+        $zip->close();
+
+        while (ob_get_level()) {
+            ob_end_clean();
+        }
+
+        $downloadName = 'pages_export_' . date('Y-m-d_H-i-s') . '.zip';
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="' . $downloadName . '"');
+        header('Content-Length: ' . filesize($zipTempFile));
+        header('Pragma: no-cache');
+        header('Expires: 0');
+
+        readfile($zipTempFile);
+        @unlink($zipTempFile);
+        exit;
+    }
+
     public function deleteAll()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -344,6 +481,8 @@ class AdminPageController extends AdminBaseController
         header('Location: ' . route('admin.pages.index'));
         exit;
     }
+
+
 
     public function preview()
     {
@@ -722,6 +861,8 @@ class AdminPageController extends AdminBaseController
         header('Location: ' . route('admin.pages.index'));
         exit;
     }
+
+
 
     public function getTemplateContent()
     {
