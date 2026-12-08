@@ -26,17 +26,12 @@ class AdminBlogController extends AdminBaseController
     {
         $this->requireAdminAuth(); 
 
-        $search = $_GET['search'] ?? '';
+        $search = trim($_GET['search'] ?? '');
         $perPage = 10;
         $currentPage = (int)($_GET['page'] ?? 1);
         if ($currentPage < 1) $currentPage = 1;
 
-        $where = [];
-        if (!empty($search)) {
-            $where['title'] = '%' . $search . '%';
-        }
-
-        $paginationData = $this->blogModel->paginate($perPage, $currentPage, $where);
+        $paginationData = $this->blogModel->searchBlogs($search, $perPage, $currentPage);
         $blogs = $paginationData['data'];
 
         $blogCategories = $this->blogCategoryModel->findAll();

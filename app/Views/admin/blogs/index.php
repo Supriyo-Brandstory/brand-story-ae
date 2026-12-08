@@ -50,7 +50,7 @@
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
                         <input type="text" name="search" class="form-control border-start-0" 
-                               placeholder="Search blog title..." 
+                               placeholder="Search by blog title or slug..." 
                                value="<?= htmlspecialchars($search ?? '') ?>">
                         <?php if (!empty($search)): ?>
                             <a href="<?= route('admin.blogs_admin.index') ?>" class="btn btn-outline-secondary">Clear</a>

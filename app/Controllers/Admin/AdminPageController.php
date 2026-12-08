@@ -620,6 +620,10 @@ class AdminPageController extends AdminBaseController
         }
 
         $zipFile = $_FILES['zip_file']['tmp_name'];
+        $updateMode = $_POST['update_mode'] ?? 'update_existing';
+        if (!in_array($updateMode, ['update_existing', 'create_new_slug', 'skip_existing'], true)) {
+            $updateMode = 'update_existing';
+        }
         $zip = new \ZipArchive();
         
         if ($zip->open($zipFile) !== true) {
@@ -680,7 +684,9 @@ class AdminPageController extends AdminBaseController
         }
 
         $pageModel = new Page();
-        $processedCount = 0;
+        $createdCount = 0;
+        $updatedCount = 0;
+        $skippedCount = 0;
         $createdSlugs = [];
         
         // Scan the extracted directory for HTML files
@@ -803,13 +809,41 @@ class AdminPageController extends AdminBaseController
                     $filename = $file->getBasename('.htm');
                 }
                 $title = !empty($metaTitle) ? $metaTitle : ucwords(str_replace('-', ' ', $filename));
-                $slug = $this->generateUniqueSlug($filename);
+
+                // Check for <meta name="slug"> or fallback to filename
+                $customSlug = '';
+                if (preg_match('/<meta\s+[^>]*name=["\']slug["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $slugM)) {
+                    $customSlug = trim($slugM[1]);
+                }
+                $rawSlug = !empty($customSlug) ? $customSlug : $filename;
+                $slugCandidate = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $rawSlug), '-'));
+                if (empty($slugCandidate)) {
+                    $slugCandidate = 'page-' . time();
+                }
 
                 // Final safety cleaning for DB insertion
                 $title = iconv('UTF-8', 'UTF-8//IGNORE', $title);
                 $finalContent = iconv('UTF-8', 'UTF-8//IGNORE', $finalContent);
                 $finalContent = str_replace("\0", '', $finalContent);
-                
+
+                $existing = $pageModel->query("SELECT id, slug FROM pages WHERE slug = ? LIMIT 1", [$slugCandidate]);
+                $isUpdating = false;
+                $slug = $slugCandidate;
+
+                if (!empty($existing)) {
+                    if ($updateMode === 'skip_existing') {
+                        $skippedCount++;
+                        continue;
+                    } elseif ($updateMode === 'create_new_slug') {
+                        $slug = $this->generateUniqueSlug($slugCandidate);
+                    } else { // 'update_existing'
+                        $isUpdating = true;
+                        $slug = $existing[0]['slug'];
+                    }
+                } else {
+                    $slug = $this->generateUniqueSlug($slugCandidate);
+                }
+
                 $data = [
                     'title' => $title,
                     'slug' => $slug,
@@ -817,10 +851,17 @@ class AdminPageController extends AdminBaseController
                     'content' => $finalContent,
                     'custom_class' => ''
                 ];
-                
+                if ($isUpdating) {
+                    $data['id'] = (int)$existing[0]['id'];
+                }
+
                 try {
                     if ($pageModel->save($data)) {
-                        $processedCount++;
+                        if ($isUpdating) {
+                            $updatedCount++;
+                        } else {
+                            $createdCount++;
+                        }
                         $createdSlugs[] = $slug;
 
                         // Automatically save SEO metadata & Canonical in seo table
@@ -857,7 +898,7 @@ class AdminPageController extends AdminBaseController
         // Cleanup
         exec("rm -rf " . escapeshellarg($extractPath));
 
-        $_SESSION['success'] = "Successfully processed and created {$processedCount} pages from ZIP, and updated Sitemap.";
+        $_SESSION['success'] = "Bulk page upload complete. Created: {$createdCount} | Updated: {$updatedCount} | Skipped: {$skippedCount} (Sitemap updated).";
         header('Location: ' . route('admin.pages.index'));
         exit;
     }

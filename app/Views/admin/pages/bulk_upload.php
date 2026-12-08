@@ -29,6 +29,31 @@
                             <div class="form-text">Ensure the ZIP file contains `.html` files. Images and assets should be in folders within the ZIP. Processing may take a few moments.</div>
                         </div>
 
+                        <!-- Duplicate Handling Mode -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark">If Page Slug Already Exists</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="update_mode" id="mode_update" value="update_existing" checked>
+                                    <label class="form-check-label" for="mode_update">
+                                        <strong>Update existing page</strong> (Overwrites content and SEO for existing slugs)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="update_mode" id="mode_new" value="create_new_slug">
+                                    <label class="form-check-label" for="mode_new">
+                                        <strong>Create new with numeric suffix</strong> (e.g. <code>my-page-slug-1</code>)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="update_mode" id="mode_skip" value="skip_existing">
+                                    <label class="form-check-label" for="mode_skip">
+                                        <strong>Skip existing</strong> (Leave existing page untouched)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
                                 <span class="normal-state"><i class="bi bi-cloud-upload"></i> Upload & Process</span>
