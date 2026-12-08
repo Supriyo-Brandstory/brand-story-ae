@@ -171,6 +171,7 @@
     </div>
 </section>
 
+
  <!-- <section class="premium-partner-banner-section">
     <div class="container">
         <div class="partner-banner-card">
@@ -202,7 +203,8 @@
             </div>
         </div>
     </div>
-</section> -->
+</section>
+ -->
 
 <section class="premium-cs-section">
     <div class="container">
@@ -375,6 +377,7 @@
         </div>
     </div>
 </section>
+
 <section class="new-client-section">
     <div class="container">
         <h2 class="text-left mb-5 text-white">Trusted by 1000+ Visionary Businesses</h2>
@@ -736,6 +739,7 @@
     </div>
 </section>
 
+
 <div class="strategy-scroll-outer" id="strategyScrollOuter">
     <div class="strategy-scroll-sticky">
         <section class="premium-strategy-section">
@@ -989,6 +993,7 @@
         </div>
     </div>
 </section>
+
 
 <!-- 
 <section class="home-dummy-showcase-sec">
@@ -1305,6 +1310,7 @@
     </div>
 </section>
 
+
 <!-- <section class="premium-organic-cta-section">
     <div class="container">
         <div class="organic-cta-card">
@@ -1344,7 +1350,8 @@
             </div>
         </div>
     </div>
-</section> -->
+</section>
+ -->
 
 
 <section class="tools-section">
@@ -1472,6 +1479,7 @@
     </div>
 </section>
 
+
 <section class="premium-badges-section">
     <div class="container">
         <div class="premium-badges-grid">
@@ -1496,6 +1504,7 @@
         </div>
     </div>
 </section>
+
 
 <section class="platform-partnerships-section">
     <div class="container">
@@ -1677,6 +1686,7 @@
     </div>
 </section>
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const tabItems = document.querySelectorAll('.platform-tab-item');
@@ -1732,6 +1742,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
+
 
 
 <section class="premium-social-feed-section">
@@ -1837,6 +1848,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
+
 
 <!--<section class="agency-comparison-section">
     <div class="container">
@@ -2040,7 +2052,8 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-</section>-->
+</section>
+-->
 <?php
 $reviewSection = [
     'title' =>  "What Our Clients Say About BrandStory",
@@ -2105,6 +2118,7 @@ include __DIR__ . '/component/client_reviews.php';
     </div>
 </section>
 
+
 <!-- Dubai Office Contact Bar -->
 <section class="dm-dubai-office-bar">
     <div class="container">
@@ -2126,6 +2140,7 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
 <?php 
   $category = 'Digital Marketing';
   $padding= 'sp-50';
@@ -2816,6 +2831,7 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
 <!-- Blog Carousel Section -->
 
 
@@ -2940,6 +2956,679 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
+<!-- A Little About Us Section (Dark Theme) -->
+<section class="bs-about-section">
+    <div class="bs-about-glow" aria-hidden="true"></div>
+    <div class="container position-relative" style="z-index: 2;">
+        <!-- Top Header Row -->
+        <div class="bs-about-header">
+            <div class="bs-about-title-wrap">
+                <h2 class="bs-about-title">
+                    <span class="bs-title-line-1">A little</span>
+                    <span class="bs-title-line-2">about us<span class="bs-accent-dot">.</span></span>
+                </h2>
+            </div>
+            <div class="bs-about-intro-wrap">
+                <p class="bs-about-desc">
+                    BrandStory is a full-service digital marketing agency in Dubai bringing strategy, creativity, and advanced tech together since 2012. Trusted by 950+ businesses across the UAE, our work spans established industries, emerging platforms, and scalable digital growth.
+                </p>
+                <a href="/about/" class="bs-about-link">
+                    <span>More about us</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Middle Dotted Dubai Map + Stats -->
+        <div class="bs-about-map-stage">
+            <!-- Left Stats Column -->
+            <div class="bs-about-stats-col">
+                <div class="bs-stat-block">
+                    <div class="bs-stat-number">2012</div>
+                    <div class="bs-stat-divider"></div>
+                    <div class="bs-stat-label">Founded in Dubai</div>
+                    <p class="bs-stat-desc">Our office is at G5, Al Meheri Plaza, Al Khabaisi Area, Deira Dubai.</p>
+                </div>
+
+                <div class="bs-stat-block">
+                    <div class="bs-stat-number">100<span class="bs-accent-plus">+</span></div>
+                    <div class="bs-stat-divider"></div>
+                    <div class="bs-stat-label">
+                        <span class="bs-inline-dot"></span>Specialists, one team
+                    </div>
+                    <p class="bs-stat-desc">Over 100 digital marketing, SEO, creative &amp; tech experts by the pin.</p>
+                </div>
+            </div>
+
+            <!-- Dotted Dubai Coastline Map (SVG + JS dot matrix) -->
+            <div class="bs-map-visual-wrap" aria-hidden="true">
+                <svg class="bs-dubai-map-svg" id="bsDubaiDotMap" viewBox="0 0 920 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#855BFF" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#855BFF" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Soft purple glow behind Deira pin -->
+                    <circle cx="605" cy="145" r="78" fill="url(#bsPinHalo)"/>
+
+                    <!-- Leader lines from stats to Deira pin (605, 145) -->
+                    <polyline points="16,105 420,105 596,143" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 2" fill="none" class="bs-leader-line"/>
+                    <polyline points="16,278 380,278 596,149" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 2" fill="none" class="bs-leader-line"/>
+
+                    <!-- Dot matrix container populated by script -->
+                    <g id="bsMapDotsLayer"></g>
+
+                    <!-- Geographic Labels -->
+                    <text x="565" y="34" fill="rgba(255,255,255,0.45)" font-size="11" font-weight="500" letter-spacing="0.4">Deira Islands</text>
+                    <text x="278" y="348" fill="rgba(255,255,255,0.45)" font-size="11" font-weight="500" letter-spacing="0.4">Palm Jumeirah</text>
+                    <text x="155" y="390" fill="rgba(255,255,255,0.32)" font-size="11" font-style="italic" letter-spacing="0.5">Arabian Gulf</text>
+
+                    <!-- Office Pin Pill -->
+                    <g transform="translate(605, 145)">
+                        <circle cx="0" cy="0" r="12" fill="rgba(133, 91, 255, 0.28)"/>
+                        <circle cx="0" cy="0" r="5" fill="#855BFF" stroke="#ffffff" stroke-width="1.5"/>
+                        <g transform="translate(15, -13)">
+                            <rect x="0" y="0" width="116" height="26" rx="13" fill="#18181f" stroke="rgba(133,91,255,0.6)" stroke-width="1"/>
+                            <text x="58" y="16.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Floating Dark Glass UAE Card -->
+                <div class="bs-uae-card">
+                    <div class="bs-uae-card-top">
+                        <span class="bs-uae-code">UAE</span>
+                        <span class="bs-uae-flag" aria-label="UAE Flag">
+                            <span class="bs-flag-pole">
+                                <span class="bs-flag-finial"></span>
+                            </span>
+                            <span class="bs-flag-cloth" aria-hidden="true">
+                                <span class="bs-flag-strip bs-strip-red" style="--i:0;"></span>
+                                <span class="bs-flag-strip bs-strip-red" style="--i:1;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:2;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:3;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:4;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:5;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:6;"></span>
+                                <span class="bs-flag-strip bs-strip-tri" style="--i:7;"></span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="bs-uae-divider"></div>
+                    <div class="bs-uae-title">Based in the UAE</div>
+                    <p class="bs-uae-sub">Working across industries and markets.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Dark Certified Partners Box -->
+        <div class="bs-cert-card">
+            <div class="bs-cert-header">
+                <h3 class="bs-cert-title">Certified, partnered and recognised</h3>
+                <p class="bs-cert-sub">The platforms we plan, build and run our clients’ work on every day.</p>
+            </div>
+
+            <div class="bs-cert-grid">
+                <a href="https://www.google.com/partners/agency?id=1975289574" target="_blank" rel="noopener" class="bs-partner-tile">
+                    <img src="/assets/images/hover-google.svg" alt="Google Partner" loading="lazy" decoding="async">
+                </a>
+                <div class="bs-partner-tile">
+                    <img src="/assets/images/hover-meta.svg" alt="Meta Business Partner" loading="lazy" decoding="async">
+                </div>
+                <div class="bs-partner-tile">
+                    <img src="/assets/images/hover-shopify.svg" alt="Shopify Partner" loading="lazy" decoding="async">
+                </div>
+                <a href="/contact/" class="bs-partner-tile bs-partner-tile-link">
+                    <img src="/assets/images/hover-tiktok.svg" alt="TikTok Marketing Partner" loading="lazy" decoding="async">
+                    <span class="bs-tile-caption">
+                        Work with our certified team
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bs-about-section {
+        background-color: #0A0B0F;
+        color: #ffffff;
+        padding: 90px 0 80px;
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .bs-about-glow {
+        position: absolute;
+        top: -140px;
+        right: -100px;
+        width: 620px;
+        height: 620px;
+        background: radial-gradient(circle, rgba(133, 91, 255, 0.14) 0%, rgba(133, 91, 255, 0) 68%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .bs-about-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 42px;
+        flex-wrap: wrap;
+    }
+
+    .bs-about-title {
+        font-family: inherit;
+        font-size: clamp(48px, 6.2vw, 88px);
+        font-weight: 700;
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    .bs-title-line-1 {
+        display: block;
+    }
+
+    .bs-title-line-2 {
+        display: block;
+        padding-left: clamp(24px, 7vw, 110px);
+    }
+
+    .bs-accent-dot {
+        color: #855BFF;
+    }
+
+    .bs-about-intro-wrap {
+        max-width: 390px;
+        padding-bottom: 8px;
+    }
+
+    .bs-about-section p.bs-about-desc {
+        font-size: 15px !important;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.72);
+        margin-bottom: 14px;
+    }
+
+    .bs-about-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+        padding-bottom: 3px;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bs-about-link:hover {
+        color: #855BFF;
+        border-color: #855BFF;
+    }
+
+    .bs-about-map-stage {
+        position: relative;
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .bs-about-stats-col {
+        position: relative;
+        z-index: 3;
+        width: 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+        flex-shrink: 0;
+    }
+
+    .bs-stat-number {
+        font-size: clamp(44px, 4.5vw, 64px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+
+    .bs-accent-plus {
+        color: #855BFF;
+    }
+
+    .bs-stat-divider {
+        height: 1px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.14);
+        margin-bottom: 10px;
+    }
+
+    .bs-stat-label {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .bs-inline-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #855BFF;
+        box-shadow: 0 0 8px rgba(133, 91, 255, 0.8);
+        display: inline-block;
+    }
+
+    .bs-about-section p.bs-stat-desc {
+        font-size: 13px !important;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.56);
+        margin: 0;
+    }
+
+    .bs-map-visual-wrap {
+        position: relative;
+        flex: 1;
+        margin-left: -90px;
+        min-height: 430px;
+    }
+
+    .bs-dubai-map-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .bs-uae-card {
+        position: absolute;
+        right: 5%;
+        bottom: 12%;
+        background: rgba(20, 20, 26, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        padding: 20px 24px;
+        min-width: 245px;
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+        z-index: 4;
+    }
+
+    .bs-uae-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    .bs-uae-code {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+    }
+
+    .bs-uae-flag {
+        display: inline-flex;
+        align-items: flex-start;
+        position: relative;
+        padding-top: 4px;
+    }
+
+    .bs-flag-pole {
+        width: 3px;
+        height: 44px;
+        background: linear-gradient(180deg, #f3f4f6 0%, #9ca3af 60%, #6b7280 100%);
+        border-radius: 2px;
+        position: relative;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .bs-flag-finial {
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #ffffff, #9ca3af);
+    }
+
+    .bs-flag-cloth {
+        display: flex;
+        height: 30px;
+        width: 46px;
+        margin-left: 1px;
+        margin-top: 1px;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .bs-flag-strip {
+        flex: 1;
+        height: 100%;
+        animation: bsFlagWave 1.4s ease-in-out infinite;
+        animation-delay: calc(var(--i) * -0.14s);
+        will-change: transform, filter;
+    }
+
+    .bs-strip-red {
+        background-color: #FF0000;
+    }
+
+    .bs-strip-tri {
+        background: linear-gradient(
+            180deg,
+            #00732F 0%,
+            #00732F 33.33%,
+            #FFFFFF 33.33%,
+            #FFFFFF 66.66%,
+            #000000 66.66%,
+            #000000 100%
+        );
+    }
+
+    @keyframes bsFlagWave {
+        0%, 100% {
+            transform: translateY(0px) scaleY(1);
+            filter: brightness(1);
+        }
+        25% {
+            transform: translateY(-1.8px) scaleY(1.02);
+            filter: brightness(1.08);
+        }
+        50% {
+            transform: translateY(0px) scaleY(0.99);
+            filter: brightness(0.9);
+        }
+        75% {
+            transform: translateY(1.8px) scaleY(1.02);
+            filter: brightness(0.96);
+        }
+    }
+
+    .bs-uae-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.14);
+        margin-bottom: 10px;
+    }
+
+    .bs-uae-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 2px;
+    }
+
+    .bs-about-section p.bs-uae-sub {
+        font-size: 12.5px !important;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+    }
+
+    /* Bottom Dark Certified Card */
+    .bs-cert-card {
+        background-color: #131318;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 14px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 36px 34px 34px;
+        color: #ffffff;
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+    }
+
+    .bs-cert-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+    }
+
+    .bs-cert-title {
+        font-size: clamp(24px, 2.6vw, 34px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    .bs-about-section p.bs-cert-sub {
+        font-size: 13.5px !important;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.62);
+        max-width: 290px;
+        margin: 0;
+    }
+
+    .bs-cert-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .bs-partner-tile {
+        background-color: rgba(255, 255, 255, 0.03);
+        background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 10px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        min-height: 138px;
+        padding: 24px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        position: relative;
+        transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bs-partner-tile:hover {
+        border-color: rgba(133, 91, 255, 0.65);
+        background-color: rgba(133, 91, 255, 0.08);
+        box-shadow: 0 12px 28px rgba(133, 91, 255, 0.18);
+        transform: translateY(-2px);
+    }
+
+    .bs-partner-tile img {
+        max-width: 150px;
+        max-height: 46px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+        opacity: 0.92;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .bs-partner-tile:hover img {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+
+    .bs-tile-caption {
+        position: absolute;
+        left: 16px;
+        bottom: 12px;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.65);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .bs-partner-tile-link:hover .bs-tile-caption {
+        color: #ffffff;
+    }
+
+    @media (max-width: 991px) {
+        .bs-about-section {
+            padding: 64px 0;
+        }
+
+        .bs-about-map-stage {
+            flex-direction: column;
+            align-items: stretch;
+            min-height: auto;
+        }
+
+        .bs-about-stats-col {
+            width: 100%;
+            flex-direction: row;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+
+        .bs-stat-block {
+            flex: 1;
+        }
+
+        .bs-map-visual-wrap {
+            margin-left: 0;
+            min-height: auto;
+        }
+
+        .bs-leader-line {
+            display: none;
+        }
+
+        .bs-uae-card {
+            right: 4%;
+            bottom: 10%;
+            top: auto;
+            min-width: 210px;
+            padding: 16px 18px;
+        }
+
+        .bs-uae-code {
+            font-size: 36px;
+        }
+
+        .bs-cert-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 575px) {
+        .bs-about-stats-col {
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .bs-uae-card {
+            position: static;
+            transform: none;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .bs-cert-card {
+            padding: 26px 20px;
+        }
+
+        .bs-cert-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const dotsLayer = document.getElementById("bsMapDotsLayer");
+        if (!dotsLayer) return;
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const pinX = 605;
+        const pinY = 145;
+        const step = 7.5;
+
+        // Refined Dubai coastline polygon (x, y in 920x460 viewBox)
+        const coastPoly = [
+            [920, 14], [785, 38], [690, 82], [645, 118], [595, 148],
+            [545, 190], [478, 248], [412, 305], [335, 355], [235, 408],
+            [125, 452], [920, 452]
+        ];
+
+        function pointInPoly(x, y, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i][0], yi = poly[i][1];
+                const xj = poly[j][0], yj = poly[j][1];
+                const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function inIslandFeature(x, y) {
+            // Palm Jumeirah crescent + trunk around (348, 306)
+            const dxP = x - 348, dyP = y - 306;
+            const distP = Math.hypot(dxP, dyP);
+            if (distP > 24 && distP < 33 && y < 322) return true; // Crescent
+            if (distP <= 21 && (Math.abs(dxP) < 4 || Math.abs(dyP) < 4 || Math.abs(dxP - dyP) < 3.5)) return true; // Fronds/trunk
+
+            // Deira Islands around (645, 68)
+            const dxD = x - 645, dyD = y - 68;
+            if (dxD * dxD + dyD * dyD < 750 && ((Math.round(x) + Math.round(y)) % 2 === 0)) return true;
+
+            // The World Islands cluster around (475, 185)
+            const dxW = x - 475, dyW = y - 185;
+            if (dxW * dxW + dyW * dyW < 520 && (Math.round(x * 3 + y * 5) % 4 === 0)) return true;
+
+            return false;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (let y = 24; y < 448; y += step) {
+            for (let x = 135; x < 908; x += step) {
+                // Carve Dubai Creek inlet near (605, 142) -> (655, 185)
+                const creekDist = Math.abs((y - 142) - (x - 602) * 0.92);
+                const inCreek = x > 598 && x < 668 && y > 132 && y < 198 && creekDist < 8;
+                if (inCreek) continue;
+
+                if (pointInPoly(x, y, coastPoly) || inIslandFeature(x, y)) {
+                    const dist = Math.hypot(x - pinX, y - pinY);
+                    const isAccent = dist < 38;
+                    const circle = document.createElementNS(svgNS, "circle");
+                    circle.setAttribute("cx", x.toFixed(1));
+                    circle.setAttribute("cy", y.toFixed(1));
+                    circle.setAttribute("r", isAccent ? "2.1" : "1.3");
+                    circle.setAttribute("fill", isAccent ? "#855BFF" : "rgba(255, 255, 255, 0.22)");
+                    if (isAccent) {
+                        circle.setAttribute("opacity", Math.max(0.45, 1 - dist / 46).toFixed(2));
+                    }
+                    frag.appendChild(circle);
+                }
+            }
+        }
+        dotsLayer.appendChild(frag);
+    });
+</script>
 
 <?php
 
