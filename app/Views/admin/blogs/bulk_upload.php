@@ -148,21 +148,40 @@
                             </div>
                         </div>
 
-                        <!-- Fallback Category -->
-                        <div class="mb-4">
-                            <label for="default_category_id" class="form-label fw-bold text-dark">
-                                Fallback Category <span class="text-danger">*</span>
-                            </label>
-                            <select class="form-select form-select-lg" id="default_category_id" name="default_category_id" required>
-                                <option value="">Select Default Category</option>
-                                <?php if (!empty($blogCategories)): ?>
-                                    <?php foreach ($blogCategories as $category): ?>
-                                        <option value="<?= $category['id'] ?>"><?= htmlspecialchars($category['name']) ?></option>
-                                    <?php endforeach; ?>
-                                <?php endif; ?>
-                            </select>
-                            <div class="form-text text-muted">
-                                Used if a blog post does not specify its own category in the CSV or HTML file.
+                        <!-- Fallback Category & Subcategory -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="default_category_id" class="form-label fw-bold text-dark">
+                                    Fallback Category <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-select-lg" id="default_category_id" name="default_category_id" required>
+                                    <option value="">Select Default Category</option>
+                                    <?php if (!empty($blogCategories)): ?>
+                                        <?php foreach ($blogCategories as $category): ?>
+                                            <option value="<?= $category['id'] ?>"><?= htmlspecialchars($category['name']) ?></option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="default_sub_category_id" class="form-label fw-bold text-dark">
+                                    Fallback Subcategory <small class="text-muted fw-normal">(Optional)</small>
+                                </label>
+                                <select class="form-select form-select-lg" id="default_sub_category_id" name="default_sub_category_id">
+                                    <option value="">None / Auto from file</option>
+                                    <?php if (!empty($blogSubCategories)): ?>
+                                        <?php foreach ($blogSubCategories as $sub): ?>
+                                            <option value="<?= $sub['id'] ?>" data-parent="<?= $sub['parent_id'] ?>" class="d-none">
+                                                <?= htmlspecialchars($sub['name']) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </select>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <div class="form-text text-muted">
+                                    Used automatically whenever <code>&lt;meta name="category"&gt;</code> or <code>&lt;meta name="subcategory"&gt;</code> is blank in the CSV or HTML file.
+                                </div>
                             </div>
                         </div>
 
@@ -333,9 +352,9 @@
                                     <td>JSON-LD Schema, OG tags, or custom head tags</td>
                                 </tr>
                                 <tr>
-                                    <td><code>image</code></td>
+                                    <td><code>thumbnail</code> / <code>image</code></td>
                                     <td><span class="badge bg-secondary">Optional</span></td>
-                                    <td>Featured image filename in ZIP or relative path</td>
+                                    <td>Featured thumbnail path in ZIP (<code>&lt;meta name="thumbnail"&gt;</code> or <code>og:image</code>)</td>
                                 </tr>
                                 <tr>
                                     <td><code>is_arabic</code></td>
@@ -357,6 +376,21 @@
 </div>
 
 <script>
+document.getElementById('default_category_id').addEventListener('change', function() {
+    const parentId = this.value;
+    const subSelect = document.getElementById('default_sub_category_id');
+    subSelect.value = '';
+    subSelect.querySelectorAll('option[data-parent]').forEach(opt => {
+        if (parentId && opt.getAttribute('data-parent') === parentId) {
+            opt.classList.remove('d-none');
+            opt.disabled = false;
+        } else {
+            opt.classList.add('d-none');
+            opt.disabled = true;
+        }
+    });
+});
+
 document.getElementById('bulkBlogForm').addEventListener('submit', function() {
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;

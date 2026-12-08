@@ -302,12 +302,14 @@ class AdminBlogController extends AdminBaseController
     {
         $this->requireAdminAuth();
         $blogCategories = $this->blogCategoryModel->query("SELECT * FROM blog_categories WHERE parent_id IS NULL ORDER BY name ASC");
+        $blogSubCategories = $this->blogCategoryModel->query("SELECT * FROM blog_categories WHERE parent_id IS NOT NULL ORDER BY name ASC");
         
         $bulkResults = $_SESSION['bulk_upload_results'] ?? null;
         unset($_SESSION['bulk_upload_results']);
 
         return $this->adminView('blogs/bulk_upload', [
             'blogCategories' => $blogCategories,
+            'blogSubCategories' => $blogSubCategories,
             'bulkResults' => $bulkResults
         ]);
     }
@@ -328,6 +330,7 @@ class AdminBlogController extends AdminBaseController
         $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
         $defaultCategoryId = !empty($_POST['default_category_id']) ? (int)$_POST['default_category_id'] : null;
+        $defaultSubCategoryId = !empty($_POST['default_sub_category_id']) ? (int)$_POST['default_sub_category_id'] : null;
         $updateMode = $_POST['update_mode'] ?? 'update_existing'; // 'update_existing', 'create_new_slug', 'skip_existing'
         $syncSeo = isset($_POST['sync_seo']) && $_POST['sync_seo'] == '1';
         $syncSitemap = isset($_POST['sync_sitemap']) && $_POST['sync_sitemap'] == '1';
@@ -350,9 +353,9 @@ class AdminBlogController extends AdminBaseController
         ];
 
         if ($ext === 'csv' || $ext === 'txt') {
-            $this->processCsvUpload($fileTmp, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results);
+            $this->processCsvUpload($fileTmp, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results, null, $defaultSubCategoryId);
         } elseif ($ext === 'zip') {
-            $this->processZipUpload($fileTmp, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results);
+            $this->processZipUpload($fileTmp, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results, $defaultSubCategoryId);
         } else {
             $_SESSION['error'] = 'Unsupported file format. Please upload a .CSV or .ZIP file.';
             header('Location: ' . route('admin.blogs_admin.bulk_upload'));
@@ -372,7 +375,7 @@ class AdminBlogController extends AdminBaseController
         exit;
     }
 
-    private function processCsvUpload(string $csvPath, ?int $defaultCategoryId, string $updateMode, bool $syncSeo, bool $syncSitemap, array &$results, ?string $extractedAssetsDir = null)
+    private function processCsvUpload(string $csvPath, ?int $defaultCategoryId, string $updateMode, bool $syncSeo, bool $syncSitemap, array &$results, ?string $extractedAssetsDir = null, ?int $defaultSubCategoryId = null)
     {
         $handle = @fopen($csvPath, 'r');
         if (!$handle) {
@@ -439,7 +442,7 @@ class AdminBlogController extends AdminBaseController
             $categoryVal = $this->getCsvField($data, ['category', 'category_name', 'cat', 'blog_category', 'category_id']);
             $subCategoryVal = $this->getCsvField($data, ['subcategory', 'sub_category', 'sub_category_name', 'sub_category_id']);
             
-            list($categoryId, $subCategoryId) = $this->resolveCategoryAndSubcategory($categoryVal, $subCategoryVal, $defaultCategoryId);
+            list($categoryId, $subCategoryId) = $this->resolveCategoryAndSubcategory($categoryVal, $subCategoryVal, $defaultCategoryId, $defaultSubCategoryId);
 
             // Arabic post flag
             $isArabicVal = $this->getCsvField($data, ['is_arabic', 'arabic', 'lang_ar', 'rtl']);
@@ -564,7 +567,7 @@ class AdminBlogController extends AdminBaseController
         }
     }
 
-    private function processZipUpload(string $zipTmp, ?int $defaultCategoryId, string $updateMode, bool $syncSeo, bool $syncSitemap, array &$results)
+    private function processZipUpload(string $zipTmp, ?int $defaultCategoryId, string $updateMode, bool $syncSeo, bool $syncSitemap, array &$results, ?int $defaultSubCategoryId = null)
     {
         $zip = new \ZipArchive();
         if ($zip->open($zipTmp) !== true) {
@@ -630,7 +633,7 @@ class AdminBlogController extends AdminBaseController
         // If CSV exists, process it first
         if (!empty($csvFiles)) {
             foreach ($csvFiles as $csvFile) {
-                $this->processCsvUpload($csvFile, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results, $extractPath);
+                $this->processCsvUpload($csvFile, $defaultCategoryId, $updateMode, $syncSeo, $syncSitemap, $results, $extractPath, $defaultSubCategoryId);
             }
         }
 
@@ -656,28 +659,27 @@ class AdminBlogController extends AdminBaseController
                 }
                 $content = iconv('UTF-8', 'UTF-8//IGNORE', $content);
 
-                // 1. Extract Meta Title / Title
-                $metaTitle = '';
-                $title = '';
-                if (preg_match('/<meta\s+[^>]*name=["\']title["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $metaTitle = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
-                } elseif (preg_match('/<title[^>]*>(.*?)<\/title>/is', $content, $m)) {
-                    $metaTitle = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
+                // 1. Extract Blog Title & SEO Meta Title
+                $htmlTitleTag = '';
+                if (preg_match('/<title[^>]*>(.*?)<\/title>/is', $content, $m)) {
+                    $htmlTitleTag = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
                 }
 
-                if (preg_match('/<h1[^>]*>(.*?)<\/h1>/is', $content, $m)) {
+                $metaNameTitle = $this->extractMetaContent($content, ['title', 'blog_title']);
+                $metaSeoTitle = $this->extractMetaContent($content, ['meta_title', 'seo_title']);
+
+                $metaTitle = $metaSeoTitle ?: ($htmlTitleTag ?: $metaNameTitle);
+
+                if (!empty($metaNameTitle)) {
+                    $title = $metaNameTitle;
+                } elseif (preg_match('/<h1[^>]*>(.*?)<\/h1>/is', $content, $m)) {
                     $title = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
                 } else {
-                    $title = $metaTitle ?: ucwords(str_replace(['-', '_'], ' ', $fileSlug));
+                    $title = $htmlTitleTag ?: ucwords(str_replace(['-', '_'], ' ', $fileSlug));
                 }
 
                 // 2. Extract Meta Description
-                $metaDescription = '';
-                if (preg_match('/<meta\s+[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $metaDescription = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
-                } elseif (preg_match('/<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*name=["\']description["\']/is', $content, $m)) {
-                    $metaDescription = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
-                }
+                $metaDescription = $this->extractMetaContent($content, ['description', 'meta_description']);
 
                 // 3. Extract Canonical URL
                 $canonicalUrl = '';
@@ -686,14 +688,8 @@ class AdminBlogController extends AdminBaseController
                 }
 
                 // 4. Extract Category & Subcategory
-                $categoryVal = '';
-                $subCategoryVal = '';
-                if (preg_match('/<meta\s+[^>]*name=["\']category["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $categoryVal = trim($m[1]);
-                }
-                if (preg_match('/<meta\s+[^>]*name=["\']subcategory["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $subCategoryVal = trim($m[1]);
-                }
+                $categoryVal = $this->extractMetaContent($content, ['category']);
+                $subCategoryVal = $this->extractMetaContent($content, ['subcategory', 'sub_category']);
 
                 // Fallback to folder structure: extractPath/Category/SubCategory/file.html
                 if (empty($categoryVal)) {
@@ -709,27 +705,27 @@ class AdminBlogController extends AdminBaseController
                     }
                 }
 
-                list($categoryId, $subCategoryId) = $this->resolveCategoryAndSubcategory($categoryVal, $subCategoryVal, $defaultCategoryId);
+                list($categoryId, $subCategoryId) = $this->resolveCategoryAndSubcategory($categoryVal, $subCategoryVal, $defaultCategoryId, $defaultSubCategoryId);
 
                 // 5. Extract Is Arabic & Created At
                 $isArabic = 0;
-                if (preg_match('/<html[^>]*lang=["\']ar["\']/i', $content) || preg_match('/<meta\s+[^>]*name=["\']is_arabic["\'][^>]*content=["\']1["\']/i', $content)) {
+                if (preg_match('/<html[^>]*lang=["\']ar["\']/i', $content) || $this->extractMetaContent($content, ['is_arabic']) === '1') {
                     $isArabic = 1;
                 } elseif (preg_match('/[\x{0600}-\x{06FF}]/u', $title)) {
                     $isArabic = 1;
                 }
 
                 $createdAt = date('Y-m-d H:i:s');
-                if (preg_match('/<meta\s+[^>]*name=["\'](publish_date|date|created_at)["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $createdAt = date('Y-m-d H:i:s', strtotime($m[2]));
+                $dateVal = $this->extractMetaContent($content, ['publish_date', 'date', 'created_at']);
+                if (!empty($dateVal)) {
+                    $createdAt = date('Y-m-d H:i:s', strtotime($dateVal));
                 }
 
-                // 6. Extract Featured Image
+                // 6. Extract Featured / Thumbnail Image
                 $featuredImage = null;
-                if (preg_match('/<meta\s+[^>]*property=["\']og:image["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $featuredImage = $this->resolveImage(trim($m[1]), $extractPath);
-                } elseif (preg_match('/<meta\s+[^>]*name=["\']image["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $m)) {
-                    $featuredImage = $this->resolveImage(trim($m[1]), $extractPath);
+                $thumbMeta = $this->extractMetaContent($content, ['thumbnail', 'featured_image', 'image', 'og:image'], true);
+                if (!empty($thumbMeta)) {
+                    $featuredImage = $this->resolveImage($thumbMeta, $extractPath);
                 }
 
                 // 7. Extract Body Content
@@ -882,7 +878,22 @@ class AdminBlogController extends AdminBaseController
         $this->deleteDirectoryRecursively($extractPath);
     }
 
-    private function resolveCategoryAndSubcategory(?string $categoryInput, ?string $subCategoryInput, ?int $defaultCategoryId): array
+    private function extractMetaContent(string $html, array $names, bool $allowProperty = false): string
+    {
+        $attr = $allowProperty ? '(?:name|property)' : 'name';
+        foreach ($names as $name) {
+            $quoted = preg_quote($name, '/');
+            if (preg_match('/<meta\s+[^>]*' . $attr . '=["\']' . $quoted . '["\'][^>]*content=["\']([^"\']*)["\']/is', $html, $m)) {
+                return trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
+            }
+            if (preg_match('/<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*' . $attr . '=["\']' . $quoted . '["\']/is', $html, $m)) {
+                return trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
+            }
+        }
+        return '';
+    }
+
+    private function resolveCategoryAndSubcategory(?string $categoryInput, ?string $subCategoryInput, ?int $defaultCategoryId, ?int $defaultSubCategoryId = null): array
     {
         $categoryId = $defaultCategoryId;
         $subCategoryId = null;
@@ -948,6 +959,12 @@ class AdminBlogController extends AdminBaseController
                         $subCategoryId = (int)$newSub[0]['id'];
                     }
                 }
+            }
+        } elseif ($categoryId && $defaultSubCategoryId && $categoryId === $defaultCategoryId) {
+            // Fall back to upload-time selected subcategory when meta subcategory is blank
+            $sub = $this->blogCategoryModel->find($defaultSubCategoryId);
+            if ($sub && (int)$sub['parent_id'] === $categoryId) {
+                $subCategoryId = (int)$sub['id'];
             }
         }
 
@@ -1215,12 +1232,13 @@ class AdminBlogController extends AdminBaseController
         $readme .= "---------------------------\n";
         $readme .= "You can upload a ZIP containing `.html` blog files and an `images/` directory.\n";
         $readme .= "The importer automatically extracts:\n";
-        $readme .= "- Title: From <title> or <h1> or <meta name=\"title\">\n";
-        $readme .= "- Meta Description: From <meta name=\"description\">\n";
+        $readme .= "- Blog Title: From <meta name=\"title\" content=\"...\"> (falls back to <h1> or <title>)\n";
+        $readme .= "- SEO Meta Title: From <title>...</title> or <meta name=\"meta_title\" content=\"...\">\n";
+        $readme .= "- Meta Description: From <meta name=\"description\" content=\"...\">\n";
         $readme .= "- Canonical URL: From <link rel=\"canonical\" href=\"...\">\n";
-        $readme .= "- Category: From <meta name=\"category\" content=\"...\"> or folder name\n";
-        $readme .= "- Subcategory: From <meta name=\"subcategory\" content=\"...\">\n";
-        $readme .= "- Featured Image: From <meta property=\"og:image\"> or first <img>\n";
+        $readme .= "- Category: From <meta name=\"category\" content=\"...\"> (falls back to selected upload Category if blank)\n";
+        $readme .= "- Subcategory: From <meta name=\"subcategory\" content=\"...\"> (falls back to selected upload Subcategory if blank)\n";
+        $readme .= "- Thumbnail / Featured Image: From <meta name=\"thumbnail\" content=\"images/...\"> (or og:image / image)\n";
         $readme .= "- Schema: From <script type=\"application/ld+json\"> in <head>\n";
         $readme .= "- Content: From <body> or <article>\n";
         $readme .= "- Is Arabic: From <html lang=\"ar\"> or <meta name=\"is_arabic\" content=\"1\">\n";
@@ -1282,6 +1300,8 @@ class AdminBlogController extends AdminBaseController
         $html1 = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n";
         $html1 .= "    <meta charset=\"UTF-8\">\n";
         $html1 .= "    <title>Digital Marketing Strategy Dubai (2026 Guide) | BrandStory</title>\n";
+        $html1 .= "    <meta name=\"title\" content=\"The Ultimate Guide to Digital Marketing in Dubai (2026 Strategy)\">\n";
+        $html1 .= "    <meta name=\"thumbnail\" content=\"images/sample-digital-marketing.webp\">\n";
         $html1 .= "    <meta name=\"description\" content=\"Discover modern digital marketing strategies for brands in Dubai and UAE. Learn how SEO, PPC, and content marketing drive growth.\">\n";
         $html1 .= "    <meta name=\"category\" content=\"Digital Marketing\">\n";
         $html1 .= "    <meta name=\"subcategory\" content=\"Strategy\">\n";
@@ -1297,8 +1317,6 @@ class AdminBlogController extends AdminBaseController
         $html1 .= "    }\n";
         $html1 .= "    </script>\n";
         $html1 .= "</head>\n<body>\n";
-        $html1 .= "    <h1>The Ultimate Guide to Digital Marketing in Dubai (2026 Strategy)</h1>\n";
-        $html1 .= "    <img src=\"images/sample-digital-marketing.webp\" alt=\"Digital Marketing Dubai\">\n";
         $html1 .= "    <p>In today's fast-paced digital ecosystem in Dubai and the UAE, having a comprehensive marketing roadmap is essential.</p>\n";
         $html1 .= "    <h2>1. Organic Search Engine Optimization (SEO)</h2>\n";
         $html1 .= "    <p>Target high-intent keywords across the UAE to capture qualified leads organically.</p>\n";
@@ -1311,6 +1329,8 @@ class AdminBlogController extends AdminBaseController
         $html2 = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n";
         $html2 .= "    <meta charset=\"UTF-8\">\n";
         $html2 .= "    <title>دليل تحسين محركات البحث في دبي 2026 | براند ستوري</title>\n";
+        $html2 .= "    <meta name=\"title\" content=\"دليلك الشامل لتحسين محركات البحث في دبي 2026\">\n";
+        $html2 .= "    <meta name=\"thumbnail\" content=\"images/sample-arabic-banner.webp\">\n";
         $html2 .= "    <meta name=\"description\" content=\"تعرف على أحدث استراتيجيات السيو والتسويق الرقمي للشركات في دبي والإمارات.\">\n";
         $html2 .= "    <meta name=\"category\" content=\"التسويق الرقمي\">\n";
         $html2 .= "    <meta name=\"subcategory\" content=\"تحسين محركات البحث\">\n";
@@ -1328,8 +1348,6 @@ class AdminBlogController extends AdminBaseController
         $html2 .= "    }\n";
         $html2 .= "    </script>\n";
         $html2 .= "</head>\n<body>\n";
-        $html2 .= "    <h1>دليلك الشامل لتحسين محركات البحث في دبي 2026</h1>\n";
-        $html2 .= "    <img src=\"images/sample-arabic-banner.webp\" alt=\"سيو دبي\">\n";
         $html2 .= "    <p>يعد تحسين محركات البحث (SEO) أحد أهم الركائز الاستراتيجية لنمو الأعمال الرقمية في دبي والإمارات.</p>\n";
         $html2 .= "    <h2>خطوات النجاح في السيو:</h2>\n";
         $html2 .= "    <ul>\n";
