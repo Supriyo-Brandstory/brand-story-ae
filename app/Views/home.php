@@ -264,14 +264,14 @@
                         <polyline id="bsLeaderLine2" points="-400,680 580,680 1194,374" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="6 6" fill="none" class="bs-leader-line"/>
 
                         <!-- Clickable Office Pin Pill (Dubai, Deira - Al Meheri Plaza) -->
-                        <a href="https://www.google.com/maps/place/BrandStory+%7C+Marketing+Agency+in+Dubai/@25.262923,55.3329919,17z" target="_blank" rel="noopener" aria-label="BrandStory Office Location on Google Maps">
+                        <a href="https://www.google.com/maps/place/BrandStory+%7C+Marketing+Agency+in+Dubai/@25.2629278,55.330417,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6d3d63755bdb:0xcb6dc8a6ec14f4a2!8m2!3d25.262923!4d55.3329919!16s%2Fg%2F11jn2396qs!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="BrandStory Office Location on Google Maps">
                             <g transform="translate(1210, 370) scale(1.7)" style="cursor: pointer;">
                                 <circle class="bs-pin-ripple" cx="0" cy="0" r="10" fill="none" stroke="#855BFF" stroke-width="1.5"/>
                                 <circle class="bs-pin-ring" cx="0" cy="0" r="12" fill="rgba(133, 91, 255, 0.35)"/>
                                 <circle cx="0" cy="0" r="5" fill="#855BFF" stroke="#ffffff" stroke-width="1.5"/>
-                                <g transform="translate(14, -13)">
-                                    <rect x="0" y="0" width="124" height="26" rx="13" fill="#18181f" stroke="rgba(133,91,255,0.75)" stroke-width="1"/>
-                                    <text x="62" y="16.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
+                                <g transform="translate(14, -16)">
+                                    <rect x="0" y="0" width="156" height="32" rx="16" fill="#18181f" stroke="rgba(133,91,255,0.75)" stroke-width="1"/>
+                                    <text x="78" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
                                 </g>
                             </g>
                         </a>

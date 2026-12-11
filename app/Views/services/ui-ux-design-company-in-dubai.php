@@ -177,6 +177,121 @@
     </div>
 </section>
 
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
+
 
 
 
@@ -324,6 +439,122 @@
     </div>
 </section>
 
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
+
 
 <!-- Complementing Services section -->
 <section class="premium-industries-section">
@@ -442,6 +673,122 @@
     </div>
 </section>
 
+
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
+
 <!-- Trailblazer UI/UX Section -->
 <section class="ui-trailblazer-section sp-50">
     <div class="container">
@@ -471,6 +818,122 @@
         </div>
     </div>
 </section>
+
+
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
 <section class="premium-cs-section">
     <div class="container">
         <!-- Header row -->
@@ -643,6 +1106,122 @@
     </div>
 </section>
 
+
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
+
 <!-- Custom Stats Banner Section -->
 <section class="premium-stats-banner-section">
     <div class="container">
@@ -676,6 +1255,122 @@
         </div>
     </div>
 </section>
+
+
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
 <section class="premium-stats-section">
     <div class="container">
         <div class="premium-stats-row">
@@ -698,6 +1393,122 @@
         </div>
     </div>
 </section>
+
+
+<style>
+    .premium-why-choose-section {
+        background-color: #0c0c0d;
+        padding: 90px 0;
+        color: #ffffff;
+    }
+
+    .premium-why-choose-title {
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+
+    #whyChooseAccordion {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #whyChooseAccordion .accordion-item {
+        background-color: #14151a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px !important;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #whyChooseAccordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+        border-color: rgba(133, 91, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(133, 91, 255, 0.14);
+    }
+
+    #whyChooseAccordion .accordion-button {
+        background-color: #14151a !important;
+        color: #ffffff !important;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 22px 26px;
+        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+    }
+
+    #whyChooseAccordion .accordion-button::after {
+        display: none !important;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) {
+        background-color: #181722 !important;
+        color: #ffffff !important;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    #whyChooseAccordion .accordion-button-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    #whyChooseAccordion .accordion-button:not(.collapsed) .accordion-button-arrow {
+        background-color: #855BFF;
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
+
+    #whyChooseAccordion .accordion-body {
+        background-color: #181722;
+        color: rgba(255, 255, 255, 0.8) !important;
+        padding: 0 26px 22px 26px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #whyChooseAccordion .accordion-body p {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 16px !important;
+        line-height: 1.7;
+    }
+
+    .premium-why-choose-img-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+        .premium-why-choose-section {
+            padding: 60px 0;
+        }
+
+        #whyChooseAccordion .accordion-button {
+            font-size: 17px;
+            padding: 18px 20px;
+        }
+
+        #whyChooseAccordion .accordion-body {
+            padding: 0 20px 18px 20px;
+        }
+    }
+</style>
 <?php
 $reviewSection = [
     'title' =>  "Know What's Happening In the Industry",

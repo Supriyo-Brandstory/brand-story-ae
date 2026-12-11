@@ -7572,6 +7572,7 @@ sup {
 .newteam-sld img {
     border-radius: 20px;
     width: 100% !important;
+    height: auto;
     margin: 0 auto;
     display: block;
 }
@@ -15476,14 +15477,14 @@ seo-services-in-dubai/ .dubai-seo-criteria-icon {
     color: #ffffff;
     margin-bottom: 22px;
     letter-spacing: -0.5px;
-    max-width: 980px;
+    max-width: 100%;
 }
 
 .platform-partnerships-desc {
     font-size: 17px;
     line-height: 1.7;
     color: #cbd5e1;
-    max-width: 880px;
+    max-width: 100%;
     margin-bottom: 0;
 }
 

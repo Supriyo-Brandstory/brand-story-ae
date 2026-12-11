@@ -72,7 +72,7 @@
   </div>
 </section>
 <!-- 12 box grid section -->
-<section class="performance-results-section ">
+<section class="performance-results-section dm-bg" style="background-color: #0A0B0F; color: #ffffff;">
   <div class="container">
     
     <!-- Grid of 12 boxes -->
@@ -759,7 +759,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- Why Dubai Businesses Choose BrandStory as Their Magento Agency -->
-<section class="performance-results-section py-md-5">
+<section class="performance-results-section dm-bg py-md-5" style="background-color: #0A0B0F; color: #ffffff;">
   <div class="container">
     <div class="row align-items-center">
       <h2 class="text-white pb-3">Why Dubai Businesses Choose BrandStory as Their Magento Agency</h2>
@@ -1028,7 +1028,7 @@ $reviewSection = [
 include __DIR__ . '/../component/client_reviews.php';
 ?>
 
-<section class="dm-faq-section sp-50">
+<section class="dm-faq-section sp-50 dm-bg" style="background-color: #0A0B0F; color: #ffffff;">
 
   <div class="container">
     <h2 class="text-center mb-lg-5 mb-4 text-white">Your Questions Answered</h2>

@@ -594,7 +594,7 @@ class FrontendController extends Controller
     public function megentoWebsiteDevelopmentDubai()
     {
         $meta = [
-            'classname' => 'dm-page service-page'
+            'classname' => 'dm-agency-dubai'
         ];
         return $this->view('services/magento-website-development-dubai', ['meta' => $meta]);
     }
@@ -608,7 +608,7 @@ class FrontendController extends Controller
     public function durpalWebsiteDevelopmentCompanyInDubai()
     {
         $meta = [
-            'classname' => 'dm-page service-page'
+            'classname' => 'dm-agency-dubai'
         ];
         return $this->view('services/drupal-website-development-company-in-dubai', ['meta' => $meta]);
     }
