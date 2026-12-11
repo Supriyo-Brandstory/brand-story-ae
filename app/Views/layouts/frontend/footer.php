@@ -313,7 +313,6 @@ $stickyServices = $stickyServices ?? [
   }
 </style>
 <script src="<?= base_url('assets/js/jquery.min.js') ?>"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.16/js/intlTelInput-jquery.min.js"></script>
 <script src="<?= base_url('assets/js/bootstrap.min.js') ?>" defer></script>
 <script src="<?= base_url('assets/js/menu.js?v=2.2') ?>" defer></script>
 <script src="<?= base_url('assets/js/swiper.js') ?>" defer></script>
@@ -323,12 +322,13 @@ $stickyServices = $stickyServices ?? [
 <script>
   if (window.innerWidth >= 1200) {
     [
-      '<?= base_url("assets/js/ScrollTrigger.min.js") ?>',
       '<?= base_url("assets/js/gsap.min.js") ?>',
+      '<?= base_url("assets/js/ScrollTrigger.min.js") ?>',
       '<?= base_url("assets/js/anim.js?v=1.1") ?>'
     ].forEach(function(src) {
       var s = document.createElement('script');
       s.src = src;
+      s.async = false;
       s.defer = true;
       document.body.appendChild(s);
     });
@@ -336,79 +336,126 @@ $stickyServices = $stickyServices ?? [
 </script>
 <script type="text/javascript">
   (function() {
-    window.initPhoneInputs = function(context) {
+    var itiLoading = false;
+    var itiLoaded = false;
+    var itiCallbacks = [];
+
+    function loadIntlTelInput(callback) {
+      if (typeof jQuery !== 'undefined' && typeof jQuery.fn.intlTelInput !== 'undefined') {
+        itiLoaded = true;
+        if (callback) callback();
+        return;
+      }
+      if (callback) itiCallbacks.push(callback);
+      if (itiLoading) return;
+      itiLoading = true;
+
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.16/js/intlTelInput-jquery.min.js';
+      s.async = true;
+      s.onload = function() {
+        itiLoaded = true;
+        itiLoading = false;
+        while (itiCallbacks.length) {
+          var cb = itiCallbacks.shift();
+          if (cb) cb();
+        }
+      };
+      document.body.appendChild(s);
+    }
+
+    function initSinglePhoneInput($this) {
       if (typeof jQuery === 'undefined' || typeof jQuery.fn.intlTelInput === 'undefined') return;
+      if ($this.data('iti-initialized')) return;
+      $this.data('iti-initialized', true);
 
-      var $container = context ? jQuery(context) : jQuery(document);
-      $container.find(".phone-input").each(function() {
-        var $this = jQuery(this);
+      if ($this.parent().hasClass('iti')) {
+        try {
+          $this.intlTelInput("destroy");
+        } catch(e) {}
+      }
 
-        // If it was already wrapped in iti, destroy to recalculate visible dimensions
-        if ($this.parent().hasClass('iti')) {
-          try {
-            $this.intlTelInput("destroy");
-          } catch(e) {}
-        }
+      $this.intlTelInput({
+        allowDropdown: true,
+        separateDialCode: true,
+        initialCountry: "ae",
+        preferredCountries: ["ae", "in", "us", "gb", "sg"],
+      });
 
-        $this.intlTelInput({
-          allowDropdown: true,
-          separateDialCode: true,
-          initialCountry: "ae",
-          preferredCountries: ["ae", "in", "us", "gb", "sg"],
-        });
+      var $flag = $this.parent().find(".iti__selected-flag");
+      if ($flag.length) {
+        $flag.removeAttr("aria-activedescendant");
+        $flag.removeAttr("aria-owns");
+        $flag.attr("aria-expanded", "false");
+        $flag.attr("aria-haspopup", "listbox");
+        $flag.attr("aria-label", "Select Country Code");
+        $flag.attr("role", "combobox");
 
-        // Accessibility fix for intl-tel-input
-        var $flag = $this.parent().find(".iti__selected-flag");
-        if ($flag.length) {
-          $flag.removeAttr("aria-activedescendant");
-          $flag.removeAttr("aria-owns");
-          $flag.attr("aria-expanded", "false");
-          $flag.attr("aria-haspopup", "listbox");
-          $flag.attr("aria-label", "Select Country Code");
-          $flag.attr("role", "combobox");
-
-          // Keep aria-activedescendant removed while dropdown is closed (prevents invalid IDREF when list is hidden/detached)
-          if (window.MutationObserver) {
-            var observer = new MutationObserver(function(mutations) {
-              mutations.forEach(function(mutation) {
-                if (mutation.attributeName === 'aria-activedescendant' || mutation.attributeName === 'aria-expanded') {
-                  if ($flag.attr('aria-expanded') !== 'true') {
-                    $flag.removeAttr('aria-activedescendant');
-                  }
+        if (window.MutationObserver) {
+          var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.attributeName === 'aria-activedescendant' || mutation.attributeName === 'aria-expanded') {
+                if ($flag.attr('aria-expanded') !== 'true') {
+                  $flag.removeAttr('aria-activedescendant');
                 }
-              });
+              }
             });
-            observer.observe($flag[0], { attributes: true });
-          }
+          });
+          observer.observe($flag[0], { attributes: true });
         }
+      }
 
-        $this.parent().off("click.iti").on("click.iti", ".iti__selected-flag", function() {
-          var isExpanded = $(this).attr("aria-expanded") === "true";
-          $(this).attr("aria-expanded", !isExpanded);
-          if (isExpanded) {
-            $(this).removeAttr("aria-activedescendant");
-          }
+      $this.parent().off("click.iti").on("click.iti", ".iti__selected-flag", function() {
+        var isExpanded = $(this).attr("aria-expanded") === "true";
+        $(this).attr("aria-expanded", !isExpanded);
+        if (isExpanded) {
+          $(this).removeAttr("aria-activedescendant");
+        }
+      });
+
+      var updateCountryData = function() {
+        var countryData = $this.intlTelInput("getSelectedCountryData");
+        var $form = $this.closest('form');
+        if (countryData && countryData.iso2) {
+          $form.find("input[name='country']").val(countryData.iso2);
+          $form.find("input[name='country_code']").val(countryData.dialCode);
+        }
+        if ($flag.attr("aria-expanded") !== "true") {
+          $flag.removeAttr("aria-activedescendant");
+        }
+      };
+
+      $this.off("countrychange.iti").on("countrychange.iti", updateCountryData);
+      updateCountryData();
+    }
+
+    window.initPhoneInputs = function(context) {
+      loadIntlTelInput(function() {
+        var $container = context ? jQuery(context) : jQuery(document);
+        $container.find(".phone-input").each(function() {
+          initSinglePhoneInput(jQuery(this));
         });
-
-        var updateCountryData = function() {
-          var countryData = $this.intlTelInput("getSelectedCountryData");
-          var $form = $this.closest('form');
-          if (countryData && countryData.iso2) {
-            $form.find("input[name='country']").val(countryData.iso2);
-            $form.find("input[name='country_code']").val(countryData.dialCode);
-          }
-          if ($flag.attr("aria-expanded") !== "true") {
-            $flag.removeAttr("aria-activedescendant");
-          }
-        };
-
-        $this.off("countrychange.iti").on("countrychange.iti", updateCountryData);
-        updateCountryData();
       });
     };
 
     jQuery(document).ready(function($) {
-      window.initPhoneInputs();
+      // Pre-populate default UAE country fields without building 498 DOM country nodes on page load
+      $(".phone-input").each(function() {
+        var $form = $(this).closest('form');
+        if ($form.length) {
+          if (!$form.find("input[name='country']").val()) $form.find("input[name='country']").val("ae");
+          if (!$form.find("input[name='country_code']").val()) $form.find("input[name='country_code']").val("971");
+        }
+      });
+
+      // Lazy-initialize intlTelInput only when a visitor focuses or clicks a phone field
+      $(document).on("focusin.lazyIti click.lazyIti", ".phone-input", function() {
+        var $input = $(this);
+        if ($input.data('iti-initialized')) return;
+        loadIntlTelInput(function() {
+          initSinglePhoneInput($input);
+        });
+      });
 
       $("input").keypress(function() {
         $(this).removeClass('error');

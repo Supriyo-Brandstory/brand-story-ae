@@ -27,8 +27,8 @@
         <div class="premium-slide" style="background-image: url('<?= base_url('assets/images/banner03.webp') ?>');">
             <div class="container">
                 <div class="premium-slide-content">
-                    <h1 class="premium-slide-title">ROI-Focused <span
-                            class="premium-purple-highlight">Digital Marketing </span><br>for Dubai’s Premier Brands</h1>
+                    <h2 class="premium-slide-title">ROI-Focused <span
+                            class="premium-purple-highlight">Digital Marketing </span><br>for Dubai’s Premier Brands</h2>
                     <p class="premium-slide-subtitle">Established in 2012, BrandStory provides full-funnel Digital Marketing Services in Dubai, UAE, backed by <strong>100+ Experts</strong> and deep Local Marketing Expertise.</p>
                     <div class="premium-slide-actions">
                         <a href="/case-study/" class="premium-pill-btn">
@@ -247,7 +247,7 @@
             <!-- Dotted UAE Map Image + Overlay Pin -->
             <div class="bs-map-visual-wrap">
                 <div class="bs-map-canvas">
-                    <img src="<?= base_url('assets/images/map.png') ?>" alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async">
+                    <img src="<?= base_url('assets/images/map.png') ?>" alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async" width="1594" height="1197">
                     <svg class="bs-dubai-map-svg bs-map-overlay-svg" id="bsDubaiDotMap" viewBox="0 0 1594 1197" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">
@@ -312,16 +312,16 @@
 
             <div class="bs-cert-grid">
                 <a href="https://www.google.com/partners/agency?id=1975289574" target="_blank" rel="noopener" class="bs-partner-tile">
-                    <img src="/assets/images/hover-google.svg" alt="Google Partner" loading="lazy" decoding="async">
+                    <img src="/assets/images/hover-google.svg" alt="Google Partner" loading="lazy" decoding="async" width="150" height="67">
                 </a>
                 <div class="bs-partner-tile">
-                    <img src="/assets/images/hover-meta.svg" alt="Meta Business Partner" loading="lazy" decoding="async">
+                    <img src="/assets/images/hover-meta.svg" alt="Meta Business Partner" loading="lazy" decoding="async" width="164" height="58">
                 </div>
                 <div class="bs-partner-tile">
-                    <img src="/assets/images/hover-shopify.svg" alt="Shopify Partner" loading="lazy" decoding="async">
+                    <img src="/assets/images/hover-shopify.svg" alt="Shopify Partner" loading="lazy" decoding="async" width="155" height="67">
                 </div>
                 <a href="/contact/" class="bs-partner-tile bs-partner-tile-link">
-                    <img src="/assets/images/hover-tiktok.svg" alt="TikTok Marketing Partner" loading="lazy" decoding="async">
+                    <img src="/assets/images/hover-tiktok.svg" alt="TikTok Marketing Partner" loading="lazy" decoding="async" width="156" height="64">
                     
                 </a>
             </div>
@@ -1161,7 +1161,7 @@
   <div class="home-dummy-showcase-grid">
    
     <div class="home-dummy-card">
-      <img src="<?= base_url('assets/images/dummy-01.webp') ?>" alt="Solana Yoga Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <img src="<?= base_url('assets/images/dummy-01.webp') ?>" width="1512" height="1200" alt="Solana Yoga Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
       <div class="dummy-card-badge">Logo Design</div>
       <a href="/logo-designing-dubai/" class="dummy-card-hover">
         <span class="dummy-hover-text">View More &rarr;</span>
@@ -1170,7 +1170,7 @@
 
     
     <div class="home-dummy-card">
-      <img src="<?= base_url('assets/images/dummy-02.webp') ?>" alt="Wissh Skincare Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <img src="<?= base_url('assets/images/dummy-02.webp') ?>" width="1512" height="1200" alt="Wissh Skincare Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
       <div class="dummy-card-badge">Creative Branding</div>
       <a href="/branding-agency-in-dubai/" class="dummy-card-hover">
         <span class="dummy-hover-text">View More &rarr;</span>
@@ -1179,7 +1179,7 @@
 
     
     <div class="home-dummy-card">
-      <img src="<?= base_url('assets/images/dummy-03.webp') ?>" alt="Maxx Apparel Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <img src="<?= base_url('assets/images/dummy-03.webp') ?>" width="1512" height="1200" alt="Maxx Apparel Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
       <div class="dummy-card-badge">Creative Branding</div>
       <a href="/branding-agency-in-dubai/" class="dummy-card-hover">
         <span class="dummy-hover-text">View More &rarr;</span>
@@ -1188,7 +1188,7 @@
 
     
     <div class="home-dummy-card">
-      <img src="<?= base_url('assets/images/dummy-04.webp') ?>" alt="Fitwares Logo Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <img src="<?= base_url('assets/images/dummy-04.webp') ?>" width="1512" height="1200" alt="Fitwares Logo Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
       <div class="dummy-card-badge">Logo Design</div>
       <a href="/logo-designing-dubai/" class="dummy-card-hover">
         <span class="dummy-hover-text">View More &rarr;</span>
@@ -1524,50 +1524,50 @@
         <div class="tools-list-wrapper">
             <div class="tools-list">
                 <div class="tool-card" data-tool="gds">
-                    <img src="<?= base_url('assets/images/tools-tech/google-data.svg') ?>" alt="GDS"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-data.svg') ?>" alt="GDS"  loading="lazy" decoding="async"  width="108" height="100" />
                     <span>Google Data Studio</span>
                 </div>
                 <div class="tool-card" data-tool="ga">
-                    <img src="<?= base_url('assets/images/tools-tech/google-analytics.svg') ?>" alt="GA"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-analytics.svg') ?>" alt="GA"  loading="lazy" decoding="async"  width="92" height="100" />
                     <span>Google Analytics</span>
                 </div>
                 <div class="tool-card" data-tool="hubspot">
-                    <img src="<?= base_url('assets/images/tools-tech/hubspot.svg') ?>" alt="hubspot"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/hubspot.svg') ?>" alt="hubspot"  loading="lazy" decoding="async"  width="100" height="100" />
                     <span>HubSpot</span>
                 </div>
                 <div class="tool-card" data-tool="semrush">
-                    <img src="<?= base_url('assets/images/tools-tech/semrush.svg') ?>" alt="Semrush"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/semrush.svg') ?>" alt="Semrush"  loading="lazy" decoding="async"  width="130" height="79" />
                     <span>SemRush</span>
                 </div>
                 <div class="tool-card" data-tool="surfer">
-                    <img src="<?= base_url('assets/images/tools-tech/surfer.svg') ?>" alt="surfer"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/surfer.svg') ?>" alt="surfer"  loading="lazy" decoding="async"  width="101" height="100" />
                     <span>Surfer SEO</span>
                 </div>
                 <div class="tool-card" data-tool="mailchimp">
-                    <img src="<?= base_url('assets/images/tools-tech/mailchimp.svg') ?>" alt="mailchimp "  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/mailchimp.svg') ?>" alt="mailchimp "  loading="lazy" decoding="async"  width="95" height="100" />
                     <span>Mailchimp</span>
                 </div>
                 <div class="tool-card" data-tool="adroll">
-                    <img src="<?= base_url('assets/images/tools-tech/adroll.svg') ?>" alt="adroll"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/adroll.svg') ?>" alt="adroll"  loading="lazy" decoding="async"  width="111" height="100" />
                     <span>AdRoll</span>
                 </div>
                 <div class="tool-card" data-tool="google-ads">
-                    <img src="<?= base_url('assets/images/tools-tech/google-ads.svg') ?>" alt="google-ads"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-ads.svg') ?>" alt="google-ads"  loading="lazy" decoding="async"  width="111" height="100" />
                     <span>Google Ads</span>
                 </div>
 
                 <div class="tool-card" data-tool="meta-ads-manager">
                     <img src="<?= base_url('assets/images/tools-tech/meta-ads-manager.svg') ?>"
-                        alt="Meta Ads Manager"  loading="lazy" decoding="async" />
+                        alt="Meta Ads Manager"  loading="lazy" decoding="async"  width="151" height="100" />
                     <span>Meta Ads Manager</span>
                 </div>
                 <div class="tool-card" data-tool="google-tag-manager">
                     <img src="<?= base_url('assets/images/tools-tech/google-tag-manager.svg') ?>"
-                        alt="google-tag-manager"  loading="lazy" decoding="async" />
+                        alt="google-tag-manager"  loading="lazy" decoding="async"  width="100" height="100" />
                     <span>Google Tag Manager</span>
                 </div>
                 <div class="tool-card" data-tool="hootsuite">
-                    <img src="<?= base_url('assets/images/tools-tech/hootsuite.svg') ?>" alt="hootsuite"  loading="lazy" decoding="async" />
+                    <img src="<?= base_url('assets/images/tools-tech/hootsuite.svg') ?>" alt="hootsuite"  loading="lazy" decoding="async"  width="100" height="100" />
                     <span>Hootsuite</span>
                 </div>
 
@@ -1632,7 +1632,7 @@
         
         <!-- Large Office Image Banner -->
         <div class="premium-why-bottom-banner">
-            <img class="img-fluid" src="<?= base_url('assets/images/bg-4r.webp') ?>" alt="Our Office Workspace" loading="lazy" decoding="async" >
+            <img class="img-fluid" src="<?= base_url('assets/images/bg-4r.webp') ?>" alt="Our Office Workspace" loading="lazy" decoding="async"  width="1512" height="760">
         </div>
     </div>
 </section>
@@ -1642,22 +1642,22 @@
     <div class="container">
         <div class="premium-badges-grid">
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/clutch-01.webp') ?>" alt="Clutch Rating Badge" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/clutch-01.webp') ?>" alt="Clutch Rating Badge" loading="lazy" decoding="async"  width="306" height="326">
             </div>
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/truestpilot-01.webp') ?>" alt="Trustpilot Rating Badge" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/truestpilot-01.webp') ?>" alt="Trustpilot Rating Badge" loading="lazy" decoding="async"  width="386" height="180">
             </div>
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/sortlist-01.webp') ?>" alt="Sortlist Rating Badge" class="sortlist-badge-img" loading="lazy" decoding="async">
+                <img src="<?= base_url('assets/images/sortlist-01.webp') ?>" alt="Sortlist Rating Badge" class="sortlist-badge-img" loading="lazy" decoding="async" width="516" height="160">
             </div>
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/goodfirms-01.webp') ?>" alt="GoodFirms Rating Badge" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/goodfirms-01.webp') ?>" alt="GoodFirms Rating Badge" loading="lazy" decoding="async"  width="314" height="270">
             </div>
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/digitalmarketing-01.webp') ?>" alt="Digital Marketing Agencies Rating Badge" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/digitalmarketing-01.webp') ?>" alt="Digital Marketing Agencies Rating Badge" loading="lazy" decoding="async"  width="252" height="306">
             </div>
             <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/marketing-agencies-01.webp.webp') ?>" alt="Marketing Agencies Rating Badge" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/marketing-agencies-01.webp.webp') ?>" alt="Marketing Agencies Rating Badge" loading="lazy" decoding="async"  width="374" height="220">
             </div>
         </div>
     </div>
@@ -1685,7 +1685,7 @@
                             <span class="platform-tab-title">Google Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/google.svg') ?>" alt="Google" class="platform-tab-icon" loading="lazy">
+                            <img src="<?= base_url('assets/images/icons/google.svg') ?>" alt="Google" class="platform-tab-icon" loading="lazy" width="800" height="800">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -1701,7 +1701,7 @@
                             <span class="platform-tab-title">Facebook Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/facebook.svg') ?>" alt="Facebook" class="platform-tab-icon" loading="lazy">
+                            <img src="<?= base_url('assets/images/icons/facebook.svg') ?>" alt="Facebook" class="platform-tab-icon" loading="lazy" width="65" height="65">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -1717,7 +1717,7 @@
                             <span class="platform-tab-title">Instagram Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/instagram.svg') ?>" alt="Instagram" class="platform-tab-icon" loading="lazy">
+                            <img src="<?= base_url('assets/images/icons/instagram.svg') ?>" alt="Instagram" class="platform-tab-icon" loading="lazy" width="65" height="65">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -1733,7 +1733,7 @@
                             <span class="platform-tab-title">LinkedIn Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/linkdin.svg') ?>" alt="LinkedIn" class="platform-tab-icon" loading="lazy">
+                            <img src="<?= base_url('assets/images/icons/linkdin.svg') ?>" alt="LinkedIn" class="platform-tab-icon" loading="lazy" width="77" height="65">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -1912,43 +1912,43 @@ document.addEventListener('DOMContentLoaded', function() {
                     <!-- Column 1: Upwards (di-01 to di-04) -->
                     <div class="scroll-column column-up">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async"  width="646" height="660">
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async"  width="646" height="660">
                         </div>
                     </div>
                     <!-- Column 2: Downwards (di-05 to di-08) -->
                     <div class="scroll-column column-down">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async"  width="646" height="660">
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async"  width="646" height="660">
                         </div>
                     </div>
                     <!-- Column 3: Upwards (di-09 to di-12) -->
                     <div class="scroll-column column-up">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async"  width="646" height="660">
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async" >
-                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async"  width="646" height="660">
                         </div>
                     </div>
                 </div>
@@ -2253,12 +2253,12 @@ include __DIR__ . '/component/client_reviews.php';
                         <a href="https://www.google.com/partners/agency?id=1975289574" target="_blank"
                             style="display: flex;">
                             <img src="<?= base_url('assets/images/home/partner1.svg') ?>" alt="Google Partner"
-                                class="partner-logo" loading="lazy" decoding="async" >
+                                class="partner-logo" loading="lazy" decoding="async"  width="169" height="76">
                         </a>
                     </div>
                     <div class="partner-badge">
                         <img src="<?= base_url('assets/images/home/partner2.svg') ?>" alt="Meta Business Partner"
-                            class="partner-logo" loading="lazy" decoding="async" >
+                            class="partner-logo" loading="lazy" decoding="async"  width="141" height="81">
                     </div>
                 </div>
             </div>
@@ -2282,15 +2282,15 @@ include __DIR__ . '/component/client_reviews.php';
     <div class="container">
         <div class="office-bar-row">
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-phone.svg') ?>" alt="Phone" class="bar-icon" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/home/dubai-phone.svg') ?>" alt="Phone" class="bar-icon" loading="lazy" decoding="async"  width="24" height="25">
                 <a href="tel:+971522831655">+971 52 283 1655</a>
             </div>
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-mail.svg') ?>" alt="Email" class="bar-icon" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/home/dubai-mail.svg') ?>" alt="Email" class="bar-icon" loading="lazy" decoding="async"  width="24" height="25">
                 <a href="mailto:info@brandstory.ae">info@brandstory.ae</a>
             </div>
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-location.svg') ?>" alt="Location" class="bar-icon" loading="lazy" decoding="async" >
+                <img src="<?= base_url('assets/images/home/dubai-location.svg') ?>" alt="Location" class="bar-icon" loading="lazy" decoding="async"  width="32" height="32">
                 <a target="_blank"
                     href="https://www.google.com/search?sca_esv=5aa11a5588fe31d3&kgmid=/g/11jn2396qs&q=Brandstory&shndl=30&shem=lcuae,lste,uaasie&source=sh/x/loc/uni/m1/1&kgs=0f7c634ee2c79aaf">G5,
                     Al Meheri Plaza, opp DBC Building, Al Khabaisi Area, Deira Dubai- 81577, United Arab Emirates</a>

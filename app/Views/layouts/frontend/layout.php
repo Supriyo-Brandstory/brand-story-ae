@@ -221,15 +221,15 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
     <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/css/global.css?v=1.1') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
     <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
         <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <?php else: ?>
-        <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet">
-        <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+        <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <?php endif; ?>
     <!-- Non-critical CSS loaded asynchronously -->
     <link href="<?= base_url('assets/css/swiper.css') ?>" rel="stylesheet" media="print" onload="this.media='all'">
@@ -237,7 +237,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <link href="<?= base_url('assets/css/ionicons.min.css') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.16/css/intlTelInput.css"
         integrity="sha512-gxWow8Mo6q6pLa1XH/CcH8JyiSDEtiwJV78E+D+QP0EVasFs8wKXq16G8CLD4CJ2SnonHr4Lm/yY2fSI2+cbmw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
 
     <!-- Deferred Scripts for fast initial mobile rendering & better INP -->
     <script>

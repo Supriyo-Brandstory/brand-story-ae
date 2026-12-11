@@ -8,7 +8,7 @@ if (!function_exists('base_url')) {
 }
 ?>
 <!-- Font & Bootstrap Icons for standalone view rendering -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
 
 <style>
     :root {

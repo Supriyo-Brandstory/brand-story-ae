@@ -11,7 +11,7 @@
                 </div>
             </div><!--col end-->
             <div class="col-lg-5"> <!--col start-->
-                <img class="w-100" src="/assets/images/careers-banner-img.png">
+                <img class="w-100" src="/assets/images/careers-banner-img.png" width="524" height="560" alt="Careers at BrandStory Dubai" decoding="async">
             </div><!--col end-->
         </div><!--Row End-->
     </div><!--Container End-->
