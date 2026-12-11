@@ -11,6 +11,10 @@ if ($seoData) {
         $meta['description'] = $seoData['meta_description'];
     }
 }
+// Page-specific meta description (overrides the admin SEO value for this URL)
+if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') === 'instagram-growth-agency-uae') {
+    $meta['description'] = 'BrandStory, an Instagram growth agency in the UAE, grows real GCC followers with viral Reels, verified influencers and ROI tracking. Book a strategy call.';
+}
 ?>
 
 <head>
@@ -157,18 +161,22 @@ if ($seoData) {
     <?php endif; ?>
 
     <?php if (!empty($seoData['other_script_or_tag'])): ?>
-        <!-- Dynamic SEO Scripts/Tags -->
-        <?= $seoData['other_script_or_tag'] ?>
+        <!-- Dynamic SEO Scripts/Tags (canonical tags removed here; one self-referencing canonical is printed below) -->
+        <?= preg_replace('/<link\b[^>]*\brel\s*=\s*["\']?canonical["\']?[^>]*>\s*/i', '', $seoData['other_script_or_tag']) ?>
         <!-- End Dynamic SEO Scripts/Tags -->
     <?php endif; ?>
 
+    <?php if ($clean_path === 'instagram-growth-agency-uae'): ?>
+    <!-- Page schema: Instagram Growth Agency UAE -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.brandstory.ae/#organization","name":"BrandStory","url":"https://www.brandstory.ae/","logo":"https://www.brandstory.ae/assets/images/logo.svg","email":"info@brandstory.ae","telephone":"+971522831655","address":{"@type":"PostalAddress","streetAddress":"G5, Al Meheri Plaza, opp DBC building, Al Khabaisi Area, Deira","addressLocality":"Dubai","postalCode":"81577","addressRegion":"Dubai","addressCountry":"AE"},"sameAs":["https://www.facebook.com/brandstoryuae/","https://www.instagram.com/brandstorydubai/","https://www.linkedin.com/company/brandstoryae/","https://www.youtube.com/@brandstoryuae7649","https://x.com/BrandStory_UAE"]},{"@type":"WebPage","@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#webpage","url":"https://www.brandstory.ae/instagram-growth-agency-uae/","name":"Instagram Growth Agency in UAE | BrandStory","description":"BrandStory, an Instagram growth agency in the UAE, grows real GCC followers with viral Reels, verified influencers and ROI tracking. Book a strategy call.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://www.brandstory.ae/#website","url":"https://www.brandstory.ae/","name":"BrandStory","publisher":{"@id":"https://www.brandstory.ae/#organization"}},"about":{"@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#service"},"breadcrumb":{"@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#breadcrumb"},"mainEntity":{"@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#faq"}},{"@type":"Service","@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#service","name":"Instagram Growth Agency UAE","serviceType":"Instagram growth and marketing","url":"https://www.brandstory.ae/instagram-growth-agency-uae/","description":"Organic GCC follower acquisition, viral short-form Reels production, verified UAE creator seeding, paid social amplification, and revenue-focused Instagram marketing for brands in the UAE.","provider":{"@id":"https://www.brandstory.ae/#organization"},"areaServed":[{"@type":"Country","name":"United Arab Emirates"},{"@type":"City","name":"Dubai"},{"@type":"City","name":"Abu Dhabi"},{"@type":"City","name":"Sharjah"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Instagram Growth Packages","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Starter Growth","description":"8 custom 4K Reels per month, Dubai and Northern Emirates targeting, basic profile optimization and monthly reporting."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Growth Accelerator","description":"16 high-production Reels per month, UAE and GCC-wide targeting, 4 vetted UAE creators per month, full Meta Ads setup and 1 studio day in the UAE."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Enterprise Dominance","description":"28+ cinema Reels and carousels per month, global and GCC high-net-worth targeting, 10+ creators per month, advanced Meta Ads and 2-3 on-site filming days per month."}}]}},{"@type":"BreadcrumbList","@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.brandstory.ae/"},{"@type":"ListItem","position":2,"name":"Instagram Growth Agency UAE","item":"https://www.brandstory.ae/instagram-growth-agency-uae/"}]},{"@type":"FAQPage","@id":"https://www.brandstory.ae/instagram-growth-agency-uae/#faq","mainEntity":[{"@type":"Question","name":"What makes BrandStory the best Instagram growth agency in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Unlike agencies that rely on dangerous third-party bots, engagement pods, or foreign click-farms, BrandStory focuses strictly on organic, algorithmic distribution, viral short-form video production, and verified UAE creator partnerships. We combine high-end Dubai studio production with performance marketing analytics to deliver real followers who actually buy."}},{"@type":"Question","name":"Do you use bots, automation scripts, or follow-unfollow tactics?","acceptedAnswer":{"@type":"Answer","text":"Absolutely not. We maintain a strict zero-tolerance policy against bots, mass follow-unfollow automation, and fake follower purchases. These outdated tactics violate Meta's terms, damage your engagement rate, and inevitably lead to shadowbans or permanent account termination. Every follower we generate is 100% human and acquired through authentic content discovery."}},{"@type":"Question","name":"How quickly can our brand expect to see measurable growth?","acceptedAnswer":{"@type":"Answer","text":"Most clients experience noticeable improvements in engagement, Reels views, and profile visits within the first 14 to 21 days as we optimize profile SEO and deploy retention-engineered Reels. Substantial audience compounding typically accelerates between months 2 and 4 as the Instagram algorithm recognizes your account's consistent watch time and share signals."}},{"@type":"Question","name":"Can you target local Emirati and GCC national audiences specifically?","acceptedAnswer":{"@type":"Answer","text":"Yes. We have specialized Arabic creative directors and bilingual copywriters who craft content tailored to Khaleeji culture, dialect nuances, and regional consumer aesthetics. By leveraging local trending audios, Emirati creator collaborations, and geo-targeted paid boosts, we attract high-net-worth GCC nationals."}},{"@type":"Question","name":"Do your packages include on-site filming and video production in Dubai?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our Growth Accelerator and Enterprise packages include dedicated filming days in Dubai, Abu Dhabi, and the Northern Emirates. Our video production crew provides cinema-grade cameras, professional studio lighting, audio engineering, and on-camera talent direction to capture high-converting visual assets."}},{"@type":"Question","name":"How do you measure ROI and sales conversion beyond follower numbers?","acceptedAnswer":{"@type":"Answer","text":"We implement full-funnel tracking utilizing Meta Conversions API (CAPI), UTM parameters, custom promotional codes, and direct-message automation funnels. You will see exactly how many website visits, lead form submissions, WhatsApp chats, and revenue dirhams were generated directly from your Instagram growth campaigns."}}]}]}</script>
+    <?php endif; ?>
+
     <?php 
-    // Automatic Canonical URL if not already rendered in other_script_or_tag
-    $hasCanonical = !empty($seoData['other_script_or_tag']) && preg_match('/<link\s+[^>]*rel=["\']canonical["\']/i', $seoData['other_script_or_tag']);
-    if (!$hasCanonical) {
-        $canonicalUrl = \App\Services\SitemapService::formatUrl($_SERVER['REQUEST_URI'] ?? '/');
-        echo '<link rel="canonical" href="' . htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
-    }
+    // Self-referencing canonical for every page: https://www.brandstory.ae + path + trailing slash (query strings dropped).
+    // Canonical tags saved in the admin SEO field are ignored (removed above).
+    $canonicalUrl = \App\Services\SitemapService::formatUrl($_SERVER['REQUEST_URI'] ?? '/');
+    $canonicalUrl = preg_replace('#^https?://[^/]+#i', 'https://www.brandstory.ae', $canonicalUrl);
+    echo '<link rel="canonical" href="' . htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
     ?>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,8 +278,10 @@ if ($seoData) {
                 el.addEventListener('focus', loadRecaptcha, { once: true });
                 el.addEventListener('mouseenter', loadRecaptcha, { once: true });
             });
-            // Fallback: load after 7 seconds if no interaction
+            // Fallback: load after 7 seconds if no interaction (skipped on interaction-only pages)
+            <?php if ($clean_path !== 'instagram-growth-agency-uae'): ?>
             setTimeout(loadRecaptcha, 7000);
+            <?php endif; ?>
         });
     </script>
 
@@ -305,15 +315,17 @@ if ($seoData) {
             })(window, document, 'script', 'dataLayer', 'GTM-PRDD8D7');
         }
 
-        // Load analytics on user interaction or idle fallback
+        // Load analytics on user interaction or idle fallback (idle fallback skipped on interaction-only pages)
         ['touchstart', 'scroll', 'mousemove', 'keydown', 'click'].forEach(function(evt) {
             window.addEventListener(evt, loadAnalytics, { once: true, passive: true });
         });
+        <?php if ($clean_path !== 'instagram-growth-agency-uae'): ?>
         if (window.requestIdleCallback) {
             requestIdleCallback(function() { setTimeout(loadAnalytics, 4000); });
         } else {
             window.addEventListener('load', function() { setTimeout(loadAnalytics, 5000); });
         }
+        <?php endif; ?>
     </script>
 
 </head>

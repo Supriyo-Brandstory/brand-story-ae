@@ -3092,7 +3092,7 @@ include __DIR__ . '/component/client_reviews.php';
                 <p class="new-cta-footer-text">
                     <a href="https://www.brandstory.ae/digital-marketing-agency-in-abu-dhabi/" class="text-white text-decoration-underline">Digital marketing Agency in Abu Dhabi</a>,
                     <a href="https://www.brandstory.ae/digital-marketing-agency-in-sharjah/" class="text-white text-decoration-underline">Digital Marketing Agency in Sharjah</a>,
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-sharjah/" class="text-white text-decoration-underline">Digital Marketing Agency in Ajman</a>,
+                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-ajman/" class="text-white text-decoration-underline">Digital Marketing Agency in Ajman</a>,
                     <a href="https://www.brandstory.ae/digital-marketing-agency-in-fujairah/" class="text-white text-decoration-underline">Digital Marketing Agency in Fujairah</a>,
                     <a href="https://www.brandstory.ae/digital-marketing-agency-in-ras-al-khaimah/" class="text-white text-decoration-underline">Digital Marketing Agency in Ras Al Khaimah</a>
                 </p>

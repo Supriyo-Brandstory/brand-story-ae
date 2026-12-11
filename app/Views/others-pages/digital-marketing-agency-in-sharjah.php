@@ -77,7 +77,7 @@
                                  organic traffic. Our SEO experts in Sharjah implement proven, data-driven strategies to enhance rankings, drive qualified visitors, 
                                  and help your business secure positions in SERPs.</p>
                             <div class="casestydies-readmore">
-                                <a href="/seo-agency-in-sharjah/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/seo-agency-in-sharjah/"><b>Explore SEO in Sharjah</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
@@ -88,7 +88,7 @@
                             <p class="mb-3 fs-20">Boost your brand’s presence with targeted social media marketing in Sharjah. We create compelling campaigns that
                                  capture attention, build meaningful connections, and engage audiences across Facebook, Instagram, TikTok, LinkedIn, and Twitter, helping your brand grow consistently in Sharjah.</p>
                             <div class="casestydies-readmore">
-                                <a href="/digital-marketing-agency-in-sharjah/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/social-media-marketing-agency-in-dubai/"><b>Explore social media marketing</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                             <p class="mb-3 fs-20">We deliver performance-focused PPC campaign management tailored for businesses in Sharjah. As a certified Google Partner and Meta Partner agency, we optimize pay-per-click
                                  campaigns to maximize reach, attract high-quality leads, and deliver the best possible return on investment.</p>
                             <div class="casestydies-readmore">
-                                <a href="/digital-marketing-agency-in-sharjah/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/pay-per-click-ppc-services-in-dubai/"><b>Explore PPC services</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
@@ -110,29 +110,29 @@
                             <p class="mb-3 fs-20">We offer professional email marketing services in Sharjah to engage your audience, nurture prospects, and increase conversions. Our team creates tailored email campaigns and
                                  templates that enable direct communication with customers while ensuring consistent, meaningful engagement.</p>
                             <div class="casestydies-readmore">
-                                <a href="/email-marketing-company-in-sharjah/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/email-marketing-company-in-sharjah/"><b>Explore email marketing in Sharjah</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 d-flex">
                         <div class="perks-main">
                             <img class="mb-4" src="<?= base_url('/assets/images/home/nimportance5.svg') ?>" width="60" height="60" loading="lazy" decoding="async" alt="Performance Marketing Icon">
-                            <h3 class="mb-3">Performance Marketing</span></h3>
+                            <h3 class="mb-3">Performance Marketing</h3>
                             <p class="mb-3 fs-20">Performance marketing is a growth-focused strategy centered on measurable business outcomes. We are a leading performance-driven digital marketing agency in Sharjah, delivering
                                  comprehensive full-funnel performance marketing services designed to drive sustainable and scalable business growth.</p>
                             <div class="casestydies-readmore">
-                                <a href="/full-funnel-performance-marketing/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/full-funnel-performance-marketing/"><b>Explore performance marketing</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 d-flex">
                         <div class="perks-main">
                             <img class="mb-4" src="<?= base_url('/assets/images/home/nimportance7.svg') ?>" width="60" height="60" loading="lazy" decoding="async" alt="Website Design Icon">
-                            <h3 class="mb-3">Website Design</span></h3>
+                            <h3 class="mb-3">Website Design</h3>
                             <p class="mb-3 fs-20">A website designed for an exceptional user experience is crucial for converting visitors into leads. In Sharjah, we create custom websites using the latest technologies, ensuring
                                  they are visually appealing, fully mobile-responsive, and easy to navigate for higher engagement and conversions.</p>
                             <div class="casestydies-readmore">
-                                <a href="/website-design-company-in-dubai/"><b>استكشف الخدمة</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
+                                <a href="/website-design-company-in-dubai/"><b>Explore website design</b> <img src="<?= base_url('/assets/images/home/readmore-arrow.svg') ?>" width="16" height="16" loading="lazy" decoding="async" alt="arrow"></a>
                             </div>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
 
 <section class="dm-faq-section sp-50">
     <div class="container">
-        <h2 class="text-center mb-lg-5 mb-4">Your Questions Answred</h2>
+        <h2 class="text-center mb-lg-5 mb-4">Your Questions Answered</h2>
         <div class="dm-faq-main max-1000">
             <div class="accordion accordion-flush" id="accordionFlushExample1">
 
@@ -535,6 +535,7 @@
 </script>
 
 <style>
+    .dm-faq-main .accordion-body p { color: #d9d9d9; }
     .bg-burjkhalifa::before {
         content: '';
         position: absolute;

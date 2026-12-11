@@ -1123,7 +1123,7 @@ class FrontendController extends Controller
     public function digitalmarketingagencyinsharjah()
     {
         $meta = [
-            //'classname' => 'dm-page service-page ppc'
+            'classname' => 'industry-page'
         ];
         return $this->view('others-pages/digital-marketing-agency-in-sharjah', ['meta' => $meta]);
     }
