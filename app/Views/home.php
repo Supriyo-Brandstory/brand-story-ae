@@ -244,45 +244,39 @@
                 </div>
             </div>
 
-            <!-- Dotted Dubai Coastline Map (SVG + JS dot matrix) -->
+            <!-- Dotted UAE Map Image + Overlay Pin -->
             <div class="bs-map-visual-wrap">
-                <svg class="bs-dubai-map-svg" id="bsDubaiDotMap" viewBox="0 0 920 460" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#855BFF" stop-opacity="0.48"/>
-                            <stop offset="100%" stop-color="#855BFF" stop-opacity="0"/>
-                        </radialGradient>
-                    </defs>
+                <div class="bs-map-canvas">
+                    <img src="<?= base_url('assets/images/map.png') ?>" alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async">
+                    <svg class="bs-dubai-map-svg bs-map-overlay-svg" id="bsDubaiDotMap" viewBox="0 0 1594 1197" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#855BFF" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#855BFF" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
 
-                    <!-- Soft purple glow behind Al Khabaisi / Deira pin (25.262923, 55.3329919) -->
-                    <circle class="bs-pin-halo" cx="700" cy="129" r="82" fill="url(#bsPinHalo)"/>
+                        <!-- Soft purple glow behind Al Khabaisi / Deira pin -->
+                        <circle class="bs-pin-halo" cx="1210" cy="370" r="150" fill="url(#bsPinHalo)"/>
 
-                    <!-- Leader lines from stats dividers to Deira pin (700, 129) -->
-                    <polyline id="bsLeaderLine1" points="0,105 460,105 692,129" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3" fill="none" class="bs-leader-line"/>
-                    <polyline id="bsLeaderLine2" points="0,278 420,278 692,129" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3" fill="none" class="bs-leader-line"/>
+                        <!-- Leader lines from stats dividers to Deira pin (1210, 370) -->
+                        <polyline id="bsLeaderLine1" points="-400,260 650,260 1194,366" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="6 6" fill="none" class="bs-leader-line"/>
+                        <polyline id="bsLeaderLine2" points="-400,680 580,680 1194,374" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="6 6" fill="none" class="bs-leader-line"/>
 
-                    <!-- Dot matrix container populated by script -->
-                    <g id="bsMapDotsLayer"></g>
-
-                    <!-- Geographic Labels -->
-                    <text x="580" y="34" fill="rgba(255,255,255,0.45)" font-size="11" font-weight="500" letter-spacing="0.4">Deira Islands</text>
-                    <text x="556" y="185" fill="rgba(255,255,255,0.38)" font-size="10.5" font-weight="500" letter-spacing="0.3">Dubai Creek</text>
-                    <text x="225" y="395" fill="rgba(255,255,255,0.45)" font-size="11" font-weight="500" letter-spacing="0.4">Palm Jumeirah</text>
-                    <text x="145" y="295" fill="rgba(255,255,255,0.32)" font-size="11" font-style="italic" letter-spacing="0.5">Arabian Gulf</text>
-
-                    <!-- Clickable Office Pin Pill (25.262923° N, 55.3329919° E) -->
-                    <a href="https://www.google.com/maps/place/BrandStory+%7C+Marketing+Agency+in+Dubai/@25.262923,55.3329919,17z" target="_blank" rel="noopener" aria-label="BrandStory Office Location on Google Maps">
-                        <g transform="translate(700, 129)" style="cursor: pointer;">
-                            <circle class="bs-pin-ripple" cx="0" cy="0" r="10" fill="none" stroke="#855BFF" stroke-width="1.5"/>
-                            <circle class="bs-pin-ring" cx="0" cy="0" r="12" fill="rgba(133, 91, 255, 0.32)"/>
-                            <circle cx="0" cy="0" r="5" fill="#855BFF" stroke="#ffffff" stroke-width="1.5"/>
-                            <g transform="translate(14, -13)">
-                                <rect x="0" y="0" width="124" height="26" rx="13" fill="#18181f" stroke="rgba(133,91,255,0.65)" stroke-width="1"/>
-                                <text x="62" y="16.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
+                        <!-- Clickable Office Pin Pill (Dubai, Deira - Al Meheri Plaza) -->
+                        <a href="https://www.google.com/maps/place/BrandStory+%7C+Marketing+Agency+in+Dubai/@25.262923,55.3329919,17z" target="_blank" rel="noopener" aria-label="BrandStory Office Location on Google Maps">
+                            <g transform="translate(1210, 370) scale(1.7)" style="cursor: pointer;">
+                                <circle class="bs-pin-ripple" cx="0" cy="0" r="10" fill="none" stroke="#855BFF" stroke-width="1.5"/>
+                                <circle class="bs-pin-ring" cx="0" cy="0" r="12" fill="rgba(133, 91, 255, 0.35)"/>
+                                <circle cx="0" cy="0" r="5" fill="#855BFF" stroke="#ffffff" stroke-width="1.5"/>
+                                <g transform="translate(14, -13)">
+                                    <rect x="0" y="0" width="124" height="26" rx="13" fill="#18181f" stroke="rgba(133,91,255,0.75)" stroke-width="1"/>
+                                    <text x="62" y="16.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
+                                </g>
                             </g>
-                        </g>
-                    </a>
-                </svg>
+                        </a>
+                    </svg>
+                </div>
 
                 <!-- Floating Dark Glass UAE Card -->
                 <div class="bs-uae-card">
@@ -3127,104 +3121,10 @@ include __DIR__ . '/component/client_reviews.php';
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        const dotsLayer = document.getElementById("bsMapDotsLayer");
-        if (!dotsLayer) return;
-
-        const svgNS = "http://www.w3.org/2000/svg";
-        // Exact BrandStory office coordinates: 25.262923° N, 55.3329919° E (Al Khabaisi, Deira)
-        const pinX = 700;
-        const pinY = 129;
-        const step = 7.5;
-
-        // Geographically projected Dubai coastline polygon (55.08E..55.43E, 25.06N..25.33N)
-        const coastPoly = [
-            [920, 14], [725, 40], [643, 95], [612, 115], [575, 126],
-            [554, 173], [458, 266], [396, 319], [355, 375], [293, 417],
-            [211, 445], [920, 445]
-        ];
-
-        function pointInPoly(x, y, poly) {
-            let inside = false;
-            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-                const xi = poly[i][0], yi = poly[i][1];
-                const xj = poly[j][0], yj = poly[j][1];
-                const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
-                if (intersect) inside = !inside;
-            }
-            return inside;
-        }
-
-        function inIslandFeature(x, y) {
-            // Palm Jumeirah (25.112° N, 55.139° E -> ~301, 364)
-            const dxP = x - 301, dyP = y - 364;
-            const distP = Math.hypot(dxP, dyP);
-            if (distP > 24 && distP < 32 && y < 380) return true; // Crescent
-            if (distP <= 21 && (Math.abs(dxP) < 4 || Math.abs(dyP) < 4 || Math.abs(dxP - dyP) < 3.5)) return true; // Trunk & fronds
-
-            // Deira Islands (25.302° N, 55.295° E -> ~622, 69)
-            const dxD = x - 622, dyD = y - 69;
-            if (dxD * dxD + dyD * dyD < 760 && ((Math.round(x) + Math.round(y)) % 2 === 0)) return true;
-
-            // The World Islands (25.220° N, 55.165° E -> ~355, 196)
-            const dxW = x - 355, dyW = y - 196;
-            if (dxW * dxW + dyW * dyW < 520 && (Math.round(x * 3 + y * 5) % 4 === 0)) return true;
-
-            return false;
-        }
-
-        function isInDubaiCreek(x, y) {
-            // Creek runs from mouth (612, 115) -> Maktoum (665, 148) -> Al Garhoud (694, 173) -> Ras Al Khor (705, 235)
-            // Keep Al Khabaisi (700, 129) cleanly north of the Creek!
-            const segs = [
-                [612, 115, 665, 148, 8],
-                [665, 148, 694, 173, 7.5],
-                [694, 173, 705, 235, 9]
-            ];
-            for (const [x1, y1, x2, y2, w] of segs) {
-                const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
-                let t = ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / l2;
-                t = Math.max(0, Math.min(1, t));
-                const px = x1 + t * (x2 - x1);
-                const py = y1 + t * (y2 - y1);
-                if (Math.hypot(x - px, y - py) < w) return true;
-            }
-            return false;
-        }
-
-        const frag = document.createDocumentFragment();
-        for (let y = 24; y < 448; y += step) {
-            for (let x = 135; x < 908; x += step) {
-                if (isInDubaiCreek(x, y)) continue;
-
-                if (pointInPoly(x, y, coastPoly) || inIslandFeature(x, y)) {
-                    const dist = Math.hypot(x - pinX, y - pinY);
-                    const isAccent = dist < 38;
-                    const circle = document.createElementNS(svgNS, "circle");
-                    circle.setAttribute("cx", x.toFixed(1));
-                    circle.setAttribute("cy", y.toFixed(1));
-                    circle.setAttribute("r", isAccent ? "2.1" : "1.3");
-                    circle.setAttribute("fill", isAccent ? "#855BFF" : "rgba(255, 255, 255, 0.22)");
-                    if (isAccent) {
-                        circle.setAttribute("opacity", Math.max(0.45, 1 - dist / 46).toFixed(2));
-                    }
-                    frag.appendChild(circle);
-                }
-            }
-        }
-        dotsLayer.appendChild(frag);
-
-        // Responsive SVG viewBox zoom + align dashed leader lines on desktop
+        // Align dashed leader lines on desktop with map.png (1594x1197 viewBox)
         function updateMapLayout() {
             const svg = document.getElementById("bsDubaiDotMap");
             if (!svg) return;
-
-            if (window.innerWidth <= 767) {
-                svg.setAttribute("viewBox", "240 0 640 460");
-            } else if (window.innerWidth <= 991) {
-                svg.setAttribute("viewBox", "190 0 710 460");
-            } else {
-                svg.setAttribute("viewBox", "0 0 920 460");
-            }
 
             if (window.innerWidth <= 991) return;
 
@@ -3238,14 +3138,14 @@ include __DIR__ . '/component/client_reviews.php';
 
             const updateLine = (divider, lineEl, elbowOffset, targetY) => {
                 const dRect = divider.getBoundingClientRect();
-                const startX = ((dRect.right - svgRect.left) / svgRect.width) * 920;
-                const startY = ((dRect.top + dRect.height / 2 - svgRect.top) / svgRect.height) * 460;
-                const elbowX = Math.min(620, Math.max(startX + 40, startX + elbowOffset));
-                lineEl.setAttribute("points", `${startX.toFixed(1)},${startY.toFixed(1)} ${elbowX.toFixed(1)},${startY.toFixed(1)} 692,${targetY}`);
+                const startX = ((dRect.right - svgRect.left) / svgRect.width) * 1594;
+                const startY = ((dRect.top + dRect.height / 2 - svgRect.top) / svgRect.height) * 1197;
+                const elbowX = Math.min(1020, Math.max(startX + 60, startX + elbowOffset));
+                lineEl.setAttribute("points", `${startX.toFixed(1)},${startY.toFixed(1)} ${elbowX.toFixed(1)},${startY.toFixed(1)} 1194,${targetY}`);
             };
 
-            updateLine(dividers[0], line1, 180, 127);
-            updateLine(dividers[1], line2, 140, 131);
+            updateLine(dividers[0], line1, 320, 366);
+            updateLine(dividers[1], line2, 240, 374);
         }
 
         updateMapLayout();

@@ -8534,8 +8534,29 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
 .bs-map-visual-wrap {
     position: relative;
     flex: 1;
-    margin-left: -90px;
+    margin-left: -40px;
     min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.bs-map-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 1594 / 1197;
+    margin-left: auto;
+}
+
+.bs-uae-map-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    opacity: 0.42;
+    mix-blend-mode: screen;
+    pointer-events: none;
 }
 
 .bs-dubai-map-svg {
@@ -8544,8 +8565,16 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
     display: block;
 }
 
+.bs-map-overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
 .bs-pin-halo {
-    transform-origin: 700px 129px;
+    transform-origin: 1210px 370px;
     animation: bsPinHaloPulse 2.6s ease-in-out infinite;
 }
 
@@ -8866,6 +8895,12 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
         min-height: auto;
         overflow: hidden;
         margin-bottom: 12px;
+        display: block;
+    }
+
+    .bs-map-canvas {
+        max-width: 100%;
+        margin: 0 auto;
     }
 
     .bs-dubai-map-svg {
