@@ -204,6 +204,7 @@ if ($seoData) {
     <meta name="Distribution" content="global">
     <meta name="audience" content="all">
     <meta name="google-site-verification" content="tfc8yiIbjwFNQYRcPeVYpyeNyThCNDZcJ3fwq1jkuAM">
+    <meta name="business-profile-verification" content="qJ0zLOrNti3odTNBNF8o1LWNi9Etcmfb8zXuASmVn2U">
 
     <!-- Critical & Core CSS -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
