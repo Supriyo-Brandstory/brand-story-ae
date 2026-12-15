@@ -50,11 +50,11 @@ Route::get('/full-funnel-performance-marketing', 'FrontendController@fullFunnelP
 Route::get('/email-marketing-company-in-dubai', 'FrontendController@emailMarketingDubai', 'emailmarketingdubai');
 // Route::get('/email-marketing-company-in-dubai-2', 'FrontendController@emailMarketingDubai2', 'emailmarketingdubai2');
 
-Route::get('/pay-per-click-ppc-services-in-dubai', 'FrontendController@payPerClickServicesDubai', 'payperclickservicesdubai');
+// Route::get('/pay-per-click-ppc-services-in-dubai', 'FrontendController@payPerClickServicesDubai', 'payperclickservicesdubai');
 // Route::get('/pay-per-click-ppc-services-in-dubai-2', 'FrontendController@payPerClickServicesDubai2', 'payperclickservicesdubai2');
 Route::get('/search-engine-marketing-agency-in-dubai', 'FrontendController@searchEngineMarketingAgencyDubai', 'searchenginemarketingagencydubai');
 Route::get('/ecommerce-seo-services-in-dubai', 'FrontendController@ecommerceSeoServicesDubai', 'ecommerceseoservicesdubai');
-Route::get('/local-seo-services-in-dubai', 'FrontendController@localSeoServicesDubai', 'localseoservicesdubai');
+// Route::get('/local-seo-services-in-dubai', 'FrontendController@localSeoServicesDubai', 'localseoservicesdubai');
 Route::get('/video-marketing-agency-dubai', 'FrontendController@videoMarketingDubai', 'videomarketingdubai');
 // Route::get('/video-marketing-agency-dubai-2', 'FrontendController@videoMarketingDubai2', 'videomarketingdubai2');
 Route::get('/facebook-marketing-agency-in-dubai', 'FrontendController@facebookMarketingDubai', 'facebookmarketingdubai');
@@ -67,7 +67,7 @@ Route::get('/twitter-advertising-dubai-2', 'FrontendController@twitterMarketingD
 Route::get('/pinterest-advertising-services-in-dubai', 'FrontendController@pinterestMarketingDubai', 'pinterestmarketingdubai');
 Route::get('/pinterest-advertising-services-in-dubai-2', 'FrontendController@pinterestMarketingDubai2', 'pinterestmarketingdubai2');
 Route::get('/tiktok-marketing-agency-in-dubai', 'FrontendController@tiktokMarketingDubai', 'tiktokmarketingdubai');
-Route::get('/seo-audit-services-in-dubai', 'FrontendController@seoAuditServicesInDubai', 'seoauditservicesdubai');
+// Route::get('/seo-audit-services-in-dubai', 'FrontendController@seoAuditServicesInDubai', 'seoauditservicesdubai');
 Route::get('/online-reputation-management-services-in-dubai', 'FrontendController@onlineReputationManagementServicesInDubai', 'onlinereputationmanagementservicesindubai');
 Route::get('/content-marketing-agency-dubai', 'FrontendController@contentMarketingAgencyDubai', 'contentmarketingagencydubai');
 Route::get('/ui-ux-design-company-in-dubai', 'FrontendController@uiuxDesignCompanyInDubai', 'uiuxdesigncompanyindubai');
@@ -98,15 +98,15 @@ Route::post('/seo-calculator/submit', 'FrontendController@submitSeoCalculator', 
 Route::get('/digital-cost-calculator', 'FrontendController@digitalCostCalculator', 'digital.cost.calculator');
 Route::post('/digital-cost-calculator/submit', 'FrontendController@submitDigitalCostCalculator', 'digital.cost.calculator.submit');
 
-Route::get('/real-estate-marketing-services-2', 'FrontendController@realEstateMerketingServices2', 'realestatemerketingservices2_root');
+// Route::get('/real-estate-marketing-services-2', 'FrontendController@realEstateMerketingServices2', 'realestatemerketingservices2_root');
 
 // industries
 Route::group(['prefix' => '/industries'], function () {
     Route::get('/', 'FrontendController@industries', 'industries');
-    Route::get('/real-estate-marketing-services', 'FrontendController@realEstateMerketingServices', 'realestatemerketingservices');
-    Route::get('/real-estate-marketing-services-2', 'FrontendController@realEstateMerketingServices2', 'realestatemerketingservices2');
+    // Route::get('/real-estate-marketing-services', 'FrontendController@realEstateMerketingServices', 'realestatemerketingservices');
+    // Route::get('/real-estate-marketing-services-2', 'FrontendController@realEstateMerketingServices2', 'realestatemerketingservices2');
     Route::get('/real-estate-ppc-agency-in-dubai-uae', 'FrontendController@realEstatePpcServices', 'realestateppcservices');
-    Route::get('/real-estate-seo-agency-in-dubai-uae', 'FrontendController@realEstateSeoServices', 'realestateseoservices');
+    // Route::get('/real-estate-seo-agency-in-dubai-uae', 'FrontendController@realEstateSeoServices', 'realestateseoservices');
     Route::get('/e-commerce-marketing-service', 'FrontendController@ecommerceMarketingServices', 'ecommercemarketingservices');
     Route::get('/healthcare-marketing-services', 'FrontendController@healthcareMarketingServices', 'healthcaremarketingservices');
     Route::get('/education-marketing-services', 'FrontendController@educationMarketingServices', 'educationmarketingservices');
