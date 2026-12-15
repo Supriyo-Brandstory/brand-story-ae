@@ -27,7 +27,7 @@
                                 </li>
 
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/email-marketing.png" alt="E-mail Marketing" width="30" height="30" loading="lazy" decoding="async"> <a href="<?= route('emailmarketingdubai') ?>">E-mail Marketing</a></li>
-                                <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/pay-per-click.png" alt="Pay-Per-Click Services" width="30" height="30" loading="lazy" decoding="async"><a href="<?= route('payperclickservicesdubai') ?>">PPC Services</a></li>
+                                <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/pay-per-click.png" alt="Pay-Per-Click Services" width="30" height="30" loading="lazy" decoding="async"><a href="/pay-per-click-ppc-services-in-dubai/">PPC Services</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/video-marketing.png" alt="Video Marketing" width="30" height="30" loading="lazy" decoding="async"><a href="<?= route('videomarketingdubai') ?>">Video Marketing</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/b2b-services.png" alt="Influencer Marketing" width="30" height="30" loading="lazy" decoding="async"> <a href="/influencer-marketing-agency-in-dubai/">Influencer Marketing</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/b2b-services.png" alt="Festive Marketing" width="30" height="30" loading="lazy" decoding="async"> <a href="/festive-season-marketing-agency-in-dubai/">Festive Marketing</a></li>
