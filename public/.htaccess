@@ -70,6 +70,7 @@ RewriteRule ^blogs?/website-design-agency-in-dubai/?$ /website-design-company-in
 RewriteCond %{REQUEST_METHOD} !POST
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ /$1/ [L,R=301]
 
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -181,6 +181,11 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
+    <!-- Preload the two Poppins files used in the hero (600 title/button, 400 text) so the font swap happens before first paint -->
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2" crossorigin>
+    <?php endif; ?>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://www.gstatic.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
@@ -215,12 +220,20 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <meta name="business-profile-verification" content="qJ0zLOrNti3odTNBNF8o1LWNi9Etcmfb8zXuASmVn2U">
 
     <!-- Critical & Core CSS -->
+    <?php if (!($clean_path === '' || $clean_path === 'index.php')): ?>
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <?php endif; ?>
+    <!-- Homepage: Poppins is declared inline below (hero weights 400/600 use font-display:optional + preload = no font-swap layout shift); Hanken Grotesk still comes from global.min.css -->
 
     <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
         <style id="critical-hero-css">
             *,::after,::before{box-sizing:border-box}
+            @font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+            @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+            @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+            @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+            @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
             :root{--font-main:'Poppins',sans-serif;--font-size-h1:26px;--line-height-h1:38px}
             @media(min-width:992px){:root{--font-size-h1:42px;--line-height-h1:58px}}
             @media(min-width:1336px){:root{--font-size-h1:48px;--line-height-h1:60px}}
@@ -272,23 +285,18 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
                 .premium-slider-container{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;height:auto;min-height:440px;width:100%;position:relative}
                 .premium-slide{grid-column:1/2;grid-row:1/2;position:relative;display:flex;align-items:center;width:100%;height:100%;min-height:440px;padding:40px 0}
                 .premium-slide-bg{object-position:left}
-                .premium-slide-subtitle{margin-bottom:30px}
+                .premium-slide-subtitle{margin-bottom:30px;font-size:16px!important}
+                .premium-slide-title{font-size:34px!important}
                 .premium-slider-dots{bottom:25px}
             }
         </style>
-        <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet" media="print" onload="this.media='all'">
-        <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet" media="print" onload="this.media='all'">
-        <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet" media="print" onload="this.media='all'">
-        <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet" media="print" onload="this.media='all'">
-        <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet" media="print" onload="this.media='all'">
-        <noscript>
-            <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
-            <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
-            <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
-            <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
-            <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
-        </noscript>
-        <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+        <!-- Layout CSS is render-blocking on the homepage: loading it async made the header and hero jump when it arrived (mobile CLS up to 0.97) -->
+        <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <?php elseif ($clean_path === 'digital-marketing-agency-in-sharjah' || $clean_path === 'digital-marketing-agency-in-ajman' || $clean_path === 'digital-marketing-agency-in-fujairah'): ?>
         <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">

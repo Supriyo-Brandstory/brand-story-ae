@@ -247,7 +247,7 @@
                 <div class="bs-stat-block bs-stat-uae-mobile">
                     <div class="bs-stat-uae-left">
                         <span class="bs-stat-number mb-0">UAE</span>
-                        <span class="bs-uae-flag" aria-label="UAE Flag">
+                        <span class="bs-uae-flag" aria-hidden="true">
                             <span class="bs-flag-pole">
                                 <span class="bs-flag-finial"></span>
                             </span>
@@ -309,7 +309,7 @@
                 <div class="bs-uae-card">
                     <div class="bs-uae-card-top">
                         <span class="bs-uae-code">UAE</span>
-                        <span class="bs-uae-flag" aria-label="UAE Flag">
+                        <span class="bs-uae-flag" aria-hidden="true">
                             <span class="bs-flag-pole">
                                 <span class="bs-flag-finial"></span>
                             </span>
