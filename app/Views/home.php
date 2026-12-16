@@ -414,7 +414,9 @@
                     <div class="col-lg-6 col-md-12">
                         <div class="premium-cs-row-img-wrap">
                             <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-01.webp') ?>"
+                            <img src="<?= base_url('assets/images/home-case-01-768.webp') ?>"
+                                srcset="<?= base_url('assets/images/home-case-01-768.webp') ?> 768w, <?= base_url('assets/images/home-case-01.webp') ?> 1169w"
+                                sizes="(max-width: 991px) 92vw, 600px"
                                 width="600" height="338" alt="Sand Dollar Dubai- Ecommerce" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
                         </div>
                     </div>
@@ -443,7 +445,10 @@
                     <div class="col-lg-6 col-md-12">
                         <div class="premium-cs-row-img-wrap">
                             <span class="premium-cs-row-badge">Branding & Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-02.webp') ?>" width="600" height="338" alt="TravelEX"
+                            <img src="<?= base_url('assets/images/home-case-02-768.webp') ?>"
+                                srcset="<?= base_url('assets/images/home-case-02-768.webp') ?> 768w, <?= base_url('assets/images/home-case-02.webp') ?> 1169w"
+                                sizes="(max-width: 991px) 92vw, 600px"
+                                width="600" height="338" alt="TravelEX"
                                 class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
                         </div>
                     </div>
@@ -473,7 +478,10 @@
                     <div class="col-lg-6 col-md-12">
                         <div class="premium-cs-row-img-wrap">
                             <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-03.webp') ?>" width="600" height="338" alt="Crystal Plaza"
+                            <img src="<?= base_url('assets/images/home-case-03-768.webp') ?>"
+                                srcset="<?= base_url('assets/images/home-case-03-768.webp') ?> 768w, <?= base_url('assets/images/home-case-03.webp') ?> 1169w"
+                                sizes="(max-width: 991px) 92vw, 600px"
+                                width="600" height="338" alt="Crystal Plaza"
                                 class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
                         </div>
                     </div>
@@ -503,7 +511,10 @@
                     <div class="col-lg-6 col-md-12">
                         <div class="premium-cs-row-img-wrap">
                             <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-04.webp') ?>" width="600" height="338" alt="NIMS School"
+                            <img src="<?= base_url('assets/images/home-case-04-768.webp') ?>"
+                                srcset="<?= base_url('assets/images/home-case-04-768.webp') ?> 768w, <?= base_url('assets/images/home-case-04.webp') ?> 1169w"
+                                sizes="(max-width: 991px) 92vw, 600px"
+                                width="600" height="338" alt="NIMS School"
                                 class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
                         </div>
                     </div>
@@ -533,7 +544,9 @@
                     <div class="col-lg-6 col-md-12">
                         <div class="premium-cs-row-img-wrap">
                             <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-05.webp') ?>"
+                            <img src="<?= base_url('assets/images/home-case-05-768.webp') ?>"
+                                srcset="<?= base_url('assets/images/home-case-05-768.webp') ?> 768w, <?= base_url('assets/images/home-case-05.webp') ?> 1169w"
+                                sizes="(max-width: 991px) 92vw, 600px"
                                 width="600" height="338" alt="Wipro Infrastructure Engineering" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
                         </div>
                     </div>
