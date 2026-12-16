@@ -1,8 +1,15 @@
 <section class="premium-hero-slider">
     <div class="premium-slider-container">
         <!-- Slide 1 -->
-        <div class="premium-slide active"
-            style="background-image: url('<?= base_url('assets/images/email/banner02.webp') ?>');">
+        <div class="premium-slide active">
+            <picture>
+                <source media="(max-width: 767px)" srcset="<?= base_url('assets/images/email/banner02-mobile.webp') ?>">
+                <img src="<?= base_url('assets/images/email/banner02.webp') ?>"
+                    alt="Top-rated Digital Marketing Consulting Agency in Dubai"
+                    width="1512" height="800"
+                    fetchpriority="high" decoding="sync"
+                    class="premium-slide-bg">
+            </picture>
             <div class="container">
                 <div class="premium-slide-content">
                     <h1 class="premium-slide-title">Top-rated Digital Marketing <span class="premium-purple-highlight">Consulting Agency</span> in Dubai</h1>
@@ -24,7 +31,7 @@
             </div>
         </div>
         <!-- Slide 2 -->
-        <div class="premium-slide" style="background-image: url('<?= base_url('assets/images/banner03.webp') ?>');">
+        <div class="premium-slide" data-bg="<?= base_url('assets/images/banner03.webp') ?>">
             <div class="container">
                 <div class="premium-slide-content">
                     <h2 class="premium-slide-title">ROI-Focused <span
@@ -72,6 +79,13 @@
         let slideInterval;
         const intervalTime = 6000;
 
+        function loadSlideBg(slide) {
+            if (slide && slide.dataset.bg) {
+                slide.style.backgroundImage = "url('" + slide.dataset.bg + "')";
+                delete slide.dataset.bg;
+            }
+        }
+
         function showSlide(index) {
             if (index >= slides.length) {
                 currentSlide = 0;
@@ -83,6 +97,7 @@
 
             slides.forEach((slide, i) => {
                 if (i === currentSlide) {
+                    loadSlideBg(slide);
                     slide.classList.add('active');
                 } else {
                     slide.classList.remove('active');
@@ -133,6 +148,12 @@
         });
 
         startSlideShow();
+
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                slides.forEach(loadSlideBg);
+            }, 1500);
+        });
     });
 </script>
 
@@ -142,7 +163,10 @@
             <!-- Left Side: Image -->
             <div class="col-lg-6 mb-4 mb-lg-0">
                 <div class="premium-perf-img-wrap">
-                    <img src="<?= base_url('assets/images/digital-01.webp') ?>" width="1332" height="1302"
+                    <img src="<?= base_url('assets/images/digital-01-700.webp') ?>"
+                        srcset="<?= base_url('assets/images/digital-01-700.webp') ?> 700w, <?= base_url('assets/images/digital-01.webp') ?> 1332w"
+                        sizes="(max-width: 991px) 92vw, 680px"
+                        width="1332" height="1302"
                         alt="Digital Marketing Agency Dubai" class="img-fluid premium-perf-img" loading="lazy" decoding="async" >
                 </div>
             </div>
@@ -247,7 +271,10 @@
             <!-- Dotted UAE Map Image + Overlay Pin -->
             <div class="bs-map-visual-wrap">
                 <div class="bs-map-canvas">
-                    <img src="<?= base_url('assets/images/map.png') ?>" alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async" width="1594" height="1197">
+                    <img src="<?= base_url('assets/images/map-760.webp') ?>"
+                        srcset="<?= base_url('assets/images/map-760.webp') ?> 760w, <?= base_url('assets/images/map.webp') ?> 1594w"
+                        sizes="(max-width: 991px) 92vw, 721px"
+                        alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async" width="1594" height="1197">
                     <svg class="bs-dubai-map-svg bs-map-overlay-svg" id="bsDubaiDotMap" viewBox="0 0 1594 1197" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">

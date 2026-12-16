@@ -34,7 +34,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
     if ($clean_path === '' || $clean_path === 'index.php') {
         $lcp_image = base_url('assets/images/email/banner02.webp');
-        $lcp_mobile = base_url('assets/images/email/banner02.webp');
+        $lcp_mobile = base_url('assets/images/email/banner02-mobile.webp');
     } elseif (strpos($current_url, 'seo-services-company-in-dubai') !== false) {
         $lcp_image = '/assets/images/seo-lp/dubai/our-capabilities.png';
     } elseif (strpos($current_url, 'social-media-marketing-agency-in-dubai') !== false) {
@@ -223,7 +223,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
-    <?php if ($clean_path === '' || $clean_path === 'index.php' || $clean_path === 'digital-marketing-agency-in-sharjah' || 'digital-marketing-agency-in-ajman' || 'digital-marketing-agency-in-fujairah'): ?>
+    <?php if ($clean_path === '' || $clean_path === 'index.php' || $clean_path === 'digital-marketing-agency-in-sharjah' || $clean_path === 'digital-marketing-agency-in-ajman' || $clean_path === 'digital-marketing-agency-in-fujairah'): ?>
         <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">

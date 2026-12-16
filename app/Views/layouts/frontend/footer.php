@@ -261,7 +261,7 @@ $stickyServices = $stickyServices ?? [
     class="unique-sticky-btn unique-sticky-call mobile-only"
     href="tel:+971522831655"
     aria-label="Call us">
-    <img src="/assets/images/call-sticky.png" width="24" height="24" alt="" class="unique-sticky-icon" />
+    <img src="/assets/images/call-sticky-48.webp" width="24" height="24" alt="" class="unique-sticky-icon" loading="lazy" decoding="async" />
     <span class="unique-sticky-label">Call Us</span>
   </a>
 
