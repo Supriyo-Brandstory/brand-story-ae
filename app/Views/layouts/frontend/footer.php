@@ -270,7 +270,7 @@ $stickyServices = $stickyServices ?? [
   <a
     class="unique-sticky-btn unique-sticky-msg uniq-contact-lead-btn d-md-none "
     href="javascript:void(0);">
-    <img src="/assets/images/mail-sticky.png" width="24" height="24" alt="" class="unique-sticky-icon uniq-contact-lead-btn" />
+    <img src="/assets/images/mail-sticky-48.webp" width="24" height="24" alt="" class="unique-sticky-icon uniq-contact-lead-btn" loading="lazy" decoding="async" />
     <span class="unique-sticky-label">Enquire</span>
   </a>
 

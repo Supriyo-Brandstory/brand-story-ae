@@ -215,19 +215,29 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <meta name="business-profile-verification" content="qJ0zLOrNti3odTNBNF8o1LWNi9Etcmfb8zXuASmVn2U">
 
     <!-- Critical & Core CSS -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
     <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
-    <?php if ($clean_path === '' || $clean_path === 'index.php' || $clean_path === 'digital-marketing-agency-in-sharjah' || $clean_path === 'digital-marketing-agency-in-ajman' || $clean_path === 'digital-marketing-agency-in-fujairah'): ?>
+    <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
+        <style id="critical-hero-css">.premium-hero-slider{position:relative;width:100%;height:90vh;min-height:600px;overflow:hidden;background-color:#0f0f10}.premium-slider-container{width:100%;height:100%;position:relative}.premium-slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;visibility:hidden;background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;align-items:center;z-index:1}.premium-slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none}.premium-slide.active{opacity:1;visibility:visible;z-index:2}.premium-slide .container{position:relative;z-index:3}.premium-slide-content{max-width:900px;padding:0 15px;text-align:left}.premium-slide-title{line-height:1.25;color:#fff;margin-bottom:25px;text-transform:none}.premium-purple-highlight,.premium-slide-title .premium-purple-highlight{color:#855BFF}.premium-slide-subtitle{font-size:20px;line-height:1.6;color:rgba(255,255,255,.85);margin-bottom:40px;max-width:680px}.premium-slide-subtitle strong{color:#fff;font-weight:600}.premium-pill-btn{display:inline-flex;align-items:center;justify-content:space-between;background-color:#fff;color:#0f0f10;font-family:inherit;font-size:20px;font-weight:600;padding:8px 8px 8px 26px;border-radius:50px;text-decoration:none;box-shadow:0 4px 25px rgba(0,0,0,.3);gap:15px;border:none}.premium-pill-btn span{color:#0f0f10}.premium-pill-btn .btn-arrow-circle{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background-color:#855BFF;color:#fff}.premium-pill-btn .btn-arrow-svg{width:16px;height:16px;fill:none}.premium-slider-dots{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10}.slider-dot{width:12px;height:12px;border-radius:50%;background-color:rgba(255,255,255,.35)}.slider-dot.active{background-color:#855BFF;width:32px;border-radius:10px}@media (max-width:767px){.premium-hero-slider{height:auto;min-height:520px;padding-top:15px;padding-bottom:70px;position:relative}.premium-slider-container{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;height:auto;min-height:440px;width:100%;position:relative}.premium-slide{grid-column:1/2;grid-row:1/2;position:relative;display:flex;align-items:center;width:100%;height:100%;min-height:440px;padding:40px 0}.premium-slide-bg{object-position:left}.premium-slide-subtitle{margin-bottom:30px}.premium-slider-dots{bottom:25px}}</style>
+        <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+        <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript>
+            <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
+            <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
+        </noscript>
+        <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+        <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+    <?php elseif ($clean_path === 'digital-marketing-agency-in-sharjah' || $clean_path === 'digital-marketing-agency-in-ajman' || $clean_path === 'digital-marketing-agency-in-fujairah'): ?>
+        <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <?php else: ?>
+        <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
     <?php endif; ?>
