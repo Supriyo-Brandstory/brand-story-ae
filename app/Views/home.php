@@ -194,6 +194,7 @@
         </div>
     </div>
 </section>
+
 <!-- A Little About Us Section (Dark Theme) -->
 <section class="bs-about-section">
     <div class="bs-about-glow" aria-hidden="true"></div>
@@ -356,6 +357,7 @@
     </div>
 </section>
 
+
  <!-- <section class="premium-partner-banner-section">
     <div class="container">
         <div class="partner-banner-card">
@@ -388,6 +390,7 @@
         </div>
     </div>
 </section>
+
  -->
 
 <section class="premium-cs-section">
@@ -574,6 +577,7 @@
         </div>
     </div>
 </section>
+
 
 <section class="new-client-section">
     <div class="container">
@@ -938,6 +942,97 @@
 </section>
 
 
+
+<!-- Digital Marketing Packages Section -->
+<section class="dm-packages-section" id="digital-marketing-packages">
+    <div class="container">
+        <div class="dm-packages-header">
+            <h2 class="dm-packages-title">Digital Marketing Packages in Dubai</h2>
+            <p class="dm-packages-subtitle">Select a tailored package that aligns with your business goals, growth stage, and marketing budget.</p>
+        </div>
+
+        <div class="dm-packages-grid">
+            <!-- Starter -->
+            <div class="dm-pkg-card">
+                <div class="dm-pkg-top">
+                    <h3 class="dm-pkg-name">Starter</h3>
+                    <p class="dm-pkg-desc">Ideal for small businesses looking to establish an online presence.</p>
+                </div>
+                <ul class="dm-pkg-features">
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>SEO Services:</strong> Basic SEO strategies</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Social Media:</strong> 1 platform management</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Content Creation:</strong> 2 blog posts/month</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>PPC Advertising:</strong> Basic ad setup</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Email Marketing:</strong> Monthly newsletter</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Analytics:</strong> Monthly reports</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Project Coordination:</strong> Core coverage</div></li>
+
+                </ul>
+                <div class="dm-pkg-footer">
+                    <a href="https://www.brandstory.ae/digital-marketing-packages-in-dubai/" class="dm-pkg-btn">
+                        <span>View Starter Plan</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Growth (Most Popular) -->
+            <div class="dm-pkg-card dm-pkg-card--popular">
+                <span class="dm-pkg-badge">MOST POPULAR</span>
+                <div class="dm-pkg-top">
+                    <h3 class="dm-pkg-name">Growth</h3>
+                    <p class="dm-pkg-desc">Perfect for businesses aiming to expand their reach and engagement.</p>
+                </div>
+                <ul class="dm-pkg-features">
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>SEO Services:</strong> Advanced SEO techniques</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Social Media:</strong> Up to 3 platforms</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Content Creation:</strong> 4 blog posts/month</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>PPC Advertising:</strong> Monthly ad management</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Email Marketing:</strong> Bi-weekly campaigns</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Analytics:</strong> Bi-weekly reports</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Landing Pages:</strong> Custom landing pages</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Project Coordination:</strong> Expanded coverage</div></li>
+                <div class="dm-pkg-footer">
+                    <a href="https://www.brandstory.ae/digital-marketing-packages-in-dubai/" class="dm-pkg-btn dm-pkg-btn--primary">
+                        <span>View Growth Plan</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="dm-pkg-card">
+                <div class="dm-pkg-top">
+                    <h3 class="dm-pkg-name">Enterprise</h3>
+                    <p class="dm-pkg-desc">Comprehensive solutions for larger businesses with extensive needs.</p>
+                </div>
+                <ul class="dm-pkg-features">
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>SEO Services:</strong> Full SEO audit and optimization</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Social Media:</strong> Multi-platform strategy</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Content Creation:</strong> 8 blog posts/month + graphics</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>PPC Advertising:</strong> Comprehensive ad strategy</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Email Marketing:</strong> Weekly campaigns + segmentation</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Analytics:</strong> Weekly insights + strategy meetings</div></li>
+                    <li><span class="dm-pkg-check" aria-hidden="true">✓</span><div><strong>Project Coordination:</strong> Expanded coverage</div></li>
+
+                </ul>
+                <div class="dm-pkg-footer">
+                    <a href="https://www.brandstory.ae/digital-marketing-packages-in-dubai/" class="dm-pkg-btn">
+                        <span>View Enterprise Plan</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dm-packages-bottom-cta">
+            <a href="https://www.brandstory.ae/digital-marketing-packages-in-dubai/" class="dm-pkg-compare-link">
+                Compare All Digital Marketing Packages in Dubai <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
 <div class="strategy-scroll-outer" id="strategyScrollOuter">
     <div class="strategy-scroll-sticky">
         <section class="premium-strategy-section">
@@ -1191,6 +1286,7 @@
         </div>
     </div>
 </section>
+
 
 
 <!-- 
@@ -1509,6 +1605,7 @@
 </section>
 
 
+
 <!-- <section class="premium-organic-cta-section">
     <div class="container">
         <div class="organic-cta-card">
@@ -1549,6 +1646,7 @@
         </div>
     </div>
 </section>
+
  -->
 
 
@@ -1678,6 +1776,7 @@
 </section>
 
 
+
 <section class="premium-badges-section">
     <div class="container">
         <div class="premium-badges-grid">
@@ -1704,6 +1803,7 @@
 </section>
 
 
+<?php /*
 <section class="platform-partnerships-section">
     <div class="container">
         <!-- Section Header -->
@@ -1885,6 +1985,7 @@
 </section>
 
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const tabItems = document.querySelectorAll('.platform-tab-item');
@@ -1917,8 +2018,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-
-<section class="premium-adspend-banner-section">
+*/ ?>
+<!-- <section class="premium-adspend-banner-section">
     <div class="container">
         <div class="adspend-banner-card">
             <div class="adspend-banner-overlay"></div>
@@ -1939,7 +2040,35 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+</section> -->
+<section class="premium-adspend-banner-section">
+    <div class="container">
+        <div class="adspend-banner-card">
+            <div class="adspend-banner-overlay"></div>
+            <div class="adspend-banner-content">
+                <h2 class="adspend-banner-title">
+                    <span class="adspend-title-main">Get Your Free Digital Marketing Audit</span>
+                </h2>
+                <p class="adspend-banner-desc">Tell us about your business. Within 2 working days you get a short audit of your website, ads and rankings, with the three changes that will bring the most leads.</p>
+                <div class="adspend-banner-action">
+                    <a href="javascript:void(0);" class="adspend-banner-btn adspend-banner-btn--primary uniq-contact-lead-btn">
+                        <span>Request My Free Audit</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="adspend-btn-arrow" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/971522831655" target="_blank" rel="noopener noreferrer" class="adspend-banner-btn adspend-banner-btn--whatsapp">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.84 11.84 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.91 1.23 3.11.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                        </svg>
+                        <span>WhatsApp Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
+
 
 
 
@@ -2046,6 +2175,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
+
 
 
 <!--<section class="agency-comparison-section">
@@ -2251,6 +2381,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
+
 -->
 <?php
 $reviewSection = [
@@ -2317,6 +2448,7 @@ include __DIR__ . '/component/client_reviews.php';
 </section>
 
 
+
 <!-- Dubai Office Contact Bar -->
 <section class="dm-dubai-office-bar">
     <div class="container">
@@ -2338,6 +2470,7 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
 
 <?php 
   $category = 'Digital Marketing';
@@ -3030,6 +3163,7 @@ include __DIR__ . '/component/client_reviews.php';
     </div>
 </section>
 
+
 <!-- Blog Carousel Section -->
 
 
@@ -3154,6 +3288,7 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
 
 
 
