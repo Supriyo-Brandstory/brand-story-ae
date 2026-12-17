@@ -50,7 +50,7 @@ body.rtl-ar .ar-lang-switch:hover {
     color: #fff;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
     body.rtl-ar header.header .row {
         display: flex;
         flex-wrap: nowrap;
@@ -70,12 +70,16 @@ body.rtl-ar .ar-lang-switch:hover {
         min-width: 0;
     }
 
+    body.rtl-ar header.header .mobile--menu {
+        display: none !important;
+    }
+
     body.rtl-ar .menu-container {
         padding-left: 0;
     }
 
     body.rtl-ar header.header .menu > ul {
-        display: flex;
+        display: flex !important;
         align-items: center;
         justify-content: center;
         flex-wrap: nowrap;
@@ -88,8 +92,8 @@ body.rtl-ar .ar-lang-switch:hover {
     }
 
     body.rtl-ar header.header .menu > ul > li a.mlink {
-        padding: 16px clamp(6px, 0.9vw, 15px) !important;
-        font-size: clamp(12.5px, 0.95vw, 15px) !important;
+        padding: 16px clamp(6px, 0.85vw, 14px) !important;
+        font-size: clamp(12.5px, 0.92vw, 15px) !important;
     }
 
     body.rtl-ar .cnt-btn {
@@ -99,14 +103,14 @@ body.rtl-ar .ar-lang-switch:hover {
         top: auto !important;
         flex: 0 0 auto;
         width: auto !important;
-        display: inline-flex;
+        display: inline-flex !important;
         align-items: center;
         gap: 8px;
         white-space: nowrap;
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
     body.rtl-ar .mobile--menu {
         position: absolute !important;
         right: auto !important;

@@ -323,7 +323,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <?php endif; ?>
     <?php if ($isArabic): ?>
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link href="<?= base_url('assets/css/rtl.css?v=1.0') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/rtl.css?v=1.1') ?>" rel="stylesheet">
     <?php endif; ?>
     <!-- Non-critical CSS loaded asynchronously -->
     <link href="<?= base_url('assets/css/swiper.css') ?>" rel="stylesheet" media="print" onload="this.media='all'">
