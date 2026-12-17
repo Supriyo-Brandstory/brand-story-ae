@@ -21,6 +21,10 @@ class Controller
         include $viewPath;
         $content = ob_get_clean();
 
+        if (function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
+            $content = rewrite_links_for_arabic($content);
+        }
+
         // include layout from Views/layouts/layout.php (match case)
         $layoutPath = __DIR__ . '/../Views/layouts/frontend/layout.php';
         if (file_exists($layoutPath)) {
@@ -48,6 +52,10 @@ class Controller
         ob_start();
         include $viewPath;
         $content = ob_get_clean();
+
+        if (function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
+            $content = rewrite_links_for_arabic($content);
+        }
 
         $layoutPath = __DIR__ . '/../Views/layouts/admin/layout.php';
         if (file_exists($layoutPath)) {

@@ -2791,6 +2791,87 @@ class FrontendController extends Controller
         }
     }
 
+    public function arabicRouter($slug = '')
+    {
+        $_SERVER['IS_ARABIC_SITE'] = true;
+        $cleanSlug = trim((string)$slug, '/');
+
+        // 1. Check if an Arabic version is stored in the `pages` table (Admin Arabic Pages)
+        $pageModel = new \App\Models\Page();
+        if ($cleanSlug === '') {
+            $candidates = ['ar', '/ar', 'ar/', '/ar/'];
+        } else {
+            $candidates = [
+                'ar/' . $cleanSlug,
+                '/ar/' . $cleanSlug,
+                'ar/' . $cleanSlug . '/',
+                '/ar/' . $cleanSlug . '/',
+            ];
+        }
+        $placeholders = implode(',', array_fill(0, count($candidates), '?'));
+        $arResult = $pageModel->query("SELECT * FROM pages WHERE slug IN ($placeholders) LIMIT 1", $candidates);
+
+        if (!empty($arResult)) {
+            $page = $arResult[0];
+            $template = $page['template'] ?? 'blank.php';
+            $classname = 'dm-agency-dubai';
+            $templatePath = __DIR__ . '/../Views/customlayout/' . $template;
+            if (file_exists($templatePath)) {
+                $templateFileContent = file_get_contents($templatePath);
+                if (preg_match('/\$classname\s*=\s*\'([^\']+)\';/', $templateFileContent, $matches)) {
+                    $classname = $matches[1];
+                }
+            }
+            if (!empty($page['custom_class'])) {
+                $classname = $page['custom_class'];
+            }
+            $meta = [
+                'classname' => $classname,
+                'title' => $page['title'] ?? 'BrandStoryAE'
+            ];
+            return $this->view('customlayout/dynamic_renderer', [
+                'meta' => $meta,
+                'page' => $page
+            ]);
+        }
+
+        // 2. Fallback to existing English controller route or English dynamicPage (rendered in RTL Arabic shell)
+        if ($cleanSlug === '') {
+            return $this->index();
+        }
+
+        $routes = \App\Core\Route::getRoutes('GET');
+        foreach ($routes as $route => $data) {
+            if ($route === 'ar' || $route === 'ar/{slug*}' || $route === '{slug*}') {
+                continue;
+            }
+            if (str_starts_with($route, 'admin') || str_starts_with($route, 'api/') || str_contains($route, 'sitemap') || $route === 'robots.txt' || $route === 'clear-cache') {
+                continue;
+            }
+            $pattern = preg_replace('/\{([^\/]+)\*\}/', '(.+)', $route);
+            $pattern = preg_replace('/\{([^\/]+)\}/', '([^/]+)', $pattern);
+            $pattern = '#^' . $pattern . '$#';
+
+            if (preg_match($pattern, $cleanSlug, $matches)) {
+                array_shift($matches);
+                $action = $data['action'];
+                [$controllerName, $methodName] = is_array($action) ? $action : explode('@', $action);
+                if ($controllerName === 'FrontendController' && method_exists($this, $methodName)) {
+                    return $this->$methodName(...$matches);
+                }
+                $fullClass = "App\\Controllers\\{$controllerName}";
+                if (class_exists($fullClass)) {
+                    $ctrl = new $fullClass();
+                    if (method_exists($ctrl, $methodName)) {
+                        return $ctrl->$methodName(...$matches);
+                    }
+                }
+            }
+        }
+
+        return $this->dynamicPage($cleanSlug);
+    }
+
     public function dynamicPage($slug = null)
     {
         if (!$slug) {

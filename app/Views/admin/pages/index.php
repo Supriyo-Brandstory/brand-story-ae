@@ -27,10 +27,28 @@
 
     <div class="card shadow-sm">
         <div class="card-header bg-white py-3">
+            <ul class="nav nav-pills mb-3 gap-2">
+                <li class="nav-item">
+                    <a class="nav-link <?= empty($lang) ? 'active' : '' ?>" href="<?= route('admin.pages.index') ?>?per_page=<?= (int)($perPage ?? 10) ?><?= !empty($search) ? '&search=' . urlencode($search) : '' ?>">
+                        All Pages <span class="badge bg-secondary ms-1"><?= (int)(($enCount ?? 0) + ($arCount ?? 0)) ?></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($lang ?? '') === 'en' ? 'active' : '' ?>" href="<?= route('admin.pages.index') ?>?lang=en&per_page=<?= (int)($perPage ?? 10) ?><?= !empty($search) ? '&search=' . urlencode($search) : '' ?>">
+                        English (EN) <span class="badge bg-secondary ms-1"><?= (int)($enCount ?? 0) ?></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($lang ?? '') === 'ar' ? 'active' : '' ?>" href="<?= route('admin.pages.index') ?>?lang=ar&per_page=<?= (int)($perPage ?? 10) ?><?= !empty($search) ? '&search=' . urlencode($search) : '' ?>">
+                        Arabic (AR /ar) <span class="badge bg-success ms-1"><?= (int)($arCount ?? 0) ?></span>
+                    </a>
+                </li>
+            </ul>
             <div class="row align-items-center g-3">
                 <div class="col-md-7">
                     <form action="<?= route('admin.pages.index') ?>" method="GET" class="d-flex align-items-center gap-2 flex-wrap">
                         <input type="hidden" name="per_page" value="<?= (int)($perPage ?? 10) ?>">
+                        <?php if (!empty($lang)): ?><input type="hidden" name="lang" value="<?= htmlspecialchars($lang) ?>"><?php endif; ?>
                         <div class="input-group" style="max-width: 360px;">
                             <input type="text" name="search" class="form-control" placeholder="Search by title or slug..." value="<?= htmlspecialchars($search ?? '') ?>">
                             <button class="btn btn-primary" type="submit">
@@ -45,6 +63,7 @@
                 </div>
                 <div class="col-md-5 d-flex justify-content-md-end">
                     <form action="<?= route('admin.pages.index') ?>" method="GET" class="d-flex align-items-center gap-2">
+                        <?php if (!empty($lang)): ?><input type="hidden" name="lang" value="<?= htmlspecialchars($lang) ?>"><?php endif; ?>
                         <?php if (!empty($search)): ?>
                             <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                         <?php endif; ?>
@@ -72,6 +91,7 @@
                             </th>
                             <th style="width: 50px;">S.N.</th>
                             <th>Title</th>
+                            <th>Lang</th>
                             <th>Slug</th>
                             <th>Template</th>
                             <th>Created At</th>
@@ -97,6 +117,13 @@
                                     </td>
                                     <td><?= $count++ ?></td>
                                     <td><strong><?= htmlspecialchars($page['title']) ?></strong></td>
+                                    <td>
+                                        <?php if (($page['lang'] ?? 'en') === 'ar'): ?>
+                                            <span class="badge bg-success">AR</span>
+                                        <?php else: ?>
+                                            <span class="badge bg-secondary">EN</span>
+                                        <?php endif; ?>
+                                    </td>
                                     <td><code>/<?= htmlspecialchars($page['slug']) ?></code></td>
                                     <td><span class="badge bg-info text-dark"><?= htmlspecialchars($page['template']) ?></span></td>
                                     <td><?= date('Y-m-d H:i', strtotime($page['created_at'])) ?></td>

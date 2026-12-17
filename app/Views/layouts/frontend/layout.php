@@ -1,5 +1,6 @@
+<?php $isArabic = function_exists('is_arabic_route') && is_arabic_route(); ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $isArabic ? 'ar' : 'en' ?>"<?= $isArabic ? ' dir="rtl"' : '' ?>>
 <?php
 // Fetch Dynamic SEO Data
 $seoData = getSeoForPage();
@@ -29,10 +30,11 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <?php
     $current_url = $_SERVER['REQUEST_URI'] ?? '/';
     $clean_path = trim(parse_url($current_url, PHP_URL_PATH) ?? '', '/');
+    $lcp_path = $isArabic ? ltrim(preg_replace('#^ar(?:/|$)#', '', $clean_path), '/') : $clean_path;
     $lcp_image = '';
     $lcp_mobile = '';
 
-    if ($clean_path === '' || $clean_path === 'index.php') {
+    if ($lcp_path === '' || $lcp_path === 'index.php') {
         $lcp_image = base_url('assets/images/email/banner02.webp');
         $lcp_mobile = base_url('assets/images/email/banner02-mobile.webp');
     } elseif (strpos($current_url, 'seo-services-company-in-dubai') !== false) {
@@ -177,11 +179,16 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     $canonicalUrl = \App\Services\SitemapService::formatUrl($_SERVER['REQUEST_URI'] ?? '/');
     $canonicalUrl = preg_replace('#^https?://[^/]+#i', 'https://www.brandstory.ae', $canonicalUrl);
     echo '<link rel="canonical" href="' . htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
+    $enHref = 'https://www.brandstory.ae' . switch_lang_url('en');
+    $arHref = 'https://www.brandstory.ae' . switch_lang_url('ar');
+    echo '<link rel="alternate" hreflang="en-AE" href="' . htmlspecialchars($enHref, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
+    echo '<link rel="alternate" hreflang="ar-AE" href="' . htmlspecialchars($arHref, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
+    echo '<link rel="alternate" hreflang="x-default" href="' . htmlspecialchars($enHref, ENT_QUOTES, 'UTF-8') . '" />' . "\n";
     ?>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
+    <?php if ($lcp_path === '' || $lcp_path === 'index.php'): ?>
     <!-- Preload the two Poppins files used in the hero (600 title/button, 400 text) so the font swap happens before first paint -->
     <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2" crossorigin>
@@ -226,7 +233,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <?php endif; ?>
     <!-- Homepage: Poppins is declared inline below (hero weights 400/600 use font-display:optional + preload = no font-swap layout shift); Hanken Grotesk still comes from global.min.css -->
 
-    <?php if ($clean_path === '' || $clean_path === 'index.php'): ?>
+    <?php if ($lcp_path === '' || $lcp_path === 'index.php'): ?>
         <style id="critical-hero-css">
             *,::after,::before{box-sizing:border-box}
             @font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -313,6 +320,10 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
         <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
+    <?php endif; ?>
+    <?php if ($isArabic): ?>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="<?= base_url('assets/css/rtl.css?v=1.0') ?>" rel="stylesheet">
     <?php endif; ?>
     <!-- Non-critical CSS loaded asynchronously -->
     <link href="<?= base_url('assets/css/swiper.css') ?>" rel="stylesheet" media="print" onload="this.media='all'">
@@ -413,7 +424,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
 </head>
 
-<body class="<?= isset($meta['classname']) ? $meta['classname'] : 'dm-agency-dubai' ?> ">
+<body class="<?= isset($meta['classname']) ? $meta['classname'] : 'dm-agency-dubai' ?><?= $isArabic ? ' rtl-ar' : '' ?>">
 
 
     <div class="page-content" id="content">
@@ -428,7 +439,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
             </main>
         </div>
-        <?php include __DIR__ . '/footer.php'; ?>
+        <?php include __DIR__ . ($isArabic ? '/footer-ar.php' : '/footer.php'); ?>
 
 
 

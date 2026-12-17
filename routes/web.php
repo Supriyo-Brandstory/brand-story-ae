@@ -449,5 +449,9 @@ Route::group(['prefix' => '/tools'], function () {
     Route::get('/image-alt-text-finder', 'FrontendController@imageAltTextFinder', 'image-alt-text-finder');
     Route::post('/image-alt-text-finder/fetch', 'FrontendController@imageAltTextFinderFetch', 'image-alt-text-finder.fetch');
 });
+// Arabic Routes (/ar and /ar/*)
+Route::get('/ar', 'FrontendController@arabicRouter', 'ar.home');
+Route::get('/ar/{slug*}', 'FrontendController@arabicRouter', 'ar.page');
+
 // Dynamic Page Routing - Catch-all for slug at root (supports sub-paths with *)
 Route::get('/{slug*}', 'FrontendController@dynamicPage', 'page.dynamic');

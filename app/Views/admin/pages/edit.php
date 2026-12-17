@@ -36,7 +36,14 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label for="lang" class="form-label fw-semibold">Language</label>
+                                <select class="form-select" id="lang" name="lang">
+                                    <option value="en" <?= (($page['lang'] ?? 'en') === 'en') ? 'selected' : '' ?>>English (EN)</option>
+                                    <option value="ar" <?= (($page['lang'] ?? 'en') === 'ar') ? 'selected' : '' ?>>Arabic (AR - /ar/...)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
                                 <label for="template" class="form-label fw-semibold">Choose Template</label>
                                 <select class="form-select" id="template" name="template" required onchange="loadTemplate(this.value)">
                                     <option value="">-- Select Template --</option>
@@ -46,7 +53,7 @@
                                 </select>
                                 <small class="text-muted">Templates are loaded from <code>app/Views/customlayout/</code></small>
                             </div>
-                            <div class="col-md-6 mb-3" id="customClassWrapper">
+                            <div class="col-md-4 mb-3" id="customClassWrapper">
                                 <label for="custom_class" class="form-label fw-semibold">Custom CSS Class (Optional)</label>
                                 <input type="text" class="form-control" id="custom_class" name="custom_class" value="<?= htmlspecialchars($page['custom_class'] ?? '') ?>" placeholder="e.g. dm-agency-dubai">
                                 <small class="text-muted">Overrides the class name defined in the template file.</small>

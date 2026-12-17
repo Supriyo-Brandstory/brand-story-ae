@@ -215,4 +215,9 @@ class Route
 
         return '/' . trim($path, '/');
     }
+
+    public static function getRoutes($method = 'GET')
+    {
+        return self::$routes[$method] ?? [];
+    }
 }

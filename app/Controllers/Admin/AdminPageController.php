@@ -18,6 +18,10 @@ class AdminPageController extends AdminBaseController
     {
         $pageModel = new Page();
         $search = trim($_GET['search'] ?? '');
+        $lang = trim($_GET['lang'] ?? '');
+        if (!in_array($lang, ['en', 'ar'], true)) {
+            $lang = '';
+        }
         
         $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
         if ($page < 1) $page = 1;
@@ -31,7 +35,9 @@ class AdminPageController extends AdminBaseController
             $perPage = max(1, min(1000, $perPage));
         }
         
-        $paginatedData = $pageModel->searchPages($search, $perPage, $page);
+        $paginatedData = $pageModel->searchPages($search, $perPage, $page, $lang);
+        $enCount = (int)($pageModel->query("SELECT COUNT(*) as c FROM pages WHERE lang = 'en'")[0]['c'] ?? 0);
+        $arCount = (int)($pageModel->query("SELECT COUNT(*) as c FROM pages WHERE lang = 'ar'")[0]['c'] ?? 0);
 
         $this->adminView('pages/index', [
             'title' => 'Pages Management',
@@ -40,7 +46,10 @@ class AdminPageController extends AdminBaseController
             'totalPages' => $paginatedData['last_page'],
             'total' => $paginatedData['total'],
             'perPage' => $perPage,
-            'search' => $search
+            'search' => $search,
+            'lang' => $lang,
+            'enCount' => $enCount,
+            'arCount' => $arCount
         ]);
     }
 
@@ -56,9 +65,15 @@ class AdminPageController extends AdminBaseController
 
     public function store()
     {
+        $rawSlug = trim($_POST['slug'] ?? '', '/');
+        $lang = ($_POST['lang'] ?? 'en') === 'ar' || $rawSlug === 'ar' || str_starts_with($rawSlug, 'ar/') ? 'ar' : 'en';
+        if ($lang === 'ar' && $rawSlug !== 'ar' && !str_starts_with($rawSlug, 'ar/')) {
+            $rawSlug = 'ar/' . $rawSlug;
+        }
         $data = [
             'title' => $_POST['title'] ?? '',
-            'slug' => $_POST['slug'] ?? '',
+            'slug' => $rawSlug,
+            'lang' => $lang,
             'template' => $_POST['template'] ?? '',
             'content' => $_POST['content'] ?? '',
             'custom_class' => $_POST['custom_class'] ?? ''
@@ -152,10 +167,16 @@ class AdminPageController extends AdminBaseController
     public function update($id)
     {
         $id = (int)$id; 
+        $rawSlug = trim($_POST['slug'] ?? '', '/');
+        $lang = ($_POST['lang'] ?? 'en') === 'ar' || $rawSlug === 'ar' || str_starts_with($rawSlug, 'ar/') ? 'ar' : 'en';
+        if ($lang === 'ar' && $rawSlug !== 'ar' && !str_starts_with($rawSlug, 'ar/')) {
+            $rawSlug = 'ar/' . $rawSlug;
+        }
         $data = [
             'id' => $id,
             'title' => $_POST['title'] ?? '',
-            'slug' => $_POST['slug'] ?? '',
+            'slug' => $rawSlug,
+            'lang' => $lang,
             'template' => $_POST['template'] ?? '',
             'content' => $_POST['content'] ?? '',
             'custom_class' => $_POST['custom_class'] ?? ''

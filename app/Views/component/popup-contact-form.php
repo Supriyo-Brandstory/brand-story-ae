@@ -50,8 +50,9 @@ if (!$isPageFromPagesTable) {
     <div class="custom-contact-popup-content">
         <button class="custom-contact-popup-close" id="closeCustomPopup">&times;</button>
         <div class="popup-header text-center">
-            <h3>Get a Free Consultation</h3>
-            <p>Fill out the form below and our experts will get back to you shortly.</p>
+            <?php $isArPopup = function_exists('is_arabic_route') && is_arabic_route(); ?>
+            <h3><?= $isArPopup ? 'احصل على استشارة مجانية' : 'Get a Free Consultation' ?></h3>
+            <p><?= $isArPopup ? 'املأ النموذج أدناه وسيتواصل معك خبراؤنا قريباً.' : 'Fill out the form below and our experts will get back to you shortly.' ?></p>
         </div>
         <div class="popup-form-wrapper">
             <?php 

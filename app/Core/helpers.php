@@ -52,6 +52,108 @@ if (!function_exists('csrf_verify')) {
     }
 }
 
+if (!function_exists('is_arabic_route')) {
+    function is_arabic_route(): bool
+    {
+        if (!empty($_SERVER['IS_ARABIC_SITE'])) {
+            return true;
+        }
+        $path = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? ''), '/');
+        return $path === 'ar' || str_starts_with($path, 'ar/');
+    }
+}
+
+if (!function_exists('arabic_internal_url')) {
+    function arabic_internal_url(string $url): string
+    {
+        $url = trim($url);
+        if ($url === '' || $url[0] === '#' || preg_match('#^(?:javascript:|mailto:|tel:|data:)#i', $url)) {
+            return $url;
+        }
+
+        $prefixHost = '';
+        $pathAndQuery = $url;
+
+        if (preg_match('#^(https?://[^/]+)(/.*)?$#i', $url, $m)) {
+            $host = strtolower(parse_url($m[1], PHP_URL_HOST) ?? '');
+            $currentHost = strtolower($_SERVER['HTTP_HOST'] ?? 'www.brandstory.ae');
+            if ($host !== 'www.brandstory.ae' && $host !== 'brandstory.ae' && $host !== $currentHost) {
+                return $url;
+            }
+            $prefixHost = $m[1];
+            $pathAndQuery = $m[2] ?? '/';
+        } elseif (str_starts_with($url, '//')) {
+            return $url;
+        }
+
+        if (!str_starts_with($pathAndQuery, '/')) {
+            return $url;
+        }
+
+        $clean = ltrim($pathAndQuery, '/');
+        $skipPrefixes = ['ar/', 'admin/', 'api/', 'assets/', 'uploads/', 'downloads/', 'clear-cache'];
+        if ($clean === 'ar' || $clean === 'admin' || $clean === 'robots.txt' || str_contains($clean, 'sitemap')) {
+            return $url;
+        }
+        foreach ($skipPrefixes as $sp) {
+            if (str_starts_with($clean, $sp)) {
+                return $url;
+            }
+        }
+
+        if ($pathAndQuery === '/') {
+            return $prefixHost . '/ar/';
+        }
+        return $prefixHost . '/ar/' . $clean;
+    }
+}
+
+if (!function_exists('rewrite_links_for_arabic')) {
+    function rewrite_links_for_arabic(string $html): string
+    {
+        return preg_replace_callback(
+            '/<a\b([^>]*?)\bhref=(["\'])([^"\']+)\2([^>]*)>/i',
+            function ($m) {
+                $before = $m[1];
+                $quote = $m[2];
+                $href = $m[3];
+                $after = $m[4];
+                if (stripos($before . $after, 'data-no-ar-rewrite') !== false) {
+                    return $m[0];
+                }
+                $newHref = arabic_internal_url($href);
+                return '<a' . $before . 'href=' . $quote . $newHref . $quote . $after . '>';
+            },
+            $html
+        );
+    }
+}
+
+if (!function_exists('switch_lang_url')) {
+    function switch_lang_url(string $targetLang = 'ar'): string
+    {
+        $path = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? ''), '/');
+        if ($targetLang === 'ar') {
+            if ($path === '' || $path === 'index.php') {
+                return '/ar/';
+            }
+            if ($path === 'ar' || str_starts_with($path, 'ar/')) {
+                return '/' . $path . '/';
+            }
+            return '/ar/' . $path . '/';
+        }
+
+        if ($path === 'ar' || $path === '') {
+            return '/';
+        }
+        if (str_starts_with($path, 'ar/')) {
+            $en = substr($path, 3);
+            return $en === '' ? '/' : '/' . trim($en, '/') . '/';
+        }
+        return '/' . $path . '/';
+    }
+}
+
 if (!function_exists('route')) {
     function route($name, $params = [])
     {
@@ -64,6 +166,9 @@ if (!function_exists('route')) {
             if (!str_contains($last_segment, '.')) {
                 $uri = rtrim($uri, '/') . '/';
             }
+        }
+        if (is_arabic_route() && !str_starts_with($uri, 'ar/') && $uri !== 'ar' && !str_starts_with($uri, 'admin') && !str_starts_with($uri, 'api/')) {
+            $uri = $uri === '' ? 'ar/' : 'ar/' . $uri;
         }
         return $base . ($uri !== '' ? '/' . $uri : '/');
     }

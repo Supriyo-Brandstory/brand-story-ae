@@ -8,27 +8,36 @@ use PDO;
 class Page extends BaseModel
 {
     protected string $table = 'pages';
-    protected $fillable = ['title', 'slug', 'template', 'content', 'custom_class'];
+    protected $fillable = ['title', 'slug', 'lang', 'template', 'content', 'custom_class'];
 
     /**
-     * Paginate pages with search across title and slug.
+     * Paginate pages with search across title and slug, and optional language filter.
      *
      * @param string $search Search query
      * @param int $perPage Items per page
      * @param int $page Current page number
+     * @param string $lang Optional language filter ('en' or 'ar')
      * @return array Paginated data array
      */
-    public function searchPages(string $search = '', int $perPage = 10, int $page = 1): array
+    public function searchPages(string $search = '', int $perPage = 10, int $page = 1, string $lang = ''): array
     {
         $offset = ($page - 1) * $perPage;
         $params = [];
-        $whereSql = "";
+        $conditions = [];
 
         if (!empty($search)) {
-            $whereSql = "WHERE (title LIKE ? OR slug LIKE ?)";
+            $conditions[] = "(title LIKE ? OR slug LIKE ?)";
             $searchTerm = "%{$search}%";
-            $params = [$searchTerm, $searchTerm];
+            $params[] = $searchTerm;
+            $params[] = $searchTerm;
         }
+
+        if ($lang === 'ar' || $lang === 'en') {
+            $conditions[] = "lang = ?";
+            $params[] = $lang;
+        }
+
+        $whereSql = !empty($conditions) ? "WHERE " . implode(" AND ", $conditions) : "";
 
         // Count total matching records
         $countStmt = $this->db->prepare("SELECT COUNT(*) FROM {$this->table} {$whereSql}");

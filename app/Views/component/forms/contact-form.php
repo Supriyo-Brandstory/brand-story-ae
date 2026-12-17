@@ -1,84 +1,82 @@
+<?php $isArForm = function_exists('is_arabic_route') && is_arabic_route(); ?>
 <div class="site-form form-light">
     <form id="contact" action="<?= route('contact.submit') ?>" method="post">
         <?= csrf_token() ?>
         <div class="row">
             <div class="col-12">
-                <label for="name">Name*</label>
-                <input type="text" name="name" id="name" class="form-control" pattern="[a-zA-Z ]*" required>
+                <label for="name"><?= $isArForm ? 'الاسم*' : 'Name*' ?></label>
+                <input type="text" name="name" id="name" class="form-control" <?= $isArForm ? '' : 'pattern="[a-zA-Z ]*"' ?> required>
             </div>
 
             <div class="col-12 col-md-6">
-                <label for="email">Email*</label>
+                <label for="email"><?= $isArForm ? 'البريد الإلكتروني*' : 'Email*' ?></label>
                 <input type="email" name="email" id="email" class="form-control"
                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,63}$"
-                    oninvalid="this.setCustomValidity('Please enter a valid work e-mail ID')"
+                    oninvalid="this.setCustomValidity('<?= $isArForm ? 'يرجى إدخال بريد إلكتروني صحيح' : 'Please enter a valid work e-mail ID' ?>')"
                     onchange="this.setCustomValidity('')" required>
             </div>
             <div class="col-12 col-md-6">
-                <label for="phone">Phone number*</label>
+                <label for="phone"><?= $isArForm ? 'رقم الهاتف*' : 'Phone number*' ?></label>
                 <input type="tel" name="phone" id="phone" class="form-control phone-input" maxlength="15" minlength="7"
                     pattern="[0-9]{7,15}" required>
             </div>
             <div class="col-12 col-md-6">
-                <label for="company">Company*</label>
+                <label for="company"><?= $isArForm ? 'الشركة*' : 'Company*' ?></label>
                 <input type="text" name="company" id="company" class="form-control" required>
             </div>
             <div class="col-12 col-md-6">
-                <label for="designation">Designation</label>
+                <label for="designation"><?= $isArForm ? 'المسمى الوظيفي' : 'Designation' ?></label>
                 <input type="text" name="designation" id="designation" class="form-control">
             </div>
 
-
-
-
             <div class="col-12 col-md-6">
-                <label for="services">How can we help you? *</label>
+                <label for="services"><?= $isArForm ? 'كيف يمكننا مساعدتك؟ *' : 'How can we help you? *' ?></label>
                 <?php
                 $servicesdata = $servicesdata ?? '';
                 ?>
 
-                <select name="services[]" id="services" title="Select Service" class="form-select">
-                    <option selected="true" disabled <?= empty($servicesdata) ? 'selected' : '' ?>>Select Service</option>
+                <select name="services[]" id="services" title="<?= $isArForm ? 'اختر الخدمة' : 'Select Service' ?>" class="form-select">
+                    <option selected="true" disabled <?= empty($servicesdata) ? 'selected' : '' ?>><?= $isArForm ? 'اختر الخدمة' : 'Select Service' ?></option>
 
                     <option value="Social Media" <?= ($servicesdata === 'Social Media') ? 'selected' : '' ?>>
-                        Social Media
+                        <?= $isArForm ? 'التسويق عبر التواصل الاجتماعي' : 'Social Media' ?>
                     </option>
 
                     <option value="Digital Marketing" <?= ($servicesdata === 'Digital Marketing') ? 'selected' : '' ?>>
-                        Digital Marketing
+                        <?= $isArForm ? 'التسويق الرقمي' : 'Digital Marketing' ?>
                     </option>
 
                     <option value="Website Development" <?= ($servicesdata === 'Website Development') ? 'selected' : '' ?>>
-                        Website Development
+                        <?= $isArForm ? 'تطوير المواقع الإلكترونية' : 'Website Development' ?>
                     </option>
 
                     <option value="SEO" <?= ($servicesdata === 'SEO') ? 'selected' : '' ?>>
-                        SEO
+                        <?= $isArForm ? 'تحسين محركات البحث (SEO)' : 'SEO' ?>
                     </option>
 
                     <option value="Content Marketing" <?= ($servicesdata === 'Content Marketing') ? 'selected' : '' ?>>
-                        Content Marketing
+                        <?= $isArForm ? 'تسويق المحتوى' : 'Content Marketing' ?>
                     </option>
 
                     <option value="Performance Marketing" <?= ($servicesdata === 'Performance Marketing') ? 'selected' : '' ?>>
-                        Performance Marketing
+                        <?= $isArForm ? 'التسويق القائم على الأداء' : 'Performance Marketing' ?>
                     </option>
 
                     <option value="Others" <?= ($servicesdata === 'Others') ? 'selected' : '' ?>>
-                        Others
+                        <?= $isArForm ? 'أخرى' : 'Others' ?>
                     </option>
                 </select>
 
             </div>
             <div class="col-12 col-md-6">
-                <label for="budget">Budget*</label>
+                <label for="budget"><?= $isArForm ? 'الميزانية*' : 'Budget*' ?></label>
                 <select name="budget" id="budget" class="form-select">
-                    <option selected disabled>Select Budget</option>
-                    <option value="AED 3000 - 5000">AED 3000 - 5000</option>
-                    <option value="AED 5000 - 10000">AED 5000 - 10000</option>
-                    <option value="AED 10000 - 15000">AED 10000 - 15000</option>
-                    <option value="AED 15000 - 20000">AED 15000 - 20000</option>
-                    <option value="Above AED 20000">Above AED 20000</option>
+                    <option selected disabled><?= $isArForm ? 'اختر الميزانية' : 'Select Budget' ?></option>
+                    <option value="AED 3000 - 5000"><?= $isArForm ? '3000 - 5000 درهم' : 'AED 3000 - 5000' ?></option>
+                    <option value="AED 5000 - 10000"><?= $isArForm ? '5000 - 10000 درهم' : 'AED 5000 - 10000' ?></option>
+                    <option value="AED 10000 - 15000"><?= $isArForm ? '10000 - 15000 درهم' : 'AED 10000 - 15000' ?></option>
+                    <option value="AED 15000 - 20000"><?= $isArForm ? '15000 - 20000 درهم' : 'AED 15000 - 20000' ?></option>
+                    <option value="Above AED 20000"><?= $isArForm ? 'أكثر من 20000 درهم' : 'Above AED 20000' ?></option>
                 </select>
 
             </div>
@@ -87,7 +85,7 @@
                 <hr class="form-hr">
             </div>
             <div class="col-12">
-                <label for="message">Anything else? (optional)</label>
+                <label for="message"><?= $isArForm ? 'أي تفاصيل أخرى؟ (اختياري)' : 'Anything else? (optional)' ?></label>
                 <textarea type="text" name="message" id="message" class="form-control" rows="<?php echo $textrow ?? 2; ?>"></textarea>
             </div>
             <div class="contact-btn mt-2">
@@ -97,7 +95,7 @@
                 <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
                 <input type="hidden" name="page_url" class="page-url-field" value="">
                 <input type="text" name="honeypot" id="honeypot" style="display:none;">
-                <button id="api_btn" class="btn btn-blue" type="submit">Submit</button>
+                <button id="api_btn" class="btn btn-blue" type="submit"><?= $isArForm ? 'إرسال' : 'Submit' ?></button>
             </div>
             <div class="col-12 d-flex justify-content-center">
                 <p class="form-messege"></p>
