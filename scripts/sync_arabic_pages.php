@@ -4,12 +4,14 @@
  * and store them in the `pages` table (with lang='ar' and slug='ar/...').
  *
  * Usage:
- *   php scripts/sync_arabic_pages.php --static          (all static routes in routes/web.php)
- *   php scripts/sync_arabic_pages.php --db --limit=50   (DB pages where lang='en')
+ *   php scripts/sync_arabic_pages.php --static --fast          (clone all static routes to AR without API)
+ *   php scripts/sync_arabic_pages.php --db --fast --limit=5000 (clone all EN DB pages to AR without API)
+ *   php scripts/sync_arabic_pages.php --static                 (with translation API)
  *   php scripts/sync_arabic_pages.php --slug=performance-marketing-agency-in-dubai-uae
  */
 
 $root = dirname(__DIR__);
+ini_set('memory_limit', '512M');
 if (file_exists($root . '/.env')) {
     foreach (file($root . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
         $line = trim($line);
@@ -32,12 +34,13 @@ use App\Core\Route;
 use App\Models\Page;
 use App\Services\ArabicTranslatorService;
 
-$options = getopt('', ['static', 'db', 'limit:', 'slug:', 'force']);
+$options = getopt('', ['static', 'db', 'limit:', 'slug:', 'force', 'fast']);
 $doStatic = isset($options['static']);
 $doDb = isset($options['db']);
 $onlySlug = isset($options['slug']) ? trim($options['slug'], '/') : null;
 $limit = isset($options['limit']) ? (int)$options['limit'] : 100;
 $force = isset($options['force']);
+$fastMode = isset($options['fast']);
 
 if (!$doStatic && !$doDb && $onlySlug === null) {
     echo "Specify --static, --db [--limit=N], or --slug=SLUG\n";
@@ -108,11 +111,11 @@ if ($doStatic || $onlySlug !== null) {
         $enTitle = $captured['meta']['title'] ?? ucwords(str_replace(['-', '/'], ' ', $cleanRoute ?: 'BrandStory Dubai'));
         $classname = $captured['meta']['classname'] ?? 'dm-agency-dubai';
 
-        echo "Translating /{$cleanRoute} -> /{$arSlug} ... ";
-        $arTitle = ArabicTranslatorService::translateText($enTitle);
+        echo ($fastMode ? "Cloning" : "Translating") . " /{$cleanRoute} -> /{$arSlug} ... ";
+        $arTitle = $fastMode ? $enTitle : ArabicTranslatorService::translateText($enTitle);
         // Strip HTML comments (e.g. commented-out sections/shortcodes) so dynamic_renderer won't expand them
         $cleanHtml = preg_replace('/<!--(?!\s*\?php)[\s\S]*?-->/', '', $captured['html']);
-        $arHtml = ArabicTranslatorService::translateHtmlToArabic($cleanHtml);
+        $arHtml = $fastMode ? rewrite_links_for_arabic($cleanHtml) : ArabicTranslatorService::translateHtmlToArabic($cleanHtml);
         $arHtml = preg_replace('#https?://(?:brandstoryae\.test|www\.brandstory\.ae|brandstory\.ae)/(assets|uploads)/#i', '/$1/', $arHtml);
 
         $saveData = [
@@ -132,34 +135,49 @@ if ($doStatic || $onlySlug !== null) {
 }
 
 if ($doDb) {
-    $rows = $pageModel->query(
-        "SELECT * FROM pages WHERE lang = 'en' AND slug NOT LIKE 'ar/%' AND slug != 'ar' ORDER BY id ASC LIMIT " . (int)$limit
-    );
+    $remaining = (int)$limit;
+    $lastId = 0;
     $count = 0;
-    foreach ($rows as $row) {
-        $arSlug = 'ar/' . ltrim($row['slug'], '/');
-        $existing = $pageModel->query("SELECT id FROM pages WHERE slug = ? LIMIT 1", [$arSlug]);
-        if (!empty($existing) && !$force) {
-            continue;
+    while ($remaining > 0) {
+        $batchSize = min(200, $remaining);
+        $rows = $pageModel->query(
+            "SELECT * FROM pages WHERE lang = 'en' AND slug NOT LIKE 'ar/%' AND slug != 'ar' AND id > ? ORDER BY id ASC LIMIT " . $batchSize,
+            [$lastId]
+        );
+        if (empty($rows)) break;
+        foreach ($rows as $row) {
+            $lastId = (int)$row['id'];
+            $remaining--;
+            $arSlug = 'ar/' . ltrim($row['slug'], '/');
+            $existing = $pageModel->query("SELECT id FROM pages WHERE slug = ? LIMIT 1", [$arSlug]);
+            if (!empty($existing) && !$force) {
+                continue;
+            }
+            if ($fastMode) {
+                $arTitle = $row['title'];
+                $cleanDbHtml = preg_replace('/<!--(?!\s*\?php)[\s\S]*?-->/', '', $row['content']);
+                $arHtml = rewrite_links_for_arabic($cleanDbHtml);
+            } else {
+                echo "Translating DB page [{$row['id']}] {$row['slug']} -> {$arSlug} ... ";
+                $arTitle = ArabicTranslatorService::translateText($row['title']);
+                $cleanDbHtml = preg_replace('/<!--(?!\s*\?php)[\s\S]*?-->/', '', $row['content']);
+                $arHtml = ArabicTranslatorService::translateHtmlToArabic($cleanDbHtml);
+            }
+            $saveData = [
+                'title' => $arTitle,
+                'slug' => $arSlug,
+                'lang' => 'ar',
+                'template' => $row['template'] ?: 'blank.php',
+                'content' => $arHtml,
+                'custom_class' => $row['custom_class'] ?? ''
+            ];
+            if (!empty($existing)) {
+                $saveData['id'] = $existing[0]['id'];
+            }
+            $pageModel->save($saveData);
+            $count++;
+            if (!$fastMode) echo "DONE\n";
         }
-        echo "Translating DB page [{$row['id']}] {$row['slug']} -> {$arSlug} ... ";
-        $arTitle = ArabicTranslatorService::translateText($row['title']);
-        $cleanDbHtml = preg_replace('/<!--(?!\s*\?php)[\s\S]*?-->/', '', $row['content']);
-        $arHtml = ArabicTranslatorService::translateHtmlToArabic($cleanDbHtml);
-        $saveData = [
-            'title' => $arTitle,
-            'slug' => $arSlug,
-            'lang' => 'ar',
-            'template' => $row['template'] ?: 'blank.php',
-            'content' => $arHtml,
-            'custom_class' => $row['custom_class'] ?? ''
-        ];
-        if (!empty($existing)) {
-            $saveData['id'] = $existing[0]['id'];
-        }
-        $pageModel->save($saveData);
-        $count++;
-        echo "DONE\n";
     }
-    echo "Translated {$count} DB pages.\n";
+    echo ($fastMode ? "Cloned" : "Translated") . " {$count} DB pages.\n";
 }
