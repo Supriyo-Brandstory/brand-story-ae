@@ -540,7 +540,7 @@ class FrontendController extends Controller
     public function uiuxDesignCompanyInDubai()
     {
         $meta = [
-            'classname' => 'dm-agency-dubai'
+            'classname' => 'dm-agency-dubai new-page'
         ];
         return $this->view('services/ui-ux-design-company-in-dubai', ['meta' => $meta]);
     }
