@@ -29,6 +29,17 @@
                             <div class="form-text">Ensure the ZIP file contains `.html` files. Images and assets should be in folders within the ZIP. Processing may take a few moments.</div>
                         </div>
 
+                        <!-- Target Language -->
+                        <div class="mb-4">
+                            <label for="target_lang" class="form-label fw-bold text-dark">Page Language</label>
+                            <select class="form-select" id="target_lang" name="target_lang">
+                                <option value="auto" selected>Auto-detect (uses &lt;html lang="ar"&gt; or &lt;meta name="slug" content="ar/..."&gt;, otherwise English)</option>
+                                <option value="en">English (EN)</option>
+                                <option value="ar">Arabic (AR — prefixes /ar/ automatically &amp; sets RTL)</option>
+                            </select>
+                            <div class="form-text">For Arabic pages, select <strong>Arabic (AR)</strong> (or include <code>&lt;html lang="ar"&gt;</code> / <code>&lt;meta name="slug" content="ar/your-slug"&gt;</code> inside your HTML). All internal links will also be updated to <code>/ar/...</code>.</div>
+                        </div>
+
                         <!-- Duplicate Handling Mode -->
                         <div class="mb-4">
                             <label class="form-label fw-bold text-dark">If Page Slug Already Exists</label>

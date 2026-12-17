@@ -645,6 +645,10 @@ class AdminPageController extends AdminBaseController
         if (!in_array($updateMode, ['update_existing', 'create_new_slug', 'skip_existing'], true)) {
             $updateMode = 'update_existing';
         }
+        $targetLang = $_POST['target_lang'] ?? 'auto';
+        if (!in_array($targetLang, ['auto', 'en', 'ar'], true)) {
+            $targetLang = 'auto';
+        }
         $zip = new \ZipArchive();
         
         if ($zip->open($zipFile) !== true) {
@@ -831,15 +835,35 @@ class AdminPageController extends AdminBaseController
                 }
                 $title = !empty($metaTitle) ? $metaTitle : ucwords(str_replace('-', ' ', $filename));
 
-                // Check for <meta name="slug"> or fallback to filename
+                // Check for <meta name="slug"> or fallback to filename (preserving sub-paths like ar/...)
                 $customSlug = '';
                 if (preg_match('/<meta\s+[^>]*name=["\']slug["\'][^>]*content=["\']([^"\']*)["\']/is', $content, $slugM)) {
                     $customSlug = trim($slugM[1]);
                 }
-                $rawSlug = !empty($customSlug) ? $customSlug : $filename;
-                $slugCandidate = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $rawSlug), '-'));
-                if (empty($slugCandidate)) {
-                    $slugCandidate = 'page-' . time();
+                $rawSlug = trim(!empty($customSlug) ? $customSlug : $filename, '/');
+                $segments = array_values(array_filter(array_map(function ($seg) {
+                    return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $seg), '-'));
+                }, explode('/', $rawSlug)), fn($s) => $s !== ''));
+                $slugCandidate = !empty($segments) ? implode('/', $segments) : ('page-' . time());
+
+                // Determine language (explicit dropdown, ar/ slug prefix, <html lang="ar">, or <meta name="lang" content="ar">)
+                $isHtmlArabic = (bool)preg_match('/<html[^>]*\blang=["\']ar(?:-[A-Za-z]+)?["\']/i', $content)
+                    || (bool)preg_match('/<meta\s+[^>]*name=["\']lang["\'][^>]*content=["\']ar["\']/is', $content);
+                if ($targetLang === 'ar') {
+                    $pageLang = 'ar';
+                } elseif ($targetLang === 'en') {
+                    $pageLang = 'en';
+                } else {
+                    $pageLang = ($slugCandidate === 'ar' || str_starts_with($slugCandidate, 'ar/') || $isHtmlArabic) ? 'ar' : 'en';
+                }
+
+                if ($pageLang === 'ar') {
+                    if ($slugCandidate !== 'ar' && !str_starts_with($slugCandidate, 'ar/')) {
+                        $slugCandidate = 'ar/' . $slugCandidate;
+                    }
+                    if (function_exists('rewrite_links_for_arabic')) {
+                        $finalContent = rewrite_links_for_arabic($finalContent);
+                    }
                 }
 
                 // Final safety cleaning for DB insertion
@@ -868,6 +892,7 @@ class AdminPageController extends AdminBaseController
                 $data = [
                     'title' => $title,
                     'slug' => $slug,
+                    'lang' => $pageLang,
                     'template' => 'blank.php', // Use blank so we only rely on the system header/footer
                     'content' => $finalContent,
                     'custom_class' => ''
