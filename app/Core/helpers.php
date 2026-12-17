@@ -6,9 +6,12 @@ use App\Core\Database; // Add Database use
 if (!function_exists('base_url')) {
     function base_url($path = '')
     {
+        if (preg_match('#^(?:https?:)?//#i', (string)$path)) {
+            return $path;
+        }
         $cfg = include __DIR__ . '/../../config/config.php';
         $base = rtrim($cfg['base_url'], '/');
-        $path = ltrim($path, '/');
+        $path = ltrim((string)$path, '/');
         return $base . ($path ? '/' . $path : '');
     }
 }
