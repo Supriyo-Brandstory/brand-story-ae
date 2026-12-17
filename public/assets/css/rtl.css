@@ -201,6 +201,23 @@ body.rtl-ar .custom-contact-popup-close {
     left: 18px !important;
 }
 
+/* Fix absolute left-pinned images & bullet arrows in RTL (e.g. b2b-marketing-services, ui-ux) */
+@media (min-width: 1200px) {
+    body.rtl-ar .ui-ux-design-left-img {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+}
+
+body.rtl-ar .ui-ux-design-services p::before {
+    margin-right: 0 !important;
+    margin-left: 15px !important;
+    transform: scaleX(-1);
+}
+
 body.rtl-ar #return-to-top {
     right: auto;
     left: 20px;
