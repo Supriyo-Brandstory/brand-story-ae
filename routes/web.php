@@ -415,6 +415,7 @@ Route::group(['prefix' => '/admin'], function () {
         // Pages Management
         Route::get('/pages', 'Admin\AdminPageController@index', 'admin.pages.index');
         Route::get('/pages/bulk-upload', 'Admin\AdminPageController@bulkUpload', 'admin.pages.bulk_upload');
+        Route::get('/pages/bulk-upload/sample-arabic-zip', 'Admin\AdminPageController@downloadArabicSampleZip', 'admin.pages.sample_arabic_zip');
         Route::post('/pages/bulk-upload', 'Admin\AdminPageController@processBulkUpload', 'admin.pages.process_bulk_upload');
         Route::get('/pages/create', 'Admin\AdminPageController@create', 'admin.pages.create');
         Route::post('/pages', 'Admin\AdminPageController@store', 'admin.pages.store');

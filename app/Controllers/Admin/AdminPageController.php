@@ -627,6 +627,69 @@ class AdminPageController extends AdminBaseController
         ]);
     }
 
+    public function downloadArabicSampleZip()
+    {
+        $tmpZip = tempnam(sys_get_temp_dir(), 'ar_sample_') . '.zip';
+        $zip = new \ZipArchive();
+        if ($zip->open($tmpZip, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+            $_SESSION['error'] = 'Could not generate sample ZIP.';
+            header('Location: ' . route('admin.pages.bulk_upload'));
+            exit;
+        }
+
+        $sampleHtml = <<<'HTML'
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>وكالة التسويق بالأداء في دبي | براند ستوري</title>
+    <meta name="description" content="وكالة تسويق بالأداء رائدة في دبي والإمارات تحقق نتائج ملموسة وعائداً مرتفعاً على الاستثمار.">
+    <meta name="slug" content="ar/performance-marketing-agency-in-dubai-uae">
+    <meta name="lang" content="ar">
+</head>
+<body>
+    <section class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <h1>وكالة التسويق القائم على الأداء في دبي</h1>
+                    <p class="lead mt-3">نساعد العلامات التجارية في دبي والإمارات على مضاعفة المبيعات والعملاء المحتملين عبر حملات إعلانية مدروسة ومبنية على البيانات.</p>
+                    <a href="/contact/" class="btn btn-primary mt-3">احجز استشارة مجانية</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="images/sample-banner.webp" alt="التسويق بالأداء في دبي" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+HTML;
+
+        $readme = "Arabic Bulk Upload ZIP Guide\n"
+            . "===========================\n\n"
+            . "1. Keep one .html file per page (e.g. performance-marketing-agency-in-dubai-uae.html).\n"
+            . "2. Include <html lang=\"ar\" dir=\"rtl\"> or <meta name=\"lang\" content=\"ar\"> (or select 'Arabic (AR)' in the Bulk Upload form).\n"
+            . "3. Optionally specify the exact URL slug with <meta name=\"slug\" content=\"ar/your-page-slug\">.\n"
+            . "   - For Arabic Homepage use: <meta name=\"slug\" content=\"ar\">\n"
+            . "4. Put local images inside an images/ folder (e.g. images/sample-banner.webp); they are automatically uploaded to /uploads/images/.\n"
+            . "5. Internal links like href=\"/contact/\" are automatically rewritten to href=\"/ar/contact/\".\n";
+
+        $dummyPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==');
+
+        $zip->addFromString('performance-marketing-agency-in-dubai-uae.html', $sampleHtml);
+        $zip->addFromString('images/sample-banner.webp', $dummyPng);
+        $zip->addFromString('README.txt', $readme);
+        $zip->close();
+
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="sample-arabic-pages.zip"');
+        header('Content-Length: ' . filesize($tmpZip));
+        readfile($tmpZip);
+        @unlink($tmpZip);
+        exit;
+    }
+
     public function processBulkUpload()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
