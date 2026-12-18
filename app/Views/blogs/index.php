@@ -1,8 +1,9 @@
+<?php $isArBlogList = function_exists('is_arabic_route') && is_arabic_route(); ?>
 <section class="blogs-common-banner blogs-listing-banner sp-50">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-9">
-				<h1 class="text-white mt-4 text-center text-md-start">Blogs</h1>
+				<h1 class="text-white mt-4 text-center text-md-start"><?= $isArBlogList ? 'المدونة' : 'Blogs' ?></h1>
 			</div>
 		</div>
 	</div>
@@ -18,10 +19,10 @@
 				<?php if (empty($subCategories)): ?>
 					<!-- Only show main categories if no subcategories are present (No category selected) -->
 					<div class="d-flex flex-wrap justify-content-center gap-2">
-						<a href="<?= base_url('blog/') ?>" class="cat-btn <?= !$currentCategorySlug ? 'active' : '' ?>">All</a>
+						<a href="<?= base_url($isArBlogList ? 'ar/blogs/' : 'blog/') ?>" class="cat-btn <?= !$currentCategorySlug ? 'active' : '' ?>"><?= $isArBlogList ? 'الكل' : 'All' ?></a>
 						<?php if (!empty($categories)): ?>
 							<?php foreach ($categories as $category): ?>
-								<a href="<?= base_url('blogs/' . $category['slug'] . '/') ?>" class="cat-btn <?= ($currentCategorySlug == $category['slug']) ? 'active' : '' ?>">
+								<a href="<?= base_url(($isArBlogList ? 'ar/blogs/' : 'blogs/') . $category['slug'] . '/') ?>" class="cat-btn <?= ($currentCategorySlug == $category['slug']) ? 'active' : '' ?>">
 									<?= htmlspecialchars($category['name']) ?>
 								</a>
 							<?php endforeach; ?>
@@ -31,10 +32,10 @@
 					<!-- Show subcategories when a category is selected, using the main category button style -->
 					<div class="mt-5 text-center">
 						<div class="d-flex flex-wrap justify-content-center gap-2">
-							<a href="<?= base_url('blog/') ?>" class="cat-btn">Back to All</a>
-							<a href="<?= base_url('blogs/' . $currentCategorySlug . '/') ?>" class="cat-btn <?= !$currentSubCategorySlug ? 'active' : '' ?>"><?= htmlspecialchars($currentCategorySlug) ?></a>
+							<a href="<?= base_url($isArBlogList ? 'ar/blogs/' : 'blog/') ?>" class="cat-btn"><?= $isArBlogList ? 'العودة للكل' : 'Back to All' ?></a>
+							<a href="<?= base_url(($isArBlogList ? 'ar/blogs/' : 'blogs/') . $currentCategorySlug . '/') ?>" class="cat-btn <?= !$currentSubCategorySlug ? 'active' : '' ?>"><?= htmlspecialchars($currentCategorySlug) ?></a>
 							<?php foreach ($subCategories as $sub): ?>
-								<a href="<?= base_url('blogs/' . $currentCategorySlug . '/' . $sub['slug'] . '/') ?>" class="cat-btn <?= ($currentSubCategorySlug == $sub['slug']) ? 'active' : '' ?>">
+								<a href="<?= base_url(($isArBlogList ? 'ar/blogs/' : 'blogs/') . $currentCategorySlug . '/' . $sub['slug'] . '/') ?>" class="cat-btn <?= ($currentSubCategorySlug == $sub['slug']) ? 'active' : '' ?>">
 									<?= htmlspecialchars($sub['name']) ?>
 								</a>
 							<?php endforeach; ?>

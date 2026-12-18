@@ -98,8 +98,11 @@ class FrontendController extends Controller
 
         $params = [];
         $whereClauses = [];
-        if (function_exists('is_arabic_route') && is_arabic_route()) {
+        $isArRoute = function_exists('is_arabic_route') && is_arabic_route();
+        if ($isArRoute) {
             $whereClauses[] = "b.is_arabic = 1";
+        } else {
+            $whereClauses[] = "(b.is_arabic = 0 OR b.is_arabic IS NULL)";
         }
         if ($subcategorySlug) {
             $whereClauses[] = "sc.slug = ?";
@@ -122,7 +125,18 @@ class FrontendController extends Controller
 
         $blogs = $blogModel->query($sql, $params);
 
-        $mainCategories = $categoryModel->query("SELECT * FROM blog_categories WHERE parent_id IS NULL ORDER BY sort_order ASC");
+        $allMainCategories = $categoryModel->query("SELECT * FROM blog_categories WHERE parent_id IS NULL ORDER BY sort_order ASC");
+        if ($isArRoute) {
+            $arCatRows = $blogModel->query("SELECT DISTINCT blog_category_id FROM blogs WHERE is_arabic = 1 AND blog_category_id IS NOT NULL");
+            $arCatIds = array_column($arCatRows, 'blog_category_id');
+            $mainCategories = array_values(array_filter($allMainCategories, function ($c) use ($arCatIds) {
+                return in_array($c['id'], $arCatIds) || preg_match('/[\x{0600}-\x{06FF}]/u', $c['name']);
+            }));
+        } else {
+            $mainCategories = array_values(array_filter($allMainCategories, function ($c) {
+                return !preg_match('/[\x{0600}-\x{06FF}]/u', $c['name']) && trim((string)$c['slug']) !== '';
+            }));
+        }
 
         $subCategories = [];
         $currentCategory = null;
@@ -199,7 +213,7 @@ class FrontendController extends Controller
         $blogModel = new \App\Models\Blog();
         $categoryModel = new \App\Models\BlogCategory();
         $isAr = function_exists('is_arabic_route') && is_arabic_route();
-        $arFilter = $isAr ? " AND is_arabic = 1" : "";
+        $arFilter = $isAr ? " AND is_arabic = 1" : " AND (is_arabic = 0 OR is_arabic IS NULL)";
 
         if ($count === 1) {
             // 1. Check if it's a category
@@ -279,7 +293,7 @@ class FrontendController extends Controller
     {
         $blogModel = new \App\Models\Blog();
         $isAr = function_exists('is_arabic_route') && is_arabic_route();
-        $arFilter = $isAr ? " AND b.is_arabic = 1" : "";
+        $arFilter = $isAr ? " AND b.is_arabic = 1" : " AND (b.is_arabic = 0 OR b.is_arabic IS NULL)";
 
         $result = $blogModel->query("SELECT b.*, c.name as category_name, c.description as category_description, c.slug as category_slug, sc.slug as sub_category_slug 
                                      FROM blogs b 

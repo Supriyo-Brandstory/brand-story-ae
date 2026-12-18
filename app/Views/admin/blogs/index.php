@@ -116,7 +116,8 @@
                                         </td>
                                         <td><code><?= htmlspecialchars($blog['slug']) ?></code></td>
                                         <td class="text-center" style="white-space: nowrap;">
-                                            <a href="<?= base_url('blogs/' . $blog['slug']) ?>" target="_blank" class="btn btn-sm btn-outline-info" title="View Blog Live">
+                                            <?php $viewPrefix = !empty($blog['is_arabic']) ? 'ar/blogs/' : 'blogs/'; ?>
+                                            <a href="<?= base_url($viewPrefix . $blog['slug'] . '/') ?>" target="_blank" class="btn btn-sm btn-outline-info" title="View Blog Live">
                                                 <i class="bi bi-box-arrow-up-right"></i>
                                             </a>
                                             <a href="<?= route('admin.blogs_admin.edit', ['id' => $blog['id']]) ?>" 

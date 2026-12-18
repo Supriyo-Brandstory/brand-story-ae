@@ -89,7 +89,7 @@ if ($doStatic || $onlySlug !== null) {
     foreach ($routes as $route => $data) {
         if ($route === 'ar' || $route === 'ar/{slug*}' || $route === '{slug*}') continue;
         if (str_contains($route, '{')) continue;
-        if (str_starts_with($route, 'admin') || str_starts_with($route, 'api/') || str_contains($route, 'sitemap') || $route === 'robots.txt' || $route === 'clear-cache' || str_starts_with($route, 'old-site')) continue;
+        if (str_starts_with($route, 'admin') || str_starts_with($route, 'api/') || str_contains($route, 'sitemap') || $route === 'robots.txt' || $route === 'clear-cache' || str_starts_with($route, 'old-site') || $route === 'blog' || $route === 'blogs') continue;
 
         $cleanRoute = trim($route, '/');
         if ($onlySlug !== null && $cleanRoute !== $onlySlug) continue;

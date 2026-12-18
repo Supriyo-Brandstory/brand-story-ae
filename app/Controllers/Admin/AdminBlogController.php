@@ -105,8 +105,9 @@ class AdminBlogController extends AdminBaseController
         $this->blogModel->save($data);
 
         // Auto Sync SEO & Sitemap
-        $this->syncBlogSeo($slug, $title, $description);
-        SitemapService::addPages(['blogs/' . ltrim($slug, '/')]);
+        $blogPrefix = $is_arabic ? 'ar/blogs/' : 'blogs/';
+        $this->syncBlogSeo($slug, $title, $description, null, null, null, null, (bool)$is_arabic);
+        SitemapService::addPages([$blogPrefix . ltrim($slug, '/')]);
 
         $_SESSION['success'] = 'Blog post created successfully.';
         header('Location: ' . route('admin.blogs_admin.index'));
@@ -199,13 +200,16 @@ class AdminBlogController extends AdminBaseController
 
         $this->blogModel->save($data);
 
-        if (!empty($blog['slug']) && $blog['slug'] !== $slug) {
-            SitemapService::removePages(['blogs/' . ltrim($blog['slug'], '/'), 'blog/' . ltrim($blog['slug'], '/')]);
+        $oldIsArabic = !empty($blog['is_arabic']);
+        $oldPrefix = $oldIsArabic ? 'ar/blogs/' : 'blogs/';
+        $newPrefix = $is_arabic ? 'ar/blogs/' : 'blogs/';
+        if (!empty($blog['slug']) && ($blog['slug'] !== $slug || (int)$oldIsArabic !== (int)$is_arabic)) {
+            SitemapService::removePages([$oldPrefix . ltrim($blog['slug'], '/'), 'blogs/' . ltrim($blog['slug'], '/'), 'blog/' . ltrim($blog['slug'], '/'), 'ar/blogs/' . ltrim($blog['slug'], '/')]);
         }
-        SitemapService::addPages(['blogs/' . ltrim($slug, '/')]);
+        SitemapService::addPages([$newPrefix . ltrim($slug, '/')]);
 
         // Auto sync SEO
-        $this->syncBlogSeo($slug, $title, $description);
+        $this->syncBlogSeo($slug, $title, $description, null, null, null, null, (bool)$is_arabic);
 
         $_SESSION['success'] = 'Blog post updated successfully.';
         header('Location: ' . route('admin.blogs_admin.index'));
@@ -234,9 +238,10 @@ class AdminBlogController extends AdminBaseController
         $this->blogModel->delete($id);
 
         if (!empty($blog['slug'])) {
-            SitemapService::removePages(['blogs/' . ltrim($blog['slug'], '/'), 'blog/' . ltrim($blog['slug'], '/')]);
+            $s = ltrim($blog['slug'], '/');
+            SitemapService::removePages(['blogs/' . $s, 'blog/' . $s, 'ar/blogs/' . $s]);
             // Remove SEO record if exists
-            $this->seoModel->query("DELETE FROM seo WHERE page_url = ? OR page_url = ?", ['/blogs/' . $blog['slug'], '/blog/' . $blog['slug']]);
+            $this->seoModel->query("DELETE FROM seo WHERE page_url = ? OR page_url = ? OR page_url = ?", ['/blogs/' . $s, '/blog/' . $s, '/ar/blogs/' . $s]);
         }
 
         $_SESSION['success'] = 'Blog post deleted successfully.';
@@ -272,8 +277,11 @@ class AdminBlogController extends AdminBaseController
                     }
                 }
                 if (!empty($blog['slug'])) {
-                    $slugsToRemove[] = 'blog/' . ltrim($blog['slug'], '/');
-                    $this->seoModel->query("DELETE FROM seo WHERE page_url = ? OR page_url = ?", ['/blogs/' . $blog['slug'], '/blog/' . $blog['slug']]);
+                    $s = ltrim($blog['slug'], '/');
+                    $slugsToRemove[] = 'blog/' . $s;
+                    $slugsToRemove[] = 'blogs/' . $s;
+                    $slugsToRemove[] = 'ar/blogs/' . $s;
+                    $this->seoModel->query("DELETE FROM seo WHERE page_url = ? OR page_url = ? OR page_url = ?", ['/blogs/' . $s, '/blog/' . $s, '/ar/blogs/' . $s]);
                 }
                 $this->blogModel->delete($id);
                 $deletedCount++;
@@ -546,12 +554,12 @@ class AdminBlogController extends AdminBaseController
                 $canonicalUrl = $this->getCsvField($data, ['canonical_url', 'canonical', 'canonical_link']);
                 $otherHeadTags = $this->getCsvField($data, ['other_script_or_tag', 'schema', 'other_tags', 'scripts', 'json_ld']);
 
-                $this->syncBlogSeo($finalSlug, $title, $description, $metaTitle, $metaDesc, $canonicalUrl, $otherHeadTags);
+                $this->syncBlogSeo($finalSlug, $title, $description, $metaTitle, $metaDesc, $canonicalUrl, $otherHeadTags, (bool)$isArabic);
             }
 
             // Sitemap collection
             if ($syncSitemap) {
-                $sitemapSlugs[] = 'blogs/' . ltrim($finalSlug, '/');
+                $sitemapSlugs[] = ($isArabic ? 'ar/blogs/' : 'blogs/') . ltrim($finalSlug, '/');
             }
         }
 
@@ -855,12 +863,12 @@ class AdminBlogController extends AdminBaseController
 
                 // SEO
                 if ($syncSeo) {
-                    $this->syncBlogSeo($finalSlug, $title, $bodyContent, $metaTitle, $metaDescription, $canonicalUrl, $otherHeadTags);
+                    $this->syncBlogSeo($finalSlug, $title, $bodyContent, $metaTitle, $metaDescription, $canonicalUrl, $otherHeadTags, (bool)$isArabic);
                 }
 
                 // Sitemap
                 if ($syncSitemap) {
-                    $sitemapSlugs[] = 'blogs/' . ltrim($finalSlug, '/');
+                    $sitemapSlugs[] = ($isArabic ? 'ar/blogs/' : 'blogs/') . ltrim($finalSlug, '/');
                 }
             }
 
@@ -1010,10 +1018,11 @@ class AdminBlogController extends AdminBaseController
         return 'uploads/images/blog/' . $cleanBase;
     }
 
-    private function syncBlogSeo(string $slug, string $title, string $description, ?string $metaTitle = null, ?string $metaDescription = null, ?string $canonicalUrl = null, ?string $otherHeadTags = null): void
+    private function syncBlogSeo(string $slug, string $title, string $description, ?string $metaTitle = null, ?string $metaDescription = null, ?string $canonicalUrl = null, ?string $otherHeadTags = null, bool $isArabic = false): void
     {
         try {
-            $pageUrl = '/blogs/' . ltrim($slug, '/');
+            $prefix = $isArabic ? 'ar/blogs/' : 'blogs/';
+            $pageUrl = '/' . $prefix . ltrim($slug, '/');
             
             // Build Meta Title
             $finalMetaTitle = !empty($metaTitle) ? $metaTitle : $title . ' | BrandStory';
@@ -1038,7 +1047,7 @@ class AdminBlogController extends AdminBaseController
                     $otherTags .= $canonicalUrl . "\n";
                 }
             } else {
-                $siteUrl = function_exists('base_url') ? base_url('blogs/' . ltrim($slug, '/')) : 'https://brandstory.ae/blogs/' . ltrim($slug, '/');
+                $siteUrl = function_exists('base_url') ? base_url($prefix . ltrim($slug, '/')) : 'https://brandstory.ae/' . $prefix . ltrim($slug, '/');
                 $siteUrl = rtrim($siteUrl, '/') . '/';
                 $otherTags .= "<link rel=\"canonical\" href=\"{$siteUrl}\">\n";
             }
