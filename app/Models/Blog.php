@@ -19,36 +19,49 @@ class Blog extends BaseModel
         return $this->belongsTo(BlogCategory::class, 'blog_sub_category_id');
     }
 
-    public function searchBlogs(string $search = '', int $perPage = 10, int $page = 1): array
+    public function searchBlogs(string $search = '', int $perPage = 10, int $page = 1, string $lang = ''): array
     {
         $offset = ($page - 1) * $perPage;
         $params = [];
-        $whereSql = "";
+        $conditions = [];
 
         $search = trim($search);
         if ($search !== '') {
             $searchTerm = "%{$search}%";
 
-            // Extract slug if user pastes a full URL or /blogs/slug/ path
+            // Extract slug if user pastes a full URL or /blogs/slug/ or /ar/blogs/slug/ path
             $slugCandidate = $search;
             if (preg_match('#^https?://#i', $slugCandidate)) {
                 $parsedPath = parse_url($slugCandidate, PHP_URL_PATH) ?: '';
                 $slugCandidate = $parsedPath;
             }
             $slugCandidate = trim($slugCandidate, '/');
-            if (str_starts_with($slugCandidate, 'blogs/')) {
+            if (str_starts_with($slugCandidate, 'ar/blogs/')) {
+                $slugCandidate = substr($slugCandidate, 9);
+            } elseif (str_starts_with($slugCandidate, 'blogs/')) {
                 $slugCandidate = substr($slugCandidate, 6);
             }
             $slugCandidate = trim($slugCandidate, '/');
 
             if ($slugCandidate !== '' && $slugCandidate !== $search) {
-                $whereSql = "WHERE (title LIKE ? OR slug LIKE ? OR slug LIKE ?)";
-                $params = [$searchTerm, $searchTerm, "%{$slugCandidate}%"];
+                $conditions[] = "(title LIKE ? OR slug LIKE ? OR slug LIKE ?)";
+                $params[] = $searchTerm;
+                $params[] = $searchTerm;
+                $params[] = "%{$slugCandidate}%";
             } else {
-                $whereSql = "WHERE (title LIKE ? OR slug LIKE ?)";
-                $params = [$searchTerm, $searchTerm];
+                $conditions[] = "(title LIKE ? OR slug LIKE ?)";
+                $params[] = $searchTerm;
+                $params[] = $searchTerm;
             }
         }
+
+        if ($lang === 'ar') {
+            $conditions[] = "is_arabic = 1";
+        } elseif ($lang === 'en') {
+            $conditions[] = "(is_arabic = 0 OR is_arabic IS NULL)";
+        }
+
+        $whereSql = !empty($conditions) ? "WHERE " . implode(" AND ", $conditions) : "";
 
         $countStmt = $this->db->prepare("SELECT COUNT(*) FROM {$this->table} {$whereSql}");
         $countStmt->execute($params);

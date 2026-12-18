@@ -27,12 +27,18 @@ class AdminBlogController extends AdminBaseController
         $this->requireAdminAuth(); 
 
         $search = trim($_GET['search'] ?? '');
+        $lang = trim($_GET['lang'] ?? '');
+        if (!in_array($lang, ['en', 'ar'], true)) {
+            $lang = '';
+        }
         $perPage = 10;
         $currentPage = (int)($_GET['page'] ?? 1);
         if ($currentPage < 1) $currentPage = 1;
 
-        $paginationData = $this->blogModel->searchBlogs($search, $perPage, $currentPage);
+        $paginationData = $this->blogModel->searchBlogs($search, $perPage, $currentPage, $lang);
         $blogs = $paginationData['data'];
+        $enCount = (int)($this->blogModel->query("SELECT COUNT(*) as c FROM blogs WHERE is_arabic = 0 OR is_arabic IS NULL")[0]['c'] ?? 0);
+        $arCount = (int)($this->blogModel->query("SELECT COUNT(*) as c FROM blogs WHERE is_arabic = 1")[0]['c'] ?? 0);
 
         $blogCategories = $this->blogCategoryModel->findAll();
         $categoriesMap = [];
@@ -52,7 +58,10 @@ class AdminBlogController extends AdminBaseController
             'totalPages' => $paginationData['last_page'],
             'currentPage' => $paginationData['current_page'],
             'perPage' => $perPage,
-            'search' => $search
+            'search' => $search,
+            'lang' => $lang,
+            'enCount' => $enCount,
+            'arCount' => $arCount
         ]);
     }
 

@@ -42,10 +42,28 @@
         </div>
     </div>
 
-    <!-- Search Form -->
+    <!-- Language Filter Tabs + Search Form -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
+            <ul class="nav nav-pills mb-3 gap-2">
+                <li class="nav-item">
+                    <a class="nav-link <?= empty($lang) ? 'active' : '' ?>" href="<?= route('admin.blogs_admin.index') ?><?= !empty($search) ? '?search=' . urlencode($search) : '' ?>">
+                        All Blogs <span class="badge bg-secondary ms-1"><?= (int)(($enCount ?? 0) + ($arCount ?? 0)) ?></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($lang ?? '') === 'en' ? 'active' : '' ?>" href="<?= route('admin.blogs_admin.index') ?>?lang=en<?= !empty($search) ? '&search=' . urlencode($search) : '' ?>">
+                        English (EN) <span class="badge bg-secondary ms-1"><?= (int)($enCount ?? 0) ?></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($lang ?? '') === 'ar' ? 'active' : '' ?>" href="<?= route('admin.blogs_admin.index') ?>?lang=ar<?= !empty($search) ? '&search=' . urlencode($search) : '' ?>">
+                        Arabic (AR /ar/blogs) <span class="badge bg-success ms-1"><?= (int)($arCount ?? 0) ?></span>
+                    </a>
+                </li>
+            </ul>
             <form action="<?= route('admin.blogs_admin.index') ?>" method="GET" class="row g-2">
+                <?php if (!empty($lang)): ?><input type="hidden" name="lang" value="<?= htmlspecialchars($lang) ?>"><?php endif; ?>
                 <div class="col-md-10">
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
@@ -53,7 +71,7 @@
                                placeholder="Search by blog title or slug..." 
                                value="<?= htmlspecialchars($search ?? '') ?>">
                         <?php if (!empty($search)): ?>
-                            <a href="<?= route('admin.blogs_admin.index') ?>" class="btn btn-outline-secondary">Clear</a>
+                            <a href="<?= route('admin.blogs_admin.index') ?><?= !empty($lang) ? '?lang=' . urlencode($lang) : '' ?>" class="btn btn-outline-secondary">Clear</a>
                         <?php endif; ?>
                     </div>
                 </div>
