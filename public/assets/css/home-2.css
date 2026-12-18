@@ -8946,6 +8946,8 @@ p:not(.tool-description p):not(.ftr-desc):not(.footer-top, .footer-top a, .foote
     .bs-map-canvas {
         max-width: 100%;
         margin: 0 auto;
+        transform: scale(1.55);
+        transform-origin: 102% 32%;
     }
 
     .bs-dubai-map-svg {
