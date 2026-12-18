@@ -924,9 +924,6 @@ HTML;
                     if ($slugCandidate !== 'ar' && !str_starts_with($slugCandidate, 'ar/')) {
                         $slugCandidate = 'ar/' . $slugCandidate;
                     }
-                    if (function_exists('rewrite_links_for_arabic')) {
-                        $finalContent = rewrite_links_for_arabic($finalContent);
-                    }
                 }
 
                 // Final safety cleaning for DB insertion

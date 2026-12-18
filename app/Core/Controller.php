@@ -21,7 +21,7 @@ class Controller
         include $viewPath;
         $content = ob_get_clean();
 
-        if (function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
+        if ($view !== 'customlayout/dynamic_renderer' && function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
             $content = rewrite_links_for_arabic($content);
         }
 
@@ -53,7 +53,7 @@ class Controller
         include $viewPath;
         $content = ob_get_clean();
 
-        if (function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
+        if ($view !== 'customlayout/dynamic_renderer' && function_exists('is_arabic_route') && is_arabic_route() && function_exists('rewrite_links_for_arabic')) {
             $content = rewrite_links_for_arabic($content);
         }
 
