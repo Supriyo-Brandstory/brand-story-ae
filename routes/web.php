@@ -47,7 +47,7 @@ Route::get('/ar-posts-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_pos
 Route::get('/ar-blog-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_blogs_alias');
 Route::get('/ar-blogs-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_blogs_alias_plural');
 Route::get('/robots.txt', 'RobotsController@index', 'robots');
-Route::get('/branding-agency-in-dubai', 'FrontendController@brandAgencyDubai', 'brandagencydubai');
+// Route::get('/branding-agency-in-dubai', 'FrontendController@brandAgencyDubai', 'brandagencydubai');
 // Route::get('/branding-agency-in-dubai-2', 'FrontendController@brandAgencyDubai2', 'brandagencydubai2');
 // Route::get('/website-design-company-in-dubai', 'FrontendController@websiteDesignDubai', 'websitedesigndubai');
 // Route::get('/website-design-company-in-dubai-2', 'FrontendController@websiteDesignDubai2', 'websitedesigndubai2');
