@@ -785,4 +785,6 @@ button:focus {
 }
 .cnt-btn{display:inline-flex!important;align-items:center;gap:8px}.ar-lang-switch{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;font-size:12px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:3px;text-decoration:none;white-space:nowrap;line-height:1.2;transition:background-color .2s ease,border-color .2s ease}.ar-lang-switch:hover{background:rgba(133,91,255,.35);border-color:#855BFF;color:#fff}
 
-header.header.sticky-top{z-index:100000!important}@media(min-width:960px){header.header .cnt-btn{right:15px!important}}
+header.header.sticky-top{z-index:100000!important}
+
+@media(min-width:960px){header.header .row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}header.header .row>div:first-child{flex:0 0 auto;width:auto}header.header .row>div:nth-child(2){flex:1 1 auto;width:auto;min-width:0}header.header .mobile--menu{display:none!important}header.header .menu>ul{display:flex!important;align-items:center;justify-content:center;flex-wrap:nowrap;gap:2px}header.header .menu>ul>li{float:none;white-space:nowrap}header.header .menu>ul>li a.mlink{padding:16px clamp(8px,0.95vw,16px)!important}header.header .cnt-btn{position:static!important;right:auto!important;left:auto!important;top:auto!important;flex:0 0 auto;width:auto!important;white-space:nowrap}}

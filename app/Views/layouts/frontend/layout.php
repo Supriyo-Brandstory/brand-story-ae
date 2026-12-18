@@ -300,7 +300,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
         <!-- Layout CSS is render-blocking on the homepage: loading it async made the header and hero jump when it arrived (mobile CLS up to 0.97) -->
         <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
-        <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/global.min.css?v=1.3') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet">
@@ -308,7 +308,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <?php elseif ($clean_path === 'digital-marketing-agency-in-sharjah' || $clean_path === 'digital-marketing-agency-in-ajman' || $clean_path === 'digital-marketing-agency-in-fujairah'): ?>
         <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
-        <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/global.min.css?v=1.3') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/home-2.min.css?v=2.5') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
@@ -316,7 +316,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
     <?php else: ?>
         <link href="<?= base_url('assets/css/bootstrap.min.css') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/menu.min.css?v=1.2') ?>" rel="stylesheet">
-        <link href="<?= base_url('assets/css/global.min.css?v=1.2') ?>" rel="stylesheet">
+        <link href="<?= base_url('assets/css/global.min.css?v=1.3') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/style.min.css?v=2.9') ?>" rel="stylesheet">
         <link href="<?= base_url('assets/css/skin.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
         <link href="<?= base_url('assets/css/dev.min.css?v=2.0') ?>" rel="stylesheet" media="print" onload="this.media='all'">
