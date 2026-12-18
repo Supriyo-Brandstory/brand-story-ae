@@ -40,6 +40,12 @@ Route::get('/post-sitemap.xml', 'SitemapController@blogs', 'sitemap.posts');
 Route::get('/posts-sitemap.xml', 'SitemapController@blogs', 'sitemap.posts_plural');
 Route::get('/blog-sitemap.xml', 'SitemapController@blogs', 'sitemap.blogs_alias');
 Route::get('/blogs-sitemap.xml', 'SitemapController@blogs', 'sitemap.blogs_alias_plural');
+Route::get('/ar-page-sitemap.xml', 'SitemapController@arPages', 'sitemap.ar_pages');
+Route::get('/ar-pages-sitemap.xml', 'SitemapController@arPages', 'sitemap.ar_pages_plural');
+Route::get('/ar-post-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_posts');
+Route::get('/ar-posts-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_posts_plural');
+Route::get('/ar-blog-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_blogs_alias');
+Route::get('/ar-blogs-sitemap.xml', 'SitemapController@arBlogs', 'sitemap.ar_blogs_alias_plural');
 Route::get('/robots.txt', 'RobotsController@index', 'robots');
 Route::get('/branding-agency-in-dubai', 'FrontendController@brandAgencyDubai', 'brandagencydubai');
 // Route::get('/branding-agency-in-dubai-2', 'FrontendController@brandAgencyDubai2', 'brandagencydubai2');
@@ -395,6 +401,8 @@ Route::group(['prefix' => '/admin'], function () {
         Route::post('/sitemap/sync', 'Admin\AdminSitemapController@sync', 'admin.sitemap.sync');
         Route::post('/sitemap/sync-pages', 'Admin\AdminSitemapController@syncPages', 'admin.sitemap.sync_pages');
         Route::post('/sitemap/sync-blogs', 'Admin\AdminSitemapController@syncBlogs', 'admin.sitemap.sync_blogs');
+        Route::post('/sitemap/sync-ar-pages', 'Admin\AdminSitemapController@syncArPages', 'admin.sitemap.sync_ar_pages');
+        Route::post('/sitemap/sync-ar-blogs', 'Admin\AdminSitemapController@syncArBlogs', 'admin.sitemap.sync_ar_blogs');
 
         // Robots.txt Management
         Route::get('/robots', 'Admin\AdminRobotsController@index', 'admin.robots.index');

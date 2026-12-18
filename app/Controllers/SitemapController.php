@@ -42,5 +42,29 @@ class SitemapController
         echo $content;
         exit;
     }
+
+    /**
+     * Arabic Pages Sitemap (/ar-page-sitemap.xml) containing Arabic website pages.
+     */
+    public function arPages()
+    {
+        $content = SitemapService::getSitemapContent('ar_pages');
+
+        header('Content-Type: application/xml; charset=utf-8');
+        echo $content;
+        exit;
+    }
+
+    /**
+     * Arabic Blogs Sitemap (/ar-post-sitemap.xml) containing Arabic blog posts.
+     */
+    public function arBlogs()
+    {
+        $content = SitemapService::getSitemapContent('ar_blogs');
+
+        header('Content-Type: application/xml; charset=utf-8');
+        echo $content;
+        exit;
+    }
 }
 

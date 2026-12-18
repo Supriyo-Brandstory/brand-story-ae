@@ -20,12 +20,14 @@ class AdminSitemapController extends AdminBaseController
         $this->requireAdminAuth();
 
         $activeTab = $_GET['tab'] ?? 'pages';
-        if (!in_array($activeTab, ['pages', 'blogs', 'index'])) {
+        if (!in_array($activeTab, ['pages', 'blogs', 'ar_pages', 'ar_blogs', 'index'])) {
             $activeTab = 'pages';
         }
 
         $pagesContent = SitemapService::getSitemapContent('pages');
         $blogsContent = SitemapService::getSitemapContent('blogs');
+        $arPagesContent = SitemapService::getSitemapContent('ar_pages');
+        $arBlogsContent = SitemapService::getSitemapContent('ar_blogs');
         $indexContent = SitemapService::generateIndexXml();
 
         // Get count of URLs
@@ -35,13 +37,23 @@ class AdminSitemapController extends AdminBaseController
         preg_match_all('/<loc>(.*?)<\/loc>/i', $blogsContent, $blogsMatches);
         $blogsCount = count($blogsMatches[1] ?? []);
 
+        preg_match_all('/<loc>(.*?)<\/loc>/i', $arPagesContent, $arPagesMatches);
+        $arPagesCount = count($arPagesMatches[1] ?? []);
+
+        preg_match_all('/<loc>(.*?)<\/loc>/i', $arBlogsContent, $arBlogsMatches);
+        $arBlogsCount = count($arBlogsMatches[1] ?? []);
+
         return $this->adminView('sitemap/index', [
             'activeTab' => $activeTab,
             'pagesContent' => $pagesContent,
             'blogsContent' => $blogsContent,
+            'arPagesContent' => $arPagesContent,
+            'arBlogsContent' => $arBlogsContent,
             'indexContent' => $indexContent,
             'pagesCount' => $pagesCount,
-            'blogsCount' => $blogsCount
+            'blogsCount' => $blogsCount,
+            'arPagesCount' => $arPagesCount,
+            'arBlogsCount' => $arBlogsCount
         ]);
     }
 
@@ -51,14 +63,20 @@ class AdminSitemapController extends AdminBaseController
         csrf_verify();
 
         $type = $_POST['type'] ?? 'pages';
-        if (!in_array($type, ['pages', 'blogs'])) {
+        if (!in_array($type, ['pages', 'blogs', 'ar_pages', 'ar_blogs'])) {
             $type = 'pages';
         }
 
         $content = $_POST['content'] ?? '';
         SitemapService::saveSitemapContent($type, $content);
 
-        $label = ($type === 'blogs') ? 'Post Sitemap' : 'Pages Sitemap';
+        $labels = [
+            'pages' => 'Pages Sitemap',
+            'blogs' => 'Post Sitemap',
+            'ar_pages' => 'Arabic Pages Sitemap',
+            'ar_blogs' => 'Arabic Post Sitemap',
+        ];
+        $label = $labels[$type] ?? 'Pages Sitemap';
         $_SESSION['success'] = "{$label} updated successfully.";
         header('Location: ' . route('admin.sitemap.index') . '?tab=' . $type);
         exit;
@@ -71,7 +89,7 @@ class AdminSitemapController extends AdminBaseController
 
         $count = SitemapService::syncAllPages();
 
-        $_SESSION['success'] = "Successfully synced {$count} URLs across Pages and Post Sitemaps.";
+        $_SESSION['success'] = "Successfully synced {$count} URLs across English & Arabic Pages and Post Sitemaps.";
         header('Location: ' . route('admin.sitemap.index'));
         exit;
     }
@@ -83,7 +101,7 @@ class AdminSitemapController extends AdminBaseController
 
         $count = SitemapService::syncPagesSitemap();
 
-        $_SESSION['success'] = "Successfully synced {$count} Page URLs to the Pages Sitemap.";
+        $_SESSION['success'] = "Successfully synced {$count} English Page URLs to the Pages Sitemap.";
         header('Location: ' . route('admin.sitemap.index') . '?tab=pages');
         exit;
     }
@@ -95,8 +113,32 @@ class AdminSitemapController extends AdminBaseController
 
         $count = SitemapService::syncBlogsSitemap();
 
-        $_SESSION['success'] = "Successfully synced {$count} Post URLs to the Post Sitemap.";
+        $_SESSION['success'] = "Successfully synced {$count} English Post URLs to the Post Sitemap.";
         header('Location: ' . route('admin.sitemap.index') . '?tab=blogs');
+        exit;
+    }
+
+    public function syncArPages()
+    {
+        $this->requireAdminAuth();
+        csrf_verify();
+
+        $count = SitemapService::syncArPagesSitemap();
+
+        $_SESSION['success'] = "Successfully synced {$count} Arabic Page URLs to the Arabic Pages Sitemap.";
+        header('Location: ' . route('admin.sitemap.index') . '?tab=ar_pages');
+        exit;
+    }
+
+    public function syncArBlogs()
+    {
+        $this->requireAdminAuth();
+        csrf_verify();
+
+        $count = SitemapService::syncArBlogsSitemap();
+
+        $_SESSION['success'] = "Successfully synced {$count} Arabic Post URLs to the Arabic Post Sitemap.";
+        header('Location: ' . route('admin.sitemap.index') . '?tab=ar_blogs');
         exit;
     }
 }

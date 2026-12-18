@@ -24,7 +24,7 @@
                 <i class="bi bi-diagram-3-fill text-primary me-2"></i> XML Sitemap Management
             </h1>
             <p class="text-muted small mb-0">
-                Split architecture: <strong>Pages Sitemap</strong> &amp; <strong>Post Sitemap</strong> unified under one <strong>Main Sitemap Index</strong>.
+                Split architecture: <strong>Pages Sitemap</strong>, <strong>Post Sitemap</strong>, <strong>Arabic Pages Sitemap</strong> &amp; <strong>Arabic Post Sitemap</strong> unified under one <strong>Main Sitemap Index</strong>.
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
@@ -44,13 +44,13 @@
 
     <!-- Sitemap Summary Cards -->
     <div class="row g-3 mb-4">
-        <div class="col-md-4">
+        <div class="col-md-4 col-xl">
             <div class="card border-0 shadow-sm h-100 bg-light">
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <span class="text-muted small fw-semibold text-uppercase">Main Sitemap Index</span>
-                            <h5 class="mb-0 text-dark mt-1">2 Connected Sitemaps</h5>
+                            <h5 class="mb-0 text-dark mt-1">4 Connected Sitemaps</h5>
                             <a href="<?= base_url('/sitemap.xml') ?>" target="_blank" class="small text-primary text-decoration-none">
                                 <code>/sitemap.xml</code> <i class="bi bi-arrow-up-right-square"></i>
                             </a>
@@ -62,12 +62,12 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 col-xl">
             <div class="card border-0 shadow-sm h-100 bg-light">
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted small fw-semibold text-uppercase">Pages Sitemap</span>
+                            <span class="text-muted small fw-semibold text-uppercase">Pages Sitemap (EN)</span>
                             <h5 class="mb-0 text-dark mt-1"><?= number_format($pagesCount) ?> URLs</h5>
                             <a href="<?= base_url('/page-sitemap.xml') ?>" target="_blank" class="small text-success text-decoration-none">
                                 <code>/page-sitemap.xml</code> <i class="bi bi-arrow-up-right-square"></i>
@@ -80,12 +80,12 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 col-xl">
             <div class="card border-0 shadow-sm h-100 bg-light">
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted small fw-semibold text-uppercase">Post Sitemap</span>
+                            <span class="text-muted small fw-semibold text-uppercase">Post Sitemap (EN)</span>
                             <h5 class="mb-0 text-dark mt-1"><?= number_format($blogsCount) ?> URLs</h5>
                             <a href="<?= base_url('/post-sitemap.xml') ?>" target="_blank" class="small text-info text-decoration-none">
                                 <code>/post-sitemap.xml</code> <i class="bi bi-arrow-up-right-square"></i>
@@ -93,6 +93,42 @@
                         </div>
                         <div class="badge bg-info bg-opacity-10 text-info p-3 rounded-circle fs-4">
                             <i class="bi bi-journal-text"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl">
+            <div class="card border-0 shadow-sm h-100 bg-light">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted small fw-semibold text-uppercase">Arabic Pages Sitemap</span>
+                            <h5 class="mb-0 text-dark mt-1"><?= number_format($arPagesCount ?? 0) ?> URLs</h5>
+                            <a href="<?= base_url('/ar-page-sitemap.xml') ?>" target="_blank" class="small text-warning text-decoration-none">
+                                <code>/ar-page-sitemap.xml</code> <i class="bi bi-arrow-up-right-square"></i>
+                            </a>
+                        </div>
+                        <div class="badge bg-warning bg-opacity-10 text-warning p-3 rounded-circle fs-4">
+                            <i class="bi bi-translate"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl">
+            <div class="card border-0 shadow-sm h-100 bg-light">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted small fw-semibold text-uppercase">Arabic Post Sitemap</span>
+                            <h5 class="mb-0 text-dark mt-1"><?= number_format($arBlogsCount ?? 0) ?> URLs</h5>
+                            <a href="<?= base_url('/ar-post-sitemap.xml') ?>" target="_blank" class="small text-danger text-decoration-none">
+                                <code>/ar-post-sitemap.xml</code> <i class="bi bi-arrow-up-right-square"></i>
+                            </a>
+                        </div>
+                        <div class="badge bg-danger bg-opacity-10 text-danger p-3 rounded-circle fs-4">
+                            <i class="bi bi-journal-richtext"></i>
                         </div>
                     </div>
                 </div>
@@ -112,6 +148,18 @@
             <button class="nav-link py-3 fw-semibold <?= $activeTab === 'blogs' ? 'active' : '' ?>" id="blogs-tab" data-bs-toggle="tab" data-bs-target="#blogs-content" type="button" role="tab" aria-controls="blogs-content" aria-selected="<?= $activeTab === 'blogs' ? 'true' : 'false' ?>">
                 <i class="bi bi-journal-code text-info me-2"></i> Post Sitemap 
                 <span class="badge bg-info bg-opacity-10 text-info ms-2"><?= $blogsCount ?> URLs</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link py-3 fw-semibold <?= $activeTab === 'ar_pages' ? 'active' : '' ?>" id="ar-pages-tab" data-bs-toggle="tab" data-bs-target="#ar-pages-content" type="button" role="tab" aria-controls="ar-pages-content" aria-selected="<?= $activeTab === 'ar_pages' ? 'true' : 'false' ?>">
+                <i class="bi bi-translate text-warning me-2"></i> Arabic Pages
+                <span class="badge bg-warning bg-opacity-10 text-warning ms-2"><?= $arPagesCount ?? 0 ?> URLs</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link py-3 fw-semibold <?= $activeTab === 'ar_blogs' ? 'active' : '' ?>" id="ar-blogs-tab" data-bs-toggle="tab" data-bs-target="#ar-blogs-content" type="button" role="tab" aria-controls="ar-blogs-content" aria-selected="<?= $activeTab === 'ar_blogs' ? 'true' : 'false' ?>">
+                <i class="bi bi-journal-richtext text-danger me-2"></i> Arabic Posts
+                <span class="badge bg-danger bg-opacity-10 text-danger ms-2"><?= $arBlogsCount ?? 0 ?> URLs</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -218,7 +266,97 @@
             </div>
         </div>
 
-        <!-- TAB 3: Sitemap Index Preview -->
+        <!-- TAB 3: Arabic Pages Sitemap -->
+        <div class="tab-pane fade <?= $activeTab === 'ar_pages' ? 'show active' : '' ?>" id="ar-pages-content" role="tabpanel" aria-labelledby="ar-pages-tab">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h5 class="mb-0 text-dark">
+                            <i class="bi bi-translate text-warning me-1"></i> Arabic Pages Sitemap Content
+                        </h5>
+                        <small class="text-muted">Served live at <a href="<?= base_url('/ar-page-sitemap.xml') ?>" target="_blank" class="text-primary fw-medium"><code>/ar-page-sitemap.xml</code></a></small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <form action="<?= route('admin.sitemap.sync_ar_pages') ?>" method="POST" onsubmit="return confirm('Sync all Arabic pages into the Arabic Pages Sitemap?');" class="d-inline">
+                            <?= csrf_token() ?>
+                            <button type="submit" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-arrow-repeat me-1"></i> Sync Arabic Pages
+                            </button>
+                        </form>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btnFormatXml" data-target="arPagesTextarea">
+                            <i class="bi bi-code-square me-1"></i> Format XML
+                        </button>
+                        <a href="<?= base_url('/ar-page-sitemap.xml') ?>" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i> View Live
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form action="<?= route('admin.sitemap.update') ?>" method="POST" class="sitemapForm">
+                        <?= csrf_token() ?>
+                        <input type="hidden" name="type" value="ar_pages">
+                        <div class="mb-3">
+                            <textarea name="content" id="arPagesTextarea" class="form-control font-monospace xml-editor" rows="20" spellcheck="false" style="font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4;"><?= htmlspecialchars($arPagesContent ?? '') ?></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">
+                                <i class="bi bi-info-circle me-1"></i> Contains only Arabic pages (<code>/ar/</code> and <code>/ar/...</code>).
+                            </span>
+                            <button type="submit" class="btn btn-warning text-dark px-4">
+                                <i class="bi bi-save me-1"></i> Save Arabic Pages Sitemap
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Arabic Post Sitemap -->
+        <div class="tab-pane fade <?= $activeTab === 'ar_blogs' ? 'show active' : '' ?>" id="ar-blogs-content" role="tabpanel" aria-labelledby="ar-blogs-tab">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h5 class="mb-0 text-dark">
+                            <i class="bi bi-journal-richtext text-danger me-1"></i> Arabic Post Sitemap Content
+                        </h5>
+                        <small class="text-muted">Served live at <a href="<?= base_url('/ar-post-sitemap.xml') ?>" target="_blank" class="text-primary fw-medium"><code>/ar-post-sitemap.xml</code></a></small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <form action="<?= route('admin.sitemap.sync_ar_blogs') ?>" method="POST" onsubmit="return confirm('Sync all Arabic blog posts into the Arabic Post Sitemap?');" class="d-inline">
+                            <?= csrf_token() ?>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-arrow-repeat me-1"></i> Sync Arabic Posts
+                            </button>
+                        </form>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btnFormatXml" data-target="arBlogsTextarea">
+                            <i class="bi bi-code-square me-1"></i> Format XML
+                        </button>
+                        <a href="<?= base_url('/ar-post-sitemap.xml') ?>" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i> View Live
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form action="<?= route('admin.sitemap.update') ?>" method="POST" class="sitemapForm">
+                        <?= csrf_token() ?>
+                        <input type="hidden" name="type" value="ar_blogs">
+                        <div class="mb-3">
+                            <textarea name="content" id="arBlogsTextarea" class="form-control font-monospace xml-editor" rows="20" spellcheck="false" style="font-size: 13px; line-height: 1.5; white-space: pre; tab-size: 4;"><?= htmlspecialchars($arBlogsContent ?? '') ?></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">
+                                <i class="bi bi-info-circle me-1"></i> Contains only Arabic blog posts (<code>/ar/blogs/{slug}/</code>).
+                            </span>
+                            <button type="submit" class="btn btn-danger text-white px-4">
+                                <i class="bi bi-save me-1"></i> Save Arabic Post Sitemap
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: Sitemap Index Preview -->
         <div class="tab-pane fade <?= $activeTab === 'index' ? 'show active' : '' ?>" id="index-content" role="tabpanel" aria-labelledby="index-tab">
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">

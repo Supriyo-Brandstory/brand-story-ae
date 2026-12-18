@@ -128,17 +128,16 @@ class SitemapService
      */
     public static function generateIndexXml(): string
     {
+        $entries = [
+            ['type' => 'pages', 'file' => 'page-sitemap.xml'],
+            ['type' => 'blogs', 'file' => 'post-sitemap.xml'],
+            ['type' => 'ar_pages', 'file' => 'ar-page-sitemap.xml'],
+            ['type' => 'ar_blogs', 'file' => 'ar-post-sitemap.xml'],
+        ];
+        $today = date('Y-m-d');
+
         try {
             $sitemapModel = new Sitemap();
-            $pagesRecord = $sitemapModel->getByType('pages');
-            $blogsRecord = $sitemapModel->getByType('blogs');
-
-            $today = date('Y-m-d');
-            $pagesLastMod = !empty($pagesRecord['updated_at']) ? date('Y-m-d', strtotime($pagesRecord['updated_at'])) : $today;
-            $blogsLastMod = !empty($blogsRecord['updated_at']) ? date('Y-m-d', strtotime($blogsRecord['updated_at'])) : $today;
-
-            $pagesUrl = function_exists('base_url') ? base_url('page-sitemap.xml') : '/page-sitemap.xml';
-            $postsUrl = function_exists('base_url') ? base_url('post-sitemap.xml') : '/post-sitemap.xml';
 
             $dom = new DOMDocument('1.0', 'UTF-8');
             $dom->preserveWhiteSpace = false;
@@ -147,29 +146,26 @@ class SitemapService
             $root = $dom->createElementNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'sitemapindex');
             $dom->appendChild($root);
 
-            // 1. Page Sitemap Entry
-            $sitemapPage = $dom->createElement('sitemap');
-            $locPage = $dom->createElement('loc', htmlspecialchars($pagesUrl, ENT_XML1, 'UTF-8'));
-            $lastmodPage = $dom->createElement('lastmod', $pagesLastMod);
-            $sitemapPage->appendChild($locPage);
-            $sitemapPage->appendChild($lastmodPage);
-            $root->appendChild($sitemapPage);
+            foreach ($entries as $entry) {
+                $record = $sitemapModel->getByType($entry['type']);
+                $lastMod = !empty($record['updated_at']) ? date('Y-m-d', strtotime($record['updated_at'])) : $today;
+                $url = function_exists('base_url') ? base_url($entry['file']) : '/' . $entry['file'];
 
-            // 2. Post Sitemap Entry (blogs)
-            $sitemapPost = $dom->createElement('sitemap');
-            $locPost = $dom->createElement('loc', htmlspecialchars($postsUrl, ENT_XML1, 'UTF-8'));
-            $lastmodPost = $dom->createElement('lastmod', $blogsLastMod);
-            $sitemapPost->appendChild($locPost);
-            $sitemapPost->appendChild($lastmodPost);
-            $root->appendChild($sitemapPost);
+                $sitemapNode = $dom->createElement('sitemap');
+                $sitemapNode->appendChild($dom->createElement('loc', htmlspecialchars($url, ENT_XML1, 'UTF-8')));
+                $sitemapNode->appendChild($dom->createElement('lastmod', $lastMod));
+                $root->appendChild($sitemapNode);
+            }
 
             return $dom->saveXML();
         } catch (\Throwable $e) {
             error_log('SitemapService::generateIndexXml error: ' . $e->getMessage());
-            $pagesUrl = function_exists('base_url') ? base_url('page-sitemap.xml') : '/page-sitemap.xml';
-            $postsUrl = function_exists('base_url') ? base_url('post-sitemap.xml') : '/post-sitemap.xml';
-            $today = date('Y-m-d');
-            return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>{$pagesUrl}</loc>\n    <lastmod>{$today}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>{$postsUrl}</loc>\n    <lastmod>{$today}</lastmod>\n  </sitemap>\n</sitemapindex>\n";
+            $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+            foreach ($entries as $entry) {
+                $url = function_exists('base_url') ? base_url($entry['file']) : '/' . $entry['file'];
+                $xml .= "  <sitemap>\n    <loc>{$url}</loc>\n    <lastmod>{$today}</lastmod>\n  </sitemap>\n";
+            }
+            return $xml . "</sitemapindex>\n";
         }
     }
 
@@ -189,24 +185,27 @@ class SitemapService
         }
 
         if ($type === null) {
-            $blogSlugs = [];
-            $pageSlugs = [];
+            $buckets = ['pages' => [], 'blogs' => [], 'ar_pages' => [], 'ar_blogs' => []];
 
             foreach ($slugs as $slug) {
                 $trimmed = trim($slug);
-                if (preg_match('#^(/?blogs?)(/|$)#i', $trimmed) || preg_match('#^https?://[^/]+/(blogs?)(/|$)#i', $trimmed)) {
-                    $blogSlugs[] = $slug;
+                $pathOnly = trim((string)(parse_url($trimmed, PHP_URL_PATH) ?? $trimmed), '/');
+                if (preg_match('#^ar/blogs?(/|$)#i', $pathOnly)) {
+                    $buckets['ar_blogs'][] = $slug;
+                } elseif ($pathOnly === 'ar' || str_starts_with(strtolower($pathOnly), 'ar/')) {
+                    $buckets['ar_pages'][] = $slug;
+                } elseif (preg_match('#^blogs?(/|$)#i', $pathOnly)) {
+                    $buckets['blogs'][] = $slug;
                 } else {
-                    $pageSlugs[] = $slug;
+                    $buckets['pages'][] = $slug;
                 }
             }
 
             $success = true;
-            if (!empty($pageSlugs)) {
-                $success = (bool)self::addPagesToType($pageSlugs, 'pages', $updateExistingLastmod) && $success;
-            }
-            if (!empty($blogSlugs)) {
-                $success = (bool)self::addPagesToType($blogSlugs, 'blogs', $updateExistingLastmod) && $success;
+            foreach ($buckets as $bucketType => $bucketSlugs) {
+                if (!empty($bucketSlugs)) {
+                    $success = (bool)self::addPagesToType($bucketSlugs, $bucketType, $updateExistingLastmod) && $success;
+                }
             }
             return $success;
         }
@@ -223,7 +222,7 @@ class SitemapService
      * @param array $urlDateMap Optional map of normalized URL => 'Y-m-d' date from DB
      * @return int Total number of unique URLs in this sitemap XML
      */
-    private static function addPagesToType(array $slugs, string $type, bool $updateExistingLastmod = true, array $urlDateMap = []): int
+    private static function addPagesToType(array $slugs, string $type, bool $updateExistingLastmod = true, array $urlDateMap = [], bool $pruneNotInSlugs = false): int
     {
         try {
             $xmlContent = self::getSitemapContent($type);
@@ -254,6 +253,7 @@ class SitemapService
             $changefreq = ($type === 'blogs') ? 'weekly' : 'weekly';
 
             // Index and normalize existing nodes to avoid duplicates
+            $allowedUrls = $pruneNotInSlugs ? array_flip(array_map([self::class, 'formatUrl'], array_filter($slugs, fn($s) => !empty(trim((string)$s))))) : [];
             $existingMap = [];
             $nodes = $xpath->query('//s:url | //url');
             if ($nodes) {
@@ -264,7 +264,7 @@ class SitemapService
                         if (!empty($rawLoc)) {
                             $normLoc = self::formatUrl($rawLoc);
                             $locNodes->item(0)->nodeValue = $normLoc;
-                            if (isset($existingMap[$normLoc])) {
+                            if (isset($existingMap[$normLoc]) || ($pruneNotInSlugs && !isset($allowedUrls[$normLoc]))) {
                                 $node->parentNode->removeChild($node);
                             } else {
                                 $existingMap[$normLoc] = $node;
@@ -354,7 +354,7 @@ class SitemapService
             return true;
         }
 
-        $types = $type !== null ? [$type] : ['pages', 'blogs'];
+        $types = $type !== null ? [$type] : ['pages', 'blogs', 'ar_pages', 'ar_blogs'];
         $success = true;
 
         foreach ($types as $t) {
@@ -504,10 +504,10 @@ class SitemapService
             $slugs = ['/']; // Home page
             $urlDateMap = [];
 
-            // 1. Dynamic pages from DB
+            // 1. English dynamic pages from DB (exclude Arabic /ar/... pages)
             try {
                 $pageModel = new Page();
-                $pages = $pageModel->findAll();
+                $pages = $pageModel->query("SELECT slug, created_at, updated_at FROM pages WHERE (lang = 'en' OR lang IS NULL) AND slug != 'ar' AND slug NOT LIKE 'ar/%'");
                 foreach ($pages as $p) {
                     if (!empty($p['slug'])) {
                         $norm = self::formatUrl($p['slug']);
@@ -520,13 +520,14 @@ class SitemapService
                 }
             } catch (\Throwable $e) {}
 
-            // 2. Gather all SEO URLs for pages
+            // 2. Gather English SEO URLs for pages (exclude /ar and /blogs)
             try {
                 $seoModel = new \App\Models\Seo();
                 $seoUrls = $seoModel->query("SELECT page_url, created_at, updated_at FROM seo");
                 foreach ($seoUrls as $row) {
                     $u = trim($row['page_url'] ?? '');
-                    if (!empty($u) && !preg_match('#^/?blogs?(/|$)#i', $u)) {
+                    $cleanU = trim((string)(parse_url($u, PHP_URL_PATH) ?? $u), '/');
+                    if (!empty($u) && !preg_match('#^blogs?(/|$)#i', $cleanU) && $cleanU !== 'ar' && !str_starts_with(strtolower($cleanU), 'ar/')) {
                         $norm = self::formatUrl($u);
                         $slugs[] = $norm;
                         $date = !empty($row['updated_at']) ? date('Y-m-d', strtotime($row['updated_at'])) : (!empty($row['created_at']) ? date('Y-m-d', strtotime($row['created_at'])) : null);
@@ -539,7 +540,7 @@ class SitemapService
                 }
             } catch (\Throwable $e) {}
 
-            // 3. Existing URLs in the current pages sitemap
+            // 3. Existing non-Arabic, non-blog URLs in the current pages sitemap
             try {
                 $currentXml = self::getSitemapContent('pages');
                 $dom = new DOMDocument();
@@ -550,7 +551,8 @@ class SitemapService
                     $nodes = $xpath->query('//s:loc | //loc');
                     foreach ($nodes as $node) {
                         $val = trim($node->nodeValue ?? '');
-                        if (!empty($val) && !preg_match('#/(blogs?)(/|$)#i', $val)) {
+                        $cleanVal = trim((string)(parse_url($val, PHP_URL_PATH) ?? ''), '/');
+                        if (!empty($val) && !preg_match('#/(blogs?)(/|$)#i', $val) && $cleanVal !== 'ar' && !str_starts_with(strtolower($cleanVal), 'ar/')) {
                             $slugs[] = self::formatUrl($val);
                         }
                     }
@@ -559,8 +561,7 @@ class SitemapService
             } catch (\Throwable $e) {}
 
             $slugs = array_values(array_unique($slugs));
-            // Preserve existing lastmod; do NOT overwrite existing URLs with today's date!
-            return self::addPagesToType($slugs, 'pages', false, $urlDateMap);
+            return self::addPagesToType($slugs, 'pages', false, $urlDateMap, true);
         } catch (\Throwable $e) {
             error_log('SitemapService::syncPagesSitemap error: ' . $e->getMessage());
             return 0;
@@ -568,20 +569,20 @@ class SitemapService
     }
 
     /**
-     * Sync all blog posts into the post sitemap XML using canonical /blogs/ URLs.
+     * Sync English blog posts into the post sitemap XML using canonical /blogs/ URLs.
      *
      * @return int Number of blog URLs synced
      */
     public static function syncBlogsSitemap(): int
     {
         try {
-            $slugs = [self::formatUrl('blogs/')]; // Canonical blog index page
+            $slugs = [self::formatUrl('blogs/')]; // Canonical English blog index page
             $urlDateMap = [];
 
-            // 1. All blogs from database
+            // 1. English blogs from database (exclude is_arabic = 1)
             try {
                 $blogModel = new Blog();
-                $blogs = $blogModel->findAll();
+                $blogs = $blogModel->query("SELECT slug, created_at, updated_at FROM blogs WHERE is_arabic = 0 OR is_arabic IS NULL");
                 foreach ($blogs as $b) {
                     if (!empty($b['slug'])) {
                         $norm = self::formatUrl('blogs/' . ltrim($b['slug'], '/'));
@@ -594,14 +595,19 @@ class SitemapService
                 }
             } catch (\Throwable $e) {}
 
-            // 2. All blog SEO records
+            // 2. English blog SEO records (exclude Arabic blog slugs)
             try {
                 $seoModel = new \App\Models\Seo();
                 $seoUrls = $seoModel->query("SELECT page_url, created_at, updated_at FROM seo WHERE page_url LIKE '/blog%' OR page_url LIKE '/blogs%'");
+                $arSlugs = [];
+                try {
+                    $arRows = (new Blog())->query("SELECT slug FROM blogs WHERE is_arabic = 1");
+                    $arSlugs = array_flip(array_column($arRows, 'slug'));
+                } catch (\Throwable $e) {}
                 foreach ($seoUrls as $row) {
                     $u = trim($row['page_url'] ?? '');
                     $clean = trim($u, '/');
-                    if (preg_match('#^blogs?/(.+)$#i', $clean, $m)) {
+                    if (preg_match('#^blogs?/(.+)$#i', $clean, $m) && !isset($arSlugs[$m[1]])) {
                         $norm = self::formatUrl('blogs/' . $m[1]);
                         $slugs[] = $norm;
                         $date = !empty($row['updated_at']) ? date('Y-m-d', strtotime($row['updated_at'])) : (!empty($row['created_at']) ? date('Y-m-d', strtotime($row['created_at'])) : null);
@@ -614,28 +620,8 @@ class SitemapService
                 }
             } catch (\Throwable $e) {}
 
-            // 3. Existing URLs in the current blogs sitemap (converted to canonical /blogs/)
-            try {
-                $currentXml = self::getSitemapContent('blogs');
-                $dom = new DOMDocument();
-                libxml_use_internal_errors(true);
-                if ($dom->loadXML($currentXml)) {
-                    $xpath = new DOMXPath($dom);
-                    $xpath->registerNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-                    $nodes = $xpath->query('//s:loc | //loc');
-                    foreach ($nodes as $node) {
-                        $val = trim($node->nodeValue ?? '');
-                        if (!empty($val)) {
-                            $slugs[] = self::formatUrl($val);
-                        }
-                    }
-                }
-                libxml_clear_errors();
-            } catch (\Throwable $e) {}
-
             $slugs = array_values(array_unique($slugs));
-            // Preserve existing lastmod; do NOT overwrite existing URLs with today's date!
-            return self::addPagesToType($slugs, 'blogs', false, $urlDateMap);
+            return self::addPagesToType($slugs, 'blogs', false, $urlDateMap, true);
         } catch (\Throwable $e) {
             error_log('SitemapService::syncBlogsSitemap error: ' . $e->getMessage());
             return 0;
@@ -643,7 +629,108 @@ class SitemapService
     }
 
     /**
-     * Sync both pages and blogs sitemaps.
+     * Sync Arabic pages (/ar/ and /ar/...) into ar_pages sitemap.
+     */
+    public static function syncArPagesSitemap(): int
+    {
+        try {
+            $slugs = [self::formatUrl('ar/')];
+            $urlDateMap = [];
+
+            // 1. Arabic pages from DB
+            try {
+                $pageModel = new Page();
+                $pages = $pageModel->query("SELECT slug, created_at, updated_at FROM pages WHERE lang = 'ar' OR slug = 'ar' OR slug LIKE 'ar/%'");
+                foreach ($pages as $p) {
+                    if (!empty($p['slug'])) {
+                        $clean = trim($p['slug'], '/');
+                        if (preg_match('#^ar/blogs?(/|$)#i', $clean)) continue;
+                        $norm = self::formatUrl($clean);
+                        $slugs[] = $norm;
+                        $date = !empty($p['updated_at']) ? date('Y-m-d', strtotime($p['updated_at'])) : (!empty($p['created_at']) ? date('Y-m-d', strtotime($p['created_at'])) : null);
+                        if ($date) {
+                            $urlDateMap[$norm] = $date;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {}
+
+            // 2. Arabic page SEO URLs
+            try {
+                $seoModel = new \App\Models\Seo();
+                $seoUrls = $seoModel->query("SELECT page_url, created_at, updated_at FROM seo WHERE page_url = '/ar' OR page_url LIKE '/ar/%'");
+                foreach ($seoUrls as $row) {
+                    $clean = trim($row['page_url'] ?? '', '/');
+                    if (preg_match('#^ar/blogs?(/|$)#i', $clean)) continue;
+                    $norm = self::formatUrl($clean);
+                    $slugs[] = $norm;
+                    $date = !empty($row['updated_at']) ? date('Y-m-d', strtotime($row['updated_at'])) : (!empty($row['created_at']) ? date('Y-m-d', strtotime($row['created_at'])) : null);
+                    if ($date && (!isset($urlDateMap[$norm]) || $date > $urlDateMap[$norm])) {
+                        $urlDateMap[$norm] = $date;
+                    }
+                }
+            } catch (\Throwable $e) {}
+
+            $slugs = array_values(array_unique($slugs));
+            return self::addPagesToType($slugs, 'ar_pages', false, $urlDateMap, true);
+        } catch (\Throwable $e) {
+            error_log('SitemapService::syncArPagesSitemap error: ' . $e->getMessage());
+            return 0;
+        }
+    }
+
+    /**
+     * Sync Arabic blog posts (/ar/blogs/...) into ar_blogs sitemap.
+     */
+    public static function syncArBlogsSitemap(): int
+    {
+        try {
+            $slugs = [self::formatUrl('ar/blogs/')];
+            $urlDateMap = [];
+
+            // 1. Arabic blogs from database (is_arabic = 1)
+            try {
+                $blogModel = new Blog();
+                $blogs = $blogModel->query("SELECT slug, created_at, updated_at FROM blogs WHERE is_arabic = 1");
+                foreach ($blogs as $b) {
+                    if (!empty($b['slug'])) {
+                        $norm = self::formatUrl('ar/blogs/' . ltrim($b['slug'], '/'));
+                        $slugs[] = $norm;
+                        $date = !empty($b['updated_at']) ? date('Y-m-d', strtotime($b['updated_at'])) : (!empty($b['created_at']) ? date('Y-m-d', strtotime($b['created_at'])) : null);
+                        if ($date) {
+                            $urlDateMap[$norm] = $date;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {}
+
+            // 2. Arabic blog SEO records (/ar/blogs/...)
+            try {
+                $seoModel = new \App\Models\Seo();
+                $seoUrls = $seoModel->query("SELECT page_url, created_at, updated_at FROM seo WHERE page_url LIKE '/ar/blog%'");
+                foreach ($seoUrls as $row) {
+                    $clean = trim($row['page_url'] ?? '', '/');
+                    if (preg_match('#^ar/blogs?/(.+)$#i', $clean, $m)) {
+                        $norm = self::formatUrl('ar/blogs/' . $m[1]);
+                        $slugs[] = $norm;
+                        $date = !empty($row['updated_at']) ? date('Y-m-d', strtotime($row['updated_at'])) : (!empty($row['created_at']) ? date('Y-m-d', strtotime($row['created_at'])) : null);
+                        if ($date && (!isset($urlDateMap[$norm]) || $date > $urlDateMap[$norm])) {
+                            $urlDateMap[$norm] = $date;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {}
+
+            $slugs = array_values(array_unique($slugs));
+            return self::addPagesToType($slugs, 'ar_blogs', false, $urlDateMap, true);
+        } catch (\Throwable $e) {
+            error_log('SitemapService::syncArBlogsSitemap error: ' . $e->getMessage());
+            return 0;
+        }
+    }
+
+    /**
+     * Sync all 4 sitemaps (English Pages, English Posts, Arabic Pages, Arabic Posts).
      *
      * @return int Total number of URLs synced
      */
@@ -651,7 +738,9 @@ class SitemapService
     {
         $pagesCount = self::syncPagesSitemap();
         $blogsCount = self::syncBlogsSitemap();
-        return $pagesCount + $blogsCount;
+        $arPagesCount = self::syncArPagesSitemap();
+        $arBlogsCount = self::syncArBlogsSitemap();
+        return $pagesCount + $blogsCount + $arPagesCount + $arBlogsCount;
     }
 
     /**
