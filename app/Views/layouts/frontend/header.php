@@ -14,7 +14,9 @@
               </div>
               <div class="cnt-btn">
                   <?php if ($isArabicHeader): ?>
-                      <a href="<?= htmlspecialchars(switch_lang_url('en')) ?>" class="ar-lang-switch" data-no-ar-rewrite="1" title="English">EN</a>
+                      <?php if (function_exists('has_english_version') && has_english_version()): ?>
+                          <a href="<?= htmlspecialchars(switch_lang_url('en')) ?>" class="ar-lang-switch" data-no-ar-rewrite="1" title="English">EN</a>
+                      <?php endif; ?>
                   <?php elseif (function_exists('has_arabic_version') && has_arabic_version()): ?>
                       <a href="<?= htmlspecialchars(switch_lang_url('ar')) ?>" class="ar-lang-switch" title="العربية">العربية</a>
                   <?php endif; ?>

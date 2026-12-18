@@ -208,6 +208,68 @@ if (!function_exists('has_arabic_version')) {
     }
 }
 
+if (!function_exists('has_english_version')) {
+    function has_english_version(): bool
+    {
+        static $cached = null;
+        if ($cached !== null) {
+            return $cached;
+        }
+        if (!is_arabic_route()) {
+            return $cached = true;
+        }
+
+        $cleanPath = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? ''), '/');
+        $enPath = trim(preg_replace('#^ar(?:/|$)#', '', $cleanPath), '/');
+
+        if ($enPath === '' || $enPath === 'blogs' || $enPath === 'blog') {
+            return $cached = true;
+        }
+
+        try {
+            $db = \App\Core\Database::connect();
+
+            if (str_starts_with($enPath, 'blogs/')) {
+                $blogSlug = basename($enPath);
+                $bStmt = $db->prepare("SELECT 1 FROM blogs WHERE slug = ? AND (is_arabic = 0 OR is_arabic IS NULL) LIMIT 1");
+                $bStmt->execute([$blogSlug]);
+                if ($bStmt->fetchColumn()) {
+                    return $cached = true;
+                }
+            }
+
+            // Check static English routes
+            $routes = Route::getRoutes('GET');
+            foreach ($routes as $route => $data) {
+                if ($route === 'ar' || $route === 'ar/{slug*}' || $route === '{slug*}') continue;
+                if (str_starts_with($route, 'admin') || str_starts_with($route, 'api/') || str_contains($route, 'sitemap') || $route === 'robots.txt' || $route === 'clear-cache') continue;
+                $pattern = preg_replace('/\{([^\/]+)\*\}/', '(.+)', $route);
+                $pattern = preg_replace('/\{([^\/]+)\}/', '([^/]+)', $pattern);
+                if (preg_match('#^' . $pattern . '$#', $enPath)) {
+                    // For blog/{path*} or blogs/{path*}, DB check above already verified existence
+                    if (!str_starts_with($route, 'blog')) {
+                        return $cached = true;
+                    }
+                }
+            }
+
+            // Check English pages table
+            $candidates = [
+                $enPath,
+                '/' . $enPath,
+                $enPath . '/',
+                '/' . $enPath . '/',
+            ];
+            $ph = implode(',', array_fill(0, count($candidates), '?'));
+            $stmt = $db->prepare("SELECT 1 FROM pages WHERE slug IN ($ph) AND (lang = 'en' OR lang IS NULL) LIMIT 1");
+            $stmt->execute($candidates);
+            return $cached = (bool)$stmt->fetchColumn();
+        } catch (\Throwable $e) {
+            return $cached = false;
+        }
+    }
+}
+
 if (!function_exists('route')) {
     function route($name, $params = [])
     {
