@@ -154,6 +154,60 @@ if (!function_exists('switch_lang_url')) {
     }
 }
 
+if (!function_exists('has_arabic_version')) {
+    function has_arabic_version(): bool
+    {
+        static $cached = null;
+        if ($cached !== null) {
+            return $cached;
+        }
+        if (is_arabic_route()) {
+            return $cached = true;
+        }
+
+        $cleanPath = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? ''), '/');
+        if ($cleanPath === 'admin' || str_starts_with($cleanPath, 'admin/')) {
+            return $cached = false;
+        }
+
+        try {
+            $db = \App\Core\Database::connect();
+            if ($cleanPath === '' || $cleanPath === 'index.php') {
+                $stmt = $db->query("SELECT 1 FROM pages WHERE slug IN ('ar', '/ar', 'ar/', '/ar/') LIMIT 1");
+                return $cached = (bool)$stmt->fetchColumn();
+            }
+
+            if ($cleanPath === 'blogs' || $cleanPath === 'blog') {
+                return $cached = true;
+            }
+
+            $candidates = [
+                'ar/' . $cleanPath,
+                '/ar/' . $cleanPath,
+                'ar/' . $cleanPath . '/',
+                '/ar/' . $cleanPath . '/',
+            ];
+            $ph = implode(',', array_fill(0, count($candidates), '?'));
+            $stmt = $db->prepare("SELECT 1 FROM pages WHERE slug IN ($ph) LIMIT 1");
+            $stmt->execute($candidates);
+            if ($stmt->fetchColumn()) {
+                return $cached = true;
+            }
+
+            if (str_starts_with($cleanPath, 'blogs/')) {
+                $blogSlug = basename($cleanPath);
+                $bStmt = $db->prepare("SELECT 1 FROM blogs WHERE slug = ? AND is_arabic = 1 LIMIT 1");
+                $bStmt->execute([$blogSlug]);
+                return $cached = (bool)$bStmt->fetchColumn();
+            }
+        } catch (\Throwable $e) {
+            return $cached = false;
+        }
+
+        return $cached = false;
+    }
+}
+
 if (!function_exists('route')) {
     function route($name, $params = [])
     {

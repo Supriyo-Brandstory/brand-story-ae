@@ -15,6 +15,8 @@
               <div class="cnt-btn">
                   <?php if ($isArabicHeader): ?>
                       <a href="<?= htmlspecialchars(switch_lang_url('en')) ?>" class="ar-lang-switch" data-no-ar-rewrite="1" title="English">EN</a>
+                  <?php elseif (function_exists('has_arabic_version') && has_arabic_version()): ?>
+                      <a href="<?= htmlspecialchars(switch_lang_url('ar')) ?>" class="ar-lang-switch" title="العربية">AR</a>
                   <?php endif; ?>
                   <a href="<?= $isArabicHeader ? '/ar/contact/' : route('contact') ?>" class="btn kwi2"><?= $isArabicHeader ? 'تواصل معنا' : 'Contact Us' ?></a>
               </div>

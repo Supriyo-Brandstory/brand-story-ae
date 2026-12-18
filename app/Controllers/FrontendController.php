@@ -97,14 +97,21 @@ class FrontendController extends Controller
         }
 
         $params = [];
+        $whereClauses = [];
+        if (function_exists('is_arabic_route') && is_arabic_route()) {
+            $whereClauses[] = "b.is_arabic = 1";
+        }
         if ($subcategorySlug) {
-            $sql .= " WHERE sc.slug = ?";
-            $countSql .= " WHERE sc.slug = ?";
+            $whereClauses[] = "sc.slug = ?";
             $params[] = $subcategorySlug;
         } elseif ($categorySlug) {
-            $sql .= " WHERE c.slug = ?";
-            $countSql .= " WHERE c.slug = ?";
+            $whereClauses[] = "c.slug = ?";
             $params[] = $categorySlug;
+        }
+        if (!empty($whereClauses)) {
+            $whereSql = " WHERE " . implode(" AND ", $whereClauses);
+            $sql .= $whereSql;
+            $countSql .= $whereSql;
         }
 
         $totalRes = $blogModel->query($countSql, $params);
@@ -142,7 +149,8 @@ class FrontendController extends Controller
 
     public function blogRedirect($path)
     {
-        header("Location: /blogs/" . trim($path, '/') . '/', true, 301);
+        $prefix = (function_exists('is_arabic_route') && is_arabic_route()) ? '/ar/blogs/' : '/blogs/';
+        header("Location: " . $prefix . trim($path, '/') . '/', true, 301);
         exit;
     }
 
@@ -159,8 +167,13 @@ class FrontendController extends Controller
 
         $pageModel = new \App\Models\Page();
 
-        // Only match pages explicitly created with a blogs/ prefix in slug
-        $blogSlug = (strpos($cleanPath, 'blogs/') === 0) ? $cleanPath : 'blogs/' . $cleanPath;
+        // Only match pages explicitly created with a blogs/ prefix in slug (or ar/blogs/ on Arabic routes)
+        $isAr = function_exists('is_arabic_route') && is_arabic_route();
+        if ($isAr) {
+            $blogSlug = (strpos($cleanPath, 'ar/blogs/') === 0) ? $cleanPath : 'ar/blogs/' . ltrim(preg_replace('#^blogs/#', '', $cleanPath), '/');
+        } else {
+            $blogSlug = (strpos($cleanPath, 'blogs/') === 0) ? $cleanPath : 'blogs/' . $cleanPath;
+        }
 
         $candidates = [
             $blogSlug,
@@ -185,6 +198,8 @@ class FrontendController extends Controller
 
         $blogModel = new \App\Models\Blog();
         $categoryModel = new \App\Models\BlogCategory();
+        $isAr = function_exists('is_arabic_route') && is_arabic_route();
+        $arFilter = $isAr ? " AND is_arabic = 1" : "";
 
         if ($count === 1) {
             // 1. Check if it's a category
@@ -194,7 +209,7 @@ class FrontendController extends Controller
             }
 
             // 2. Check if it's a blog post in blogs table
-            $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ? LIMIT 1", [$segments[0]]);
+            $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ?{$arFilter} LIMIT 1", [$segments[0]]);
             if (!empty($blog)) {
                 return $this->blogDetail($segments[0]);
             }
@@ -218,7 +233,7 @@ class FrontendController extends Controller
                     return $this->blogs($segments[0], $segments[1]);
                 }
                 // Check if segment 2 is a blog under this category
-                $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ? AND blog_category_id = ? LIMIT 1", [$segments[1], $cat[0]['id']]);
+                $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ? AND blog_category_id = ?{$arFilter} LIMIT 1", [$segments[1], $cat[0]['id']]);
                 if (!empty($blog)) {
                     return $this->blogDetail($segments[1]);
                 }
@@ -237,7 +252,7 @@ class FrontendController extends Controller
             if (!empty($cat)) {
                 $sub = $categoryModel->query("SELECT id FROM blog_categories WHERE slug = ? AND parent_id = ? LIMIT 1", [$segments[1], $cat[0]['id']]);
                 if (!empty($sub)) {
-                    $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ? AND blog_sub_category_id = ? LIMIT 1", [$segments[2], $sub[0]['id']]);
+                    $blog = $blogModel->query("SELECT id FROM blogs WHERE slug = ? AND blog_sub_category_id = ?{$arFilter} LIMIT 1", [$segments[2], $sub[0]['id']]);
                     if (!empty($blog)) {
                         return $this->blogDetail($segments[2]);
                     }
@@ -263,12 +278,14 @@ class FrontendController extends Controller
     public function blogDetail($slug)
     {
         $blogModel = new \App\Models\Blog();
+        $isAr = function_exists('is_arabic_route') && is_arabic_route();
+        $arFilter = $isAr ? " AND b.is_arabic = 1" : "";
 
         $result = $blogModel->query("SELECT b.*, c.name as category_name, c.description as category_description, c.slug as category_slug, sc.slug as sub_category_slug 
                                      FROM blogs b 
                                      LEFT JOIN blog_categories c ON b.blog_category_id = c.id
                                      LEFT JOIN blog_categories sc ON b.blog_sub_category_id = sc.id
-                                     WHERE b.slug = ? LIMIT 1", [$slug]);
+                                     WHERE b.slug = ?{$arFilter} LIMIT 1", [$slug]);
 
         if (empty($result)) {
             // Check if it's a custom page created under pages table
@@ -284,7 +301,7 @@ class FrontendController extends Controller
                                             FROM blogs b 
                                             LEFT JOIN blog_categories c ON b.blog_category_id = c.id
                                             LEFT JOIN blog_categories sc ON b.blog_sub_category_id = sc.id
-                                            WHERE b.slug != ? AND b.blog_category_id = ?
+                                            WHERE b.slug != ? AND b.blog_category_id = ?{$arFilter}
                                             ORDER BY b.created_at DESC LIMIT 6", [$slug, $blog['blog_category_id']]);
 
         $meta = [
