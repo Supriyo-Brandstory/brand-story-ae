@@ -522,7 +522,7 @@
 
     .menu.m-menu {
         float: right;
-        margin-right: 20%;
+        margin-right: 0%;
     }
 
     .m-menu>ul>li>ul.m-menu-submenu {
