@@ -110,12 +110,6 @@
                     <a href="/ar/blogs/" class="mlink">المدونة</a>
                 </div>
             </li>
-
-            <li class="parent-link">
-                <div class="d-flex align-itmes-center">
-                    <a href="/ar/tools/" class="mlink">الأدوات</a>
-                </div>
-            </li>
         </ul>
     </div>
 </div>

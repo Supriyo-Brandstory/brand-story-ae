@@ -784,3 +784,5 @@ button:focus {
     line-height: normal !important
 }
 .cnt-btn{display:inline-flex!important;align-items:center;gap:8px}.ar-lang-switch{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;font-size:12px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:3px;text-decoration:none;white-space:nowrap;line-height:1.2;transition:background-color .2s ease,border-color .2s ease}.ar-lang-switch:hover{background:rgba(133,91,255,.35);border-color:#855BFF;color:#fff}
+
+header.header.sticky-top{z-index:100000!important}@media(min-width:960px){header.header .cnt-btn{right:15px!important}}

@@ -103,9 +103,6 @@
             <li><a href="/ar/contact/">تواصل معنا</a></li>
             <li><a href="/ar/case-study/">دراسات الحالة</a></li>
             <li><a href="/ar/blogs/">أحدث المقالات</a></li>
-            <li><a href="/ar/careers/">الوظائف</a></li>
-            <li><a href="/ar/digital-cost-calculator/">حاسبة التكلفة الرقمية</a></li>
-            <li><a href="/ar/seo-calculator/">حاسبة SEO</a></li>
           </ul>
         </div>
 
