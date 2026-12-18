@@ -163,8 +163,18 @@ class FrontendController extends Controller
 
     public function blogRedirect($path)
     {
-        $prefix = (function_exists('is_arabic_route') && is_arabic_route()) ? '/ar/blogs/' : '/blogs/';
-        header("Location: " . $prefix . trim($path, '/') . '/', true, 301);
+        $clean = trim($path, '/');
+        if (function_exists('is_arabic_route') && is_arabic_route()) {
+            header("Location: /ar/blogs/" . $clean . '/', true, 301);
+            exit;
+        }
+        $blogModel = new \App\Models\Blog();
+        $arCheck = $blogModel->query("SELECT slug FROM blogs WHERE slug = ? AND is_arabic = 1 LIMIT 1", [$clean]);
+        if (!empty($arCheck)) {
+            header("Location: /ar/blogs/" . ltrim($arCheck[0]['slug'], '/') . '/', true, 301);
+            exit;
+        }
+        header("Location: /blogs/" . $clean . '/', true, 301);
         exit;
     }
 
@@ -234,6 +244,14 @@ class FrontendController extends Controller
                 return $this->dynamicPage($customPage['slug']);
             }
 
+            if (!$isAr) {
+                $arBlog = $blogModel->query("SELECT slug FROM blogs WHERE slug = ? AND is_arabic = 1 LIMIT 1", [$segments[0]]);
+                if (!empty($arBlog)) {
+                    header("Location: /ar/blogs/" . ltrim($arBlog[0]['slug'], '/') . '/', true, 301);
+                    exit;
+                }
+            }
+
             return $this->notfound();
         }
 
@@ -286,6 +304,16 @@ class FrontendController extends Controller
             return $this->dynamicPage($customPage['slug']);
         }
 
+        // Redirect existing Arabic blogs opened under /blogs/... to /ar/blogs/...
+        if (!$isAr) {
+            $lastSeg = end($segments);
+            $arBlog = $blogModel->query("SELECT slug FROM blogs WHERE slug = ? AND is_arabic = 1 LIMIT 1", [$lastSeg]);
+            if (!empty($arBlog)) {
+                header("Location: /ar/blogs/" . ltrim($arBlog[0]['slug'], '/') . '/', true, 301);
+                exit;
+            }
+        }
+
         return $this->notfound();
     }
 
@@ -302,6 +330,13 @@ class FrontendController extends Controller
                                      WHERE b.slug = ?{$arFilter} LIMIT 1", [$slug]);
 
         if (empty($result)) {
+            if (!$isAr) {
+                $arBlog = $blogModel->query("SELECT slug FROM blogs WHERE slug = ? AND is_arabic = 1 LIMIT 1", [$slug]);
+                if (!empty($arBlog)) {
+                    header("Location: /ar/blogs/" . ltrim($arBlog[0]['slug'], '/') . '/', true, 301);
+                    exit;
+                }
+            }
             // Check if it's a custom page created under pages table
             $customPage = $this->findCustomPageForBlogRoute($slug);
             if (!empty($customPage)) {
