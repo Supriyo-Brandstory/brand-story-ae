@@ -2901,41 +2901,19 @@ class FrontendController extends Controller
             ]);
         }
 
-        // 2. Fallback to existing English controller route or English dynamicPage (rendered in RTL Arabic shell)
-        if ($cleanSlug === '') {
-            return $this->index();
+        // 2. Arabic blog routes (strictly filtered to is_arabic = 1)
+        if ($cleanSlug === 'blogs' || $cleanSlug === 'blog') {
+            return $this->blogs();
+        }
+        if (str_starts_with($cleanSlug, 'blogs/')) {
+            return $this->blogRouter(substr($cleanSlug, 6));
+        }
+        if (str_starts_with($cleanSlug, 'blog/')) {
+            return $this->blogRedirect(substr($cleanSlug, 5));
         }
 
-        $routes = \App\Core\Route::getRoutes('GET');
-        foreach ($routes as $route => $data) {
-            if ($route === 'ar' || $route === 'ar/{slug*}' || $route === '{slug*}') {
-                continue;
-            }
-            if (str_starts_with($route, 'admin') || str_starts_with($route, 'api/') || str_contains($route, 'sitemap') || $route === 'robots.txt' || $route === 'clear-cache') {
-                continue;
-            }
-            $pattern = preg_replace('/\{([^\/]+)\*\}/', '(.+)', $route);
-            $pattern = preg_replace('/\{([^\/]+)\}/', '([^/]+)', $pattern);
-            $pattern = '#^' . $pattern . '$#';
-
-            if (preg_match($pattern, $cleanSlug, $matches)) {
-                array_shift($matches);
-                $action = $data['action'];
-                [$controllerName, $methodName] = is_array($action) ? $action : explode('@', $action);
-                if ($controllerName === 'FrontendController' && method_exists($this, $methodName)) {
-                    return $this->$methodName(...$matches);
-                }
-                $fullClass = "App\\Controllers\\{$controllerName}";
-                if (class_exists($fullClass)) {
-                    $ctrl = new $fullClass();
-                    if (method_exists($ctrl, $methodName)) {
-                        return $ctrl->$methodName(...$matches);
-                    }
-                }
-            }
-        }
-
-        return $this->dynamicPage($cleanSlug);
+        // 3. No English fallback for non-existent Arabic pages -> return 404
+        return $this->notfound();
     }
 
     public function dynamicPage($slug = null)
