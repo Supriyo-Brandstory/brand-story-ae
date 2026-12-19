@@ -2493,28 +2493,6 @@ class FrontendController extends Controller
             return;
         }
 
-        // Validate Required Fields
-        $requiredFields = ['name', 'email', 'phone', 'experience', 'cctc', 'ectc', 'notice'];
-        foreach ($requiredFields as $field) {
-            if (empty($_POST[$field])) {
-                echo json_encode(["status" => "error", "message" => ucfirst($field) . " is required."]);
-                return;
-            }
-        }
-
-        // Validate File Upload
-        if (empty($_FILES['resume']) || $_FILES['resume']['error'] !== UPLOAD_ERR_OK) {
-            echo json_encode(["status" => "error", "message" => "Resume is required."]);
-            return;
-        }
-
-        // // Rate Limiting (1 submission per 60 seconds)
-        // if (!empty($_SESSION['last_career_submission_time']) && (time() - $_SESSION['last_career_submission_time'] < 60)) {
-        //     echo json_encode(["status" => "error", "message" => "Please wait a minute before submitting again."]);
-        //     return;
-        // }
-        // $_SESSION['last_career_submission_time'] = time();
-
         // Honeypot check
         if (!empty($_POST['email_sp'])) {
             echo json_encode(["status" => "error", "message" => "Spam detected."]);
@@ -2527,40 +2505,228 @@ class FrontendController extends Controller
             return;
         }
 
+        // Validate Required Fields
+        $requiredFields = [
+            'name'   => 'Full Name',
+            'phone'  => 'Mobile Phone',
+            'email'  => 'Email',
+            'gender' => 'Gender',
+        ];
+        foreach ($requiredFields as $field => $label) {
+            if (empty(trim((string)($_POST[$field] ?? '')))) {
+                echo json_encode(["status" => "error", "message" => "$label is required."]);
+                return;
+            }
+        }
+
+        // Validate Resume File Upload (required, max 10MB)
+        if (empty($_FILES['resume']) || $_FILES['resume']['error'] !== UPLOAD_ERR_OK) {
+            echo json_encode(["status" => "error", "message" => "Resume is required."]);
+            return;
+        }
+        $maxFileSize = 10 * 1024 * 1024;
+        if (($_FILES['resume']['size'] ?? 0) > $maxFileSize) {
+            echo json_encode(["status" => "error", "message" => "Resume file size must be 10MB or less."]);
+            return;
+        }
+        $hasAdditionalDoc = !empty($_FILES['additional_documents']) && ($_FILES['additional_documents']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK;
+        if ($hasAdditionalDoc && ($_FILES['additional_documents']['size'] ?? 0) > $maxFileSize) {
+            echo json_encode(["status" => "error", "message" => "Additional document size must be 10MB or less."]);
+            return;
+        }
+
         // Sanitize Input
-        $name = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
-        $phone = htmlspecialchars(trim($_POST['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $linkedurl = htmlspecialchars(trim($_POST['linkedurl'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $experience = htmlspecialchars(trim($_POST['experience'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $current_employer = htmlspecialchars(trim($_POST['current_employer'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $cctc = htmlspecialchars(trim($_POST['cctc'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $ectc = htmlspecialchars(trim($_POST['ectc'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $notice = htmlspecialchars(trim($_POST['notice'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $name              = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $rawName           = trim($_POST['name'] ?? '');
+        $email             = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+        $rawPhone          = trim($_POST['phone'] ?? '');
+        $countryCode       = preg_replace('/\D+/', '', (string)($_POST['country_code'] ?? '971'));
+        $cleanPhone        = preg_replace('/\D+/', '', $rawPhone);
+        $formattedPhone    = (strpos($rawPhone, '+') === 0) ? ('+' . $cleanPhone) : ('+' . $countryCode . $cleanPhone);
+        $gender            = trim($_POST['gender'] ?? '');
+        $allowedGenders    = ['Male', 'Female', 'Other', 'Prefer not to say'];
+        if (!in_array($gender, $allowedGenders, true)) {
+            echo json_encode(["status" => "error", "message" => "Please select a valid gender."]);
+            return;
+        }
 
-        $httpReferer = htmlspecialchars($_SERVER['HTTP_REFERER'] ?? '', ENT_QUOTES, 'UTF-8');
+        $nationalityRaw    = trim($_POST['nationality'] ?? '');
+        $natCode           = '';
+        $natName           = '';
+        if ($nationalityRaw !== '' && strpos($nationalityRaw, '|') !== false) {
+            [$natCode, $natName] = explode('|', $nationalityRaw, 2);
+            $natCode = strtoupper(trim($natCode));
+            $natName = trim($natName);
+        }
 
-        // Compose email
-        $subject = "brandstory.ae | Career Application | $name";
-        $emailBody = "Hello,<br><br>
-        You have a new career application.<br><br>
-        Name: $name<br>
-        Email id: $email<br>
-        Phone: $phone<br>
-        LinkedIn: $linkedurl<br>
-        Experience (Years): $experience<br>
-        Current Employer: $current_employer<br>
-        Current CTC: $cctc<br>
-        Expected CTC: $ectc<br>
-        Notice Period: $notice<br><br>
-        IP Address: {$_SERVER['REMOTE_ADDR']}<br>
-        Sent From Url: $httpReferer";
+        $dob               = trim($_POST['dob'] ?? '');
+        $experienceYears   = trim($_POST['experience_years'] ?? '');
+        $experienceMonths  = trim($_POST['experience_months'] ?? '');
+        $currentSalary     = trim($_POST['current_salary'] ?? '');
+        $expectedSalary    = trim($_POST['expected_salary'] ?? '');
+        $availableToJoin   = trim($_POST['available_to_join'] ?? '');
+        $currentLocation   = trim($_POST['current_location'] ?? '');
+        $experienceDetails = trim($_POST['experience_details'] ?? '');
+        $educationDetails  = trim($_POST['education_details'] ?? '');
+        $skills            = trim($_POST['skills'] ?? '');
+        $httpReferer       = htmlspecialchars($_SERVER['HTTP_REFERER'] ?? '', ENT_QUOTES, 'UTF-8');
 
-        // Send Email using PHPMailer
-        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+        $mondaySuccess = false;
+        $emailSuccess  = false;
 
+        // 1. Push Career Application to Monday.com CRM (Board: 5033024903)
         try {
-            // SMTP Configuration
+            $apiToken = 'eyJhbGciOiJIUzI1NiJ9.eyJ0aWQiOjczMjczNzIxNCwiYWFpIjoxMSwidWlkIjo3ODE2NDU5OCwiaWFkIjoiMjAyNi0xMi0xNFQwNjoyMjozMS45MzlaIiwicGVyIjoibWU6d3JpdGUiLCJhY3RpZCI6MzAzMTc0NjksInJnbiI6ImFwc2UyIn0.aA6u3g9DgtQqpv8qWP3TgSy9xZH5WNXCZ86YbVbKFoE';
+            $boardId  = 5033024903;
+            $groupId  = 'topics';
+            $itemName = $rawName;
+
+            $columnValues = [
+                'phone_mm9xppjj'    => ['phone' => $formattedPhone],
+                'email_mm9x1ww7'    => ['email' => $email, 'text' => $email],
+                'dropdown_mm9x48sr' => ['labels' => [$gender]],
+                'color_mm9x62a3'    => ['label' => 'New'],
+            ];
+
+            if ($natCode !== '' && $natName !== '') {
+                $columnValues['country_mm9xyw0g'] = [
+                    'countryCode' => $natCode,
+                    'countryName' => $natName,
+                ];
+            }
+            if ($dob !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $dob)) {
+                $columnValues['date_mm9xxqht'] = ['date' => $dob];
+            }
+            if ($experienceYears !== '' && is_numeric($experienceYears)) {
+                $columnValues['numeric_mm9xm3tg'] = (string)$experienceYears;
+            }
+            if ($experienceMonths !== '' && is_numeric($experienceMonths)) {
+                $columnValues['numeric_mm9xhxr9'] = (string)$experienceMonths;
+            }
+            if ($currentSalary !== '' && is_numeric($currentSalary)) {
+                $columnValues['numeric_mm9x1xqh'] = (string)$currentSalary;
+            }
+            if ($expectedSalary !== '' && is_numeric($expectedSalary)) {
+                $columnValues['numeric_mm9x7ntz'] = (string)$expectedSalary;
+            }
+            if ($availableToJoin !== '' && is_numeric($availableToJoin)) {
+                $columnValues['numeric_mm9xt2hn'] = (string)$availableToJoin;
+            }
+            if ($currentLocation !== '') {
+                $columnValues['text_mm9x8b5b'] = $currentLocation;
+            }
+            if ($experienceDetails !== '') {
+                $columnValues['long_text_mm9x2bmr'] = ['text' => $experienceDetails];
+            }
+            if ($educationDetails !== '') {
+                $columnValues['long_text_mm9x6nfq'] = ['text' => $educationDetails];
+            }
+            if ($skills !== '') {
+                $columnValues['long_text_mm9x3nyx'] = ['text' => $skills];
+            }
+
+            $mutation = 'mutation ($boardId: ID!, $groupId: String!, $itemName: String!, $columnValues: JSON!) {
+                create_item (
+                    board_id: $boardId,
+                    group_id: $groupId,
+                    item_name: $itemName,
+                    column_values: $columnValues
+                ) {
+                    id
+                    name
+                }
+            }';
+
+            $postData = json_encode([
+                'query'     => $mutation,
+                'variables' => [
+                    'boardId'      => (string)$boardId,
+                    'groupId'      => $groupId,
+                    'itemName'     => $itemName,
+                    'columnValues' => json_encode($columnValues),
+                ],
+            ]);
+
+            $ch = curl_init('https://api.monday.com/v2');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Content-Type: application/json',
+                'Authorization: ' . $apiToken,
+            ]);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+            $response  = curl_exec($ch);
+            $httpCode  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $curlError = curl_error($ch);
+            curl_close($ch);
+
+            error_log("Monday.com Career API HTTP Status: " . $httpCode);
+            error_log("Monday.com Career API Response: " . $response);
+
+            if (!$curlError) {
+                $decoded = json_decode((string)$response, true);
+                $createdItemId = $decoded['data']['create_item']['id'] ?? null;
+                if (!empty($createdItemId)) {
+                    $mondaySuccess = true;
+
+                    $uploadToMonday = function ($itemId, $columnId, $fileArray) use ($apiToken) {
+                        if (empty($fileArray['tmp_name']) || ($fileArray['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                            return;
+                        }
+                        $fileMutation = 'mutation ($file: File!) { add_file_to_column (item_id: ' . (int)$itemId . ', column_id: "' . $columnId . '", file: $file) { id } }';
+                        $mime = !empty($fileArray['type']) ? $fileArray['type'] : 'application/octet-stream';
+                        $cfile = new \CURLFile($fileArray['tmp_name'], $mime, $fileArray['name']);
+
+                        $fch = curl_init('https://api.monday.com/v2/file');
+                        curl_setopt($fch, CURLOPT_RETURNTRANSFER, true);
+                        curl_setopt($fch, CURLOPT_POST, true);
+                        curl_setopt($fch, CURLOPT_HTTPHEADER, [
+                            'Authorization: ' . $apiToken,
+                        ]);
+                        curl_setopt($fch, CURLOPT_POSTFIELDS, [
+                            'query'           => $fileMutation,
+                            'variables[file]' => $cfile,
+                        ]);
+                        $fRes  = curl_exec($fch);
+                        $fCode = curl_getinfo($fch, CURLINFO_HTTP_CODE);
+                        curl_close($fch);
+                        error_log("Monday.com Career File Upload ($columnId) HTTP Status: " . $fCode . " Response: " . $fRes);
+                    };
+
+                    $uploadToMonday($createdItemId, 'file_mm9xm9bt', $_FILES['resume']);
+                    if ($hasAdditionalDoc) {
+                        $uploadToMonday($createdItemId, 'file_mm9xpfbr', $_FILES['additional_documents']);
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log("Monday.com Career Exception: " . $e->getMessage());
+        }
+
+        // 2. Send Email Notification using PHPMailer
+        try {
+            $subject = "brandstory.ae | Career Application | $name";
+            $emailBody = "Hello,<br><br>
+            You have a new career application.<br><br>
+            Full Name: $name<br>
+            Mobile Phone: " . htmlspecialchars($formattedPhone, ENT_QUOTES, 'UTF-8') . "<br>
+            Email: " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "<br>
+            Gender: " . htmlspecialchars($gender, ENT_QUOTES, 'UTF-8') . "<br>
+            Nationality: " . htmlspecialchars($natName, ENT_QUOTES, 'UTF-8') . "<br>
+            Date of Birth: " . htmlspecialchars($dob, ENT_QUOTES, 'UTF-8') . "<br>
+            Experience (Years): " . htmlspecialchars($experienceYears, ENT_QUOTES, 'UTF-8') . "<br>
+            Experience (Months): " . htmlspecialchars($experienceMonths, ENT_QUOTES, 'UTF-8') . "<br>
+            Current Salary (INR): " . htmlspecialchars($currentSalary, ENT_QUOTES, 'UTF-8') . "<br>
+            Expected Salary (INR): " . htmlspecialchars($expectedSalary, ENT_QUOTES, 'UTF-8') . "<br>
+            Available To Join (in days): " . htmlspecialchars($availableToJoin, ENT_QUOTES, 'UTF-8') . "<br>
+            Current Location: " . htmlspecialchars($currentLocation, ENT_QUOTES, 'UTF-8') . "<br>
+            Experience Details: " . nl2br(htmlspecialchars($experienceDetails, ENT_QUOTES, 'UTF-8')) . "<br>
+            Education Details: " . nl2br(htmlspecialchars($educationDetails, ENT_QUOTES, 'UTF-8')) . "<br>
+            Skills: " . nl2br(htmlspecialchars($skills, ENT_QUOTES, 'UTF-8')) . "<br><br>
+            IP Address: {$_SERVER['REMOTE_ADDR']}<br>
+            Sent From Url: $httpReferer";
+
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
             $mail->isSMTP();
             $mail->Host       = getenv('smtp_host');
             $mail->SMTPAuth   = true;
@@ -2569,14 +2735,15 @@ class FrontendController extends Controller
             $mail->SMTPSecure = getenv('smtp_secure');
             $mail->Port       = getenv('smtp_port');
 
-            // Email settings
             $mail->setFrom(getenv('smtp_from_email'), getenv('smtp_from_name'));
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
 
-            // Attach Resume
             $mail->addAttachment($_FILES['resume']['tmp_name'], $_FILES['resume']['name']);
+            if ($hasAdditionalDoc) {
+                $mail->addAttachment($_FILES['additional_documents']['tmp_name'], $_FILES['additional_documents']['name']);
+            }
 
             $mail->isHTML(true);
             $mail->Subject = $subject;
@@ -2584,9 +2751,14 @@ class FrontendController extends Controller
             $mail->AltBody = strip_tags($emailBody);
 
             $mail->send();
+            $emailSuccess = true;
+        } catch (\Throwable $e) {
+            error_log("Career Email Error: " . $e->getMessage());
+        }
 
+        if ($mondaySuccess || $emailSuccess) {
             echo json_encode(["status" => "success", "message" => "Your application has been sent successfully!"]);
-        } catch (\Exception $e) {
+        } else {
             echo json_encode(["status" => "error", "message" => "Failed to send application. Please try again later."]);
         }
     }

@@ -39,9 +39,16 @@ if (strpos($cleanPath, '/admin') === 0) {
     return;
 }
 
-// If it is NOT a page uploaded/created from Admin Pages, exclude standard blog pages
-if (!$isPageFromPagesTable) {
-    if (strpos($cleanPath, '/blogs') === 0 || strpos($cleanPath, '/blog') === 0) {
+// Normalize /ar prefix so both English and Arabic routes are matched
+$normalizedPath = preg_replace('#^/ar(?=/|$)#', '', $cleanPath);
+if ($normalizedPath === '') {
+    $normalizedPath = '/';
+}
+
+// Do not include popup on career, blog, or case-study pages
+$noPopupPrefixes = ['/career', '/blog', '/case-study', '/case-studies', '/casestudy'];
+foreach ($noPopupPrefixes as $prefix) {
+    if (strpos($normalizedPath, $prefix) === 0) {
         return;
     }
 }
