@@ -194,6 +194,561 @@
         </div>
     </div>
 </section>
+<!-- Why Brands Choose BrandStory Section -->
+<section class="bs-why-choose-section" aria-labelledby="bsWhyChooseHeading">
+    <div class="container">
+        <div class="bs-why-choose-header text-center">
+            <h2 id="bsWhyChooseHeading" class="bs-why-choose-title">Why Brands Choose <span class="premium-purple-highlight">BrandStory</span> for Digital Marketing</h2>
+        </div>
+
+        <div class="bs-why-grid">
+            <!-- Card 01 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">TRACK RECORD</span>
+                    <span class="bs-why-num">01</span>
+                </div>
+                <h3 class="bs-why-metric">14+ Years</h3>
+                <p class="bs-why-sub">Digital growth from Dubai since 2012</p>
+                <p class="bs-why-desc">Trusted by 950+ businesses across Dubai and the UAE for full-funnel SEO, paid media, branding, and web growth.</p>
+                <div class="bs-why-visual bs-vis-timeline">
+                    <div class="bs-timeline-bar"><span></span></div>
+                    <div class="bs-timeline-years">
+                        <span>2012</span>
+                        <span>2019</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>950+ UAE &amp; GCC BRANDS</span>
+                </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">IN-HOUSE TEAM</span>
+                    <span class="bs-why-num">02</span>
+                </div>
+                <h3 class="bs-why-metric">100+ Experts</h3>
+                <p class="bs-why-sub">SEO, PPC, social, branding &amp; web under one roof</p>
+                <p class="bs-why-desc">Strategists, performance marketers, UI/UX designers, and developers executing one unified growth plan from Deira, Dubai.</p>
+                <div class="bs-why-visual bs-vis-team">
+                    <div class="bs-team-node">
+                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
+                        <span class="bs-node-lbl">SEO</span>
+                    </div>
+                    <div class="bs-team-node">
+                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
+                        <span class="bs-node-lbl">PPC</span>
+                    </div>
+                    <div class="bs-team-node is-active">
+                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
+                        <span class="bs-node-lbl">Social</span>
+                    </div>
+                    <div class="bs-team-node">
+                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
+                        <span class="bs-node-lbl">Web</span>
+                    </div>
+                    <div class="bs-team-node is-count">
+                        <span class="bs-node-avatar">+96</span>
+                        <span class="bs-node-lbl">IN-HOUSE</span>
+                    </div>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>ONE TEAM, ONE GROWTH PLAN</span>
+                </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">ROI &amp; PERFORMANCE</span>
+                    <span class="bs-why-num">03</span>
+                </div>
+                <h3 class="bs-why-metric">AED 40M+ Ad Spend</h3>
+                <p class="bs-why-sub">Budgets scaled for measurable ROAS &amp; leads</p>
+                <p class="bs-why-desc">Every dirham across Google, Meta, LinkedIn, and TikTok is tracked against CPA, qualified leads, and revenue return.</p>
+                <div class="bs-why-visual bs-vis-bars">
+                    <div class="bs-bars-wrap">
+                        <span style="height:26%"></span>
+                        <span style="height:32%"></span>
+                        <span style="height:38%"></span>
+                        <span style="height:46%"></span>
+                        <span style="height:56%"></span>
+                        <span style="height:68%"></span>
+                        <span style="height:78%"></span>
+                        <span style="height:92%"></span>
+                    </div>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>GOOGLE, META &amp; TIKTOK PARTNERS</span>
+                </div>
+            </article>
+
+            <!-- Card 04 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">AI SEARCH &amp; SEO</span>
+                    <span class="bs-why-num">04</span>
+                </div>
+                <h3 class="bs-why-metric">SEO + GEO + AI</h3>
+                <p class="bs-why-sub">Rank on Google and AI answer engines</p>
+                <p class="bs-why-desc">Built to capture high-intent searches across Google, ChatGPT, Perplexity, and Google AI Overviews for Dubai brands.</p>
+                <div class="bs-why-visual bs-vis-aisearch">
+                    <div class="bs-ai-searchbox">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                        <span><span id="bsAiTypedText">digital marketing dubai</span><i class="bs-ai-cursor">|</i></span>
+                    </div>
+                    <div class="bs-ai-chips">
+                        <span><i class="bs-why-dot"></i> ChatGPT</span>
+                        <span><i class="bs-why-dot"></i> Perplexity</span>
+                        <span><i class="bs-why-dot"></i> AI Overviews</span>
+                    </div>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>FREE AUDIT IN 2 WORKING DAYS</span>
+                </div>
+            </article>
+
+            <!-- Card 05 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">BILINGUAL UAE</span>
+                    <span class="bs-why-num">05</span>
+                </div>
+                <h3 class="bs-why-metric">Arabic + English</h3>
+                <p class="bs-why-sub">Native campaigns built for UAE audiences</p>
+                <p class="bs-why-desc">Localized Arabic and English landing pages, ad creatives, and SEO content crafted for GCC buyers — never literal translations.</p>
+                <div class="bs-why-visual bs-vis-lang">
+                    <div class="bs-lang-box is-active">
+                        <strong>EN</strong>
+                        <span>en-ae</span>
+                    </div>
+                    <div class="bs-lang-box">
+                        <strong>عربي</strong>
+                        <span>ar-ae</span>
+                    </div>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>DEDICATED ARABIC &amp; ENGLISH COPY</span>
+                </div>
+            </article>
+
+            <!-- Card 06 -->
+            <article class="bs-why-card">
+                <div class="bs-why-card-top">
+                    <span class="bs-why-pill">LEAD TO REVENUE</span>
+                    <span class="bs-why-num">06</span>
+                </div>
+                <h3 class="bs-why-metric">CRM Connected</h3>
+                <p class="bs-why-sub">Every enquiry tracked to closed revenue</p>
+                <p class="bs-why-desc">From first ad click and WhatsApp enquiry to CRM pipeline and deal closure, you see real ROI on every campaign.</p>
+                <div class="bs-why-visual bs-vis-funnel">
+                    <span class="bs-funnel-step is-highlight">Click</span>
+                    <span class="bs-funnel-arrow">&rarr;</span>
+                    <span class="bs-funnel-step">Lead</span>
+                    <span class="bs-funnel-arrow">&rarr;</span>
+                    <span class="bs-funnel-step">Deal</span>
+                    <span class="bs-funnel-arrow">&rarr;</span>
+                    <span class="bs-funnel-step">Revenue</span>
+                </div>
+                <div class="bs-why-foot">
+                    <span class="bs-why-dot"></span>
+                    <span>REAL-TIME LEAD ATTRIBUTION</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bs-why-choose-section {
+        background: #07050f;
+        padding: 72px 0 84px;
+        color: #ffffff;
+        font-family: var(--font-main, 'Poppins', sans-serif);
+    }
+
+    .bs-why-choose-section * {
+        font-family: var(--font-main, 'Poppins', sans-serif);
+    }
+
+    .bs-why-choose-header {
+        max-width: 820px;
+        margin: 0 auto 44px;
+    }
+
+    .bs-why-choose-title {
+        font-family: var(--font-main, 'Poppins', sans-serif);
+        font-size: var(--font-size-h2, 42px);
+        line-height: var(--line-height-h2, 54px);
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0;
+    }
+
+    .bs-why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .bs-why-card {
+        background: linear-gradient(165deg, #1b1136 0%, #120b24 58%, #0d081a 100%);
+        border: 1px solid rgba(133, 91, 255, 0.24);
+        border-radius: 16px;
+        padding: 26px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bs-why-card:hover {
+        border-color: rgba(167, 139, 250, 0.55);
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px rgba(88, 48, 210, 0.22);
+    }
+
+    .bs-why-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .bs-why-pill {
+        display: inline-block;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #c4b5fd;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+        border-radius: 999px;
+        background: rgba(133, 91, 255, 0.08);
+    }
+
+    .bs-why-num {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(196, 181, 253, 0.5);
+    }
+
+    .bs-why-metric {
+        font-family: var(--font-main, 'Poppins', sans-serif);
+        font-size: clamp(24px, 2.1vw, 30px);
+        font-weight: 600;
+        line-height: 1.2;
+        color: #ffffff;
+        margin: 0 0 8px;
+    }
+
+    .bs-why-sub {
+        font-size: 15px;
+        font-weight: 600;
+        color: #f3f0ff;
+        margin: 0 0 10px;
+        line-height: 1.45;
+    }
+
+    .bs-why-desc {
+        font-size: 18px !important; 
+        font-weight: 400;
+        line-height: 24px;
+        color: rgba(226, 222, 240, 0.78);
+        margin: 0 0 22px;
+    }
+
+    .bs-why-visual {
+        margin-top: auto;
+        margin-bottom: 18px;
+    }
+
+    /* Card 01: Timeline */
+    .bs-timeline-bar {
+        position: relative;
+        height: 4px;
+        background: rgba(167, 139, 250, 0.2);
+        border-radius: 999px;
+        margin-bottom: 10px;
+        overflow: visible;
+    }
+
+    .bs-timeline-bar span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6d28d9 0%, #a855f7 60%, #c084fc 100%);
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+        animation: bsTimelinePulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes bsTimelinePulse {
+        0%, 100% { width: 18%; }
+        50% { width: 100%; }
+    }
+
+    .bs-timeline-years {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: rgba(226, 222, 240, 0.7);
+    }
+
+    /* Card 02: Team Nodes */
+    .bs-vis-team {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .bs-team-node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+    }
+
+    .bs-node-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .bs-node-avatar svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .bs-team-node.is-active .bs-node-avatar {
+        background: #855BFF;
+        color: #ffffff;
+        box-shadow: 0 0 14px rgba(133, 91, 255, 0.65);
+        transform: translateY(-2px) scale(1.08);
+    }
+
+    .bs-team-node.is-count .bs-node-avatar {
+        background: rgba(159, 103, 255, 0.22);
+        color: #e9d5ff;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .bs-team-node.is-count.is-active .bs-node-avatar {
+        background: #9f67ff;
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(159, 103, 255, 0.75);
+    }
+
+    .bs-node-lbl {
+        font-size: 11px;
+        color: rgba(226, 222, 240, 0.75);
+        white-space: nowrap;
+    }
+
+    /* Card 03: Bars */
+    .bs-bars-wrap {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        align-items: end;
+        gap: 6px;
+        height: 44px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid rgba(167, 139, 250, 0.18);
+    }
+
+    .bs-bars-wrap span {
+        display: block;
+        border-radius: 4px 4px 2px 2px;
+        background: linear-gradient(180deg, #a855f7 0%, #6d28d9 100%);
+        opacity: 0.8;
+        transform-origin: bottom center;
+        animation: bsBarWave 1.8s ease-in-out infinite;
+    }
+
+    .bs-bars-wrap span:nth-child(1) { animation-delay: 0s; }
+    .bs-bars-wrap span:nth-child(2) { animation-delay: 0.15s; }
+    .bs-bars-wrap span:nth-child(3) { animation-delay: 0.3s; }
+    .bs-bars-wrap span:nth-child(4) { animation-delay: 0.45s; }
+    .bs-bars-wrap span:nth-child(5) { animation-delay: 0.6s; }
+    .bs-bars-wrap span:nth-child(6) { animation-delay: 0.75s; }
+    .bs-bars-wrap span:nth-child(7) { animation-delay: 0.9s; }
+    .bs-bars-wrap span:nth-child(8) { animation-delay: 1.05s; }
+
+    @keyframes bsBarWave {
+        0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+        50% { transform: scaleY(1.08); opacity: 1; box-shadow: 0 0 10px rgba(168, 85, 247, 0.55); }
+    }
+
+    /* Card 04: AI Search */
+    .bs-ai-searchbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: rgba(10, 7, 20, 0.75);
+        border: 1px solid rgba(167, 139, 250, 0.22);
+        font-size: 12.5px;
+        color: rgba(243, 240, 255, 0.85);
+        margin-bottom: 10px;
+    }
+
+    .bs-ai-searchbox svg {
+        color: rgba(196, 181, 253, 0.65);
+        flex-shrink: 0;
+    }
+
+    .bs-ai-cursor {
+        font-style: normal;
+        color: #a855f7;
+        animation: bsBlink 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes bsBlink {
+        to { opacity: 0; }
+    }
+
+    .bs-ai-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .bs-ai-chips span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        font-size: 11.5px;
+        color: #e9e4ff;
+        background: rgba(133, 91, 255, 0.14);
+        border: 1px solid rgba(167, 139, 250, 0.25);
+        border-radius: 999px;
+    }
+
+    /* Card 05: Bilingual */
+    .bs-vis-lang {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .bs-lang-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(10, 7, 20, 0.65);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        font-size: 13px;
+        color: rgba(243, 240, 255, 0.85);
+        transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bs-lang-box.is-active {
+        border-color: #a855f7;
+        background: rgba(133, 91, 255, 0.22);
+        color: #ffffff;
+        box-shadow: 0 0 14px rgba(133, 91, 255, 0.35);
+    }
+
+    .bs-lang-box span {
+        font-size: 11.5px;
+        color: rgba(196, 181, 253, 0.65);
+    }
+
+    /* Card 06: Funnel */
+    .bs-vis-funnel {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .bs-funnel-step {
+        padding: 6px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(243, 240, 255, 0.85);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(167, 139, 250, 0.22);
+        transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .bs-funnel-step.is-highlight {
+        background: #855BFF;
+        border-color: #a855f7;
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(133, 91, 255, 0.5);
+        transform: translateY(-1px);
+    }
+
+    .bs-funnel-arrow {
+        font-size: 12px;
+        color: rgba(196, 181, 253, 0.55);
+    }
+
+    /* Footer line inside card */
+    .bs-why-foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(167, 139, 250, 0.16);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        color: rgba(226, 222, 240, 0.72);
+    }
+
+    .bs-why-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #a855f7;
+        box-shadow: 0 0 8px rgba(168, 85, 247, 0.85);
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 991px) {
+        .bs-why-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 575px) {
+        .bs-why-choose-section {
+            padding: 52px 0 64px;
+        }
+        .bs-why-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .bs-why-card {
+            padding: 22px 18px 18px;
+        }
+    }
+</style>
 
 <!-- A Little About Us Section (Dark Theme) -->
 <?php /* <section class="bs-about-section">
@@ -3288,6 +3843,82 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
+
+
+<script>
+    (function () {
+        // Card 02: Cycle team icons one by one
+        const teamNodes = document.querySelectorAll('.bs-vis-team .bs-team-node');
+        if (teamNodes.length) {
+            let teamIdx = 0;
+            setInterval(() => {
+                teamNodes.forEach(n => n.classList.remove('is-active'));
+                teamNodes[teamIdx].classList.add('is-active');
+                teamIdx = (teamIdx + 1) % teamNodes.length;
+            }, 900);
+        }
+
+        // Card 04: Continuous typing animation in AI Search input
+        const typedEl = document.getElementById('bsAiTypedText');
+        if (typedEl) {
+            const phrases = [
+                'digital marketing dubai',
+                'seo agency in dubai',
+                'ai search optimization'
+            ];
+            let phraseIdx = 0;
+            let charIdx = 0;
+            let deleting = false;
+
+            function tickTyping() {
+                const current = phrases[phraseIdx];
+                if (!deleting) {
+                    charIdx++;
+                    typedEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === current.length) {
+                        deleting = true;
+                        setTimeout(tickTyping, 1400);
+                        return;
+                    }
+                    setTimeout(tickTyping, 75);
+                } else {
+                    charIdx--;
+                    typedEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === 0) {
+                        deleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        setTimeout(tickTyping, 350);
+                        return;
+                    }
+                    setTimeout(tickTyping, 40);
+                }
+            }
+            typedEl.textContent = '';
+            tickTyping();
+        }
+
+        // Card 05: Toggle EN / Arabic language buttons continuously
+        const langBoxes = document.querySelectorAll('.bs-vis-lang .bs-lang-box');
+        if (langBoxes.length > 1) {
+            let langIdx = 0;
+            setInterval(() => {
+                langIdx = (langIdx + 1) % langBoxes.length;
+                langBoxes.forEach((b, i) => b.classList.toggle('is-active', i === langIdx));
+            }, 1600);
+        }
+
+        // Card 06: Cycle funnel tabs (Click -> Lead -> Deal -> Revenue)
+        const funnelSteps = document.querySelectorAll('.bs-vis-funnel .bs-funnel-step');
+        if (funnelSteps.length) {
+            let stepIdx = 0;
+            setInterval(() => {
+                funnelSteps.forEach(s => s.classList.remove('is-highlight'));
+                funnelSteps[stepIdx].classList.add('is-highlight');
+                stepIdx = (stepIdx + 1) % funnelSteps.length;
+            }, 900);
+        }
+    })();
+</script>
 
 
 
