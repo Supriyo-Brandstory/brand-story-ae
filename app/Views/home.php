@@ -34,8 +34,8 @@
         <div class="premium-slide" data-bg="<?= base_url('assets/images/banner03.webp') ?>">
             <div class="container">
                 <div class="premium-slide-content">
-                    <h2 class="premium-slide-title">ROI-Focused <span
-                            class="premium-purple-highlight">Digital Marketing </span><br>for Dubai’s Premier Brands</h2>
+                                        <h2 class="premium-slide-title">Empowering Businesses to <br>Dominate With <span class="premium-purple-highlight">Digital Marketing</span></h2>
+
                     <p class="premium-slide-subtitle">Established in 2012, BrandStory provides full-funnel Digital Marketing Services in Dubai, UAE, backed by <strong>100+ Experts</strong> and deep Local Marketing Expertise.</p>
                     <div class="premium-slide-actions">
                         <a href="/case-study/" class="premium-pill-btn">
@@ -196,7 +196,7 @@
 </section>
 
 <!-- A Little About Us Section (Dark Theme) -->
-<section class="bs-about-section">
+<?php /* <section class="bs-about-section">
     <div class="bs-about-glow" aria-hidden="true"></div>
     <div class="container position-relative" style="z-index: 2;">
         <!-- Top Header Row -->
@@ -355,7 +355,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> */ ?>
 
 
  <!-- <section class="premium-partner-banner-section">
