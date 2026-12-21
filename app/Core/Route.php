@@ -56,6 +56,22 @@ class Route
 
     public static function dispatch()
     {
+        $rawRequestPath = strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?');
+        if ($rawRequestPath !== false && strpos($rawRequestPath, '//') !== false) {
+            http_response_code(404);
+            $controllerClass = "App\\Controllers\\FrontendController";
+            $controllerFile = __DIR__ . "/../Controllers/FrontendController.php";
+
+            if (file_exists($controllerFile)) {
+                require_once $controllerFile;
+                $controller = new $controllerClass();
+                return $controller->notfound();
+            } else {
+                echo '<h1>404 - Page not found</h1>';
+            }
+            exit;
+        }
+
         $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
         // Load config to get base_url
