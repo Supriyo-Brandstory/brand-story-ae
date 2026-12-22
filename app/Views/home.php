@@ -1,20 +1,15 @@
 <section class="premium-hero-slider">
     <div class="premium-slider-container">
         <!-- Slide 1 -->
-        <div class="premium-slide active">
-            <picture>
-                <source media="(max-width: 767px)" srcset="<?= base_url('assets/images/email/banner02-mobile.webp') ?>">
-                <img src="<?= base_url('assets/images/email/banner02.webp') ?>"
-                    alt="Top-rated Digital Marketing Consulting Agency in Dubai"
-                    width="1512" height="800"
-                    fetchpriority="high" decoding="sync"
-                    class="premium-slide-bg">
-            </picture>
+        <div class="premium-slide active"
+            style="background-image: url('<?= base_url('assets/images/email/banner02.webp') ?>');">
             <div class="container">
                 <div class="premium-slide-content">
-                    <h1 class="premium-slide-title">Top-rated Digital Marketing <span class="premium-purple-highlight">Consulting Agency</span> in Dubai</h1>
-                    <p class="premium-slide-subtitle">We are a trusted digital marketing partner for
-                        <strong>950+ Businesses</strong> in Dubai, helping brands drive scalable Digital Growth with Marketing, Creativity, and Advanced Tech.
+                    <h1 class="premium-slide-title">Top-rated <span class="premium-purple-highlight">Digital
+                            Marketing</span> Consulting Agency in Dubai</h1>
+                    <p class="premium-slide-subtitle">We are a trusted digital marketing partner in Dubai for
+                        <strong>950+ businesses</strong>, helping SMEs and enterprises drive consistent digital growth
+                        with precision.
                     </p>
                     <div class="premium-slide-actions">
                         <a href="javascript:void(0);" class="premium-pill-btn uniq-contact-lead-btn">
@@ -31,12 +26,14 @@
             </div>
         </div>
         <!-- Slide 2 -->
-        <div class="premium-slide" data-bg="<?= base_url('assets/images/banner03.webp') ?>">
+        <div class="premium-slide" style="background-image: url('<?= base_url('assets/images/banner03.webp') ?>');">
             <div class="container">
                 <div class="premium-slide-content">
-                                        <h2 class="premium-slide-title">Empowering Businesses to <br>Dominate With <span class="premium-purple-highlight">Digital Marketing</span></h2>
-
-                    <p class="premium-slide-subtitle">Established in 2012, BrandStory provides full-funnel Digital Marketing Services in Dubai, UAE, backed by <strong>100+ Experts</strong> and deep Local Marketing Expertise.</p>
+                    <h1 class="premium-slide-title">Empowering Businesses to Dominate with <span
+                            class="premium-purple-highlight">Digital Marketing</span></h1>
+                    <p class="premium-slide-subtitle">Established in 2012, BrandStory delivers industry-leading digital
+                        marketing services in Dubai, UAE, backed by <strong>100+ experts</strong> driving real digital
+                        growth.</p>
                     <div class="premium-slide-actions">
                         <a href="/case-study/" class="premium-pill-btn">
                             <span>Explore Portfolio</span>
@@ -79,13 +76,6 @@
         let slideInterval;
         const intervalTime = 6000;
 
-        function loadSlideBg(slide) {
-            if (slide && slide.dataset.bg) {
-                slide.style.backgroundImage = "url('" + slide.dataset.bg + "')";
-                delete slide.dataset.bg;
-            }
-        }
-
         function showSlide(index) {
             if (index >= slides.length) {
                 currentSlide = 0;
@@ -97,7 +87,6 @@
 
             slides.forEach((slide, i) => {
                 if (i === currentSlide) {
-                    loadSlideBg(slide);
                     slide.classList.add('active');
                 } else {
                     slide.classList.remove('active');
@@ -148,12 +137,6 @@
         });
 
         startSlideShow();
-
-        window.addEventListener('load', function () {
-            setTimeout(function () {
-                slides.forEach(loadSlideBg);
-            }, 1500);
-        });
     });
 </script>
 
@@ -163,47 +146,214 @@
             <!-- Left Side: Image -->
             <div class="col-lg-6 mb-4 mb-lg-0">
                 <div class="premium-perf-img-wrap">
-                    <img src="<?= base_url('assets/images/digital-01-700.webp') ?>"
-                        srcset="<?= base_url('assets/images/digital-01-700.webp') ?> 700w, <?= base_url('assets/images/digital-01.webp') ?> 1332w"
-                        sizes="(max-width: 991px) 92vw, 680px"
-                        width="1332" height="1302"
+                    <img src="<?= base_url('assets/images/digital-01.webp') ?>" width="1332" height="1302"
                         alt="Digital Marketing Agency Dubai" class="img-fluid premium-perf-img" loading="lazy" decoding="async" >
                 </div>
             </div>
             <!-- Right Side: Content -->
             <div class="col-lg-6">
                 <div class="premium-perf-content">
-                    <h2 class="premium-perf-title">Digital Marketing Agency in Dubai, Focused on Your Business Growth
+                    <h2 class="premium-perf-title">Digital Marketing Company in Dubai, Where Performance Meets Results
                     </h2>
                     <ul class="premium-perf-list">
                         <li>Take your business to new heights with BrandStory, the BEST digital marketing agency in
                             Dubai. We deliver digital marketing and growth engineering services to clients across Dubai
                             and the UAE. Working with a tech-savvy team of experts, we specialize in SEO, PPC, Social
                             Media, ORM, Email Marketing, branding, and website development.</li>
-                        <li>Recognized by reputable brands to deliver results, visibility, and growth, we are the benchmark
-                             marketing agency for excellence and innovation. From strategy planning to campaign management, we 
-                             deliver digital marketing services to generate traffic, leads, and compounding results for businesses.</li>
+                        <li>Recognized by reputable brands to deliver growth, visibility, and results that matter, we
+                            are the benchmark digital agency for excellence and innovation. From strategy planning to
+                            campaign management, we create digital marketing solutions to generate traffic, leads, and
+                            true results for businesses.</li>
                         <!-- <li>We keep your business requirements at the center and build strategies to reach and engage your target audiences. Whether you are a new startup or an established enterprise, our cutting-edge digital marketing services in Dubai are designed to deliver remarkable results.</li> -->
                     </ul>
                     <div class="premium-perf-action">
-                        <a href="#premium-services-section" class="premium-perf-btn">Explore Our Service</a>
+                        <a href="/about/" class="premium-perf-btn">Know About Us</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
+<section class="premium-cs-section">
+    <div class="container">
+        <!-- Header row -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-7">
+                <h2 class="premium-cs-title">Real Brands. Real Results. <br>Real Digital Marketing Success.</h2>
+            </div>
+            <div class="col-md-5">
+                <p class="premium-cs-subtitle">Discover how our strategic digital marketing approach has turned business
+                    challenges into measurable growth for brands in Dubai, UAE.</p>
+                <div class="mt-4">
+                    <a href="/case-study/" class="premium-cs-btn">View All Portfolio</a>
+                </div>
+            </div>
+        </div>
 
+        <!-- Redesigned Case Study list -->
+        <div class="premium-cs-list">
+            <!-- Card 1: Sand Dollar -->
+            <div class="premium-cs-row-card">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-img-wrap">
+                            <span class="premium-cs-row-badge">Digital Marketing</span>
+                            <img src="<?= base_url('assets/images/home-case-01.webp') ?>"
+                                width="600" height="338" alt="Sand Dollar Dubai- Ecommerce" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-content">
+                            <h3 class="premium-cs-row-title">Sand Dollar Dubai- Ecommerce</h3>
+                            <div class="premium-cs-row-stats">135% More Sales | 400% More Traffic | Just 3 Months</div>
+                            <p class="premium-cs-row-desc">A thriving e-commerce brand in Downtown Dubai faced stagnant
+                                sales- BrandStory crafted a data-driven SEO, PPC, and social media strategy that
+                                transformed their digital performance completely.</p>
+                            <a href="<?= base_url('case-study/e-commerce/') ?>" class="premium-cs-row-link">
+                                <span>View Case Study</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2: TravelEX -->
+            <div class="premium-cs-row-card">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-img-wrap">
+                            <span class="premium-cs-row-badge">Branding & Digital Marketing</span>
+                            <img src="<?= base_url('assets/images/home-case-02.webp') ?>" width="600" height="338" alt="TravelEX"
+                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-content">
+                            <h3 class="premium-cs-row-title">TravelEX</h3>
+                            <div class="premium-cs-row-stats">210% More Enquiries | Stronger Visibility | Just 3 Months
+                            </div>
+                            <p class="premium-cs-row-desc">TravelEX faced growing competition in UAE's financial
+                                services market- BrandStory crafted a data-driven PPC, SEO, and social media strategy
+                                that significantly boosted visibility and drove customer enquiries.</p>
+                            <a href="<?= base_url('case-study/travel-agency/') ?>" class="premium-cs-row-link">
+                                <span>View Case Study</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: Crystal Plaza -->
+            <div class="premium-cs-row-card">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-img-wrap">
+                            <span class="premium-cs-row-badge">Digital Marketing</span>
+                            <img src="<?= base_url('assets/images/home-case-03.webp') ?>" width="600" height="338" alt="Crystal Plaza"
+                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-content">
+                            <h3 class="premium-cs-row-title">Crystal Plaza</h3>
+                            <div class="premium-cs-row-stats">5.2x ROAS | 40+ 1st Page Rankings | Bookings Soared</div>
+                            <p class="premium-cs-row-desc">Crystal Plaza, one of Sharjah's well-known hotel chains,
+                                needed to cut through the noise and drive direct bookings- BrandStory delivered paid
+                                marketing and local SEO strategy that put them ahead of the competition. (Ex. "luxury
+                                hotel in Dubai", "business stay Dubai")</p>
+                            <a href="<?= base_url('case-study/hotel/') ?>" class="premium-cs-row-link">
+                                <span>View Case Study</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4: NIMS School -->
+            <div class="premium-cs-row-card">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-img-wrap">
+                            <span class="premium-cs-row-badge">Digital Marketing</span>
+                            <img src="<?= base_url('assets/images/home-case-04.webp') ?>" width="600" height="338" alt="NIMS School"
+                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-content">
+                            <h3 class="premium-cs-row-title">NIMS School</h3>
+                            <div class="premium-cs-row-stats">Top 5 Rankings | 80% More Engagement | Enrollment Surged
+                            </div>
+                            <p class="premium-cs-row-desc">In Dubai's competitive education landscape, NIMS School
+                                needed more than visibility- they needed trust. BrandStory delivered a data-driven SEO
+                                and social media strategy to improve awareness & turn interest into enrollments.</p>
+                            <a href="<?= base_url('case-study/education-institution/') ?>" class="premium-cs-row-link">
+                                <span>View Case Study</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 5: Wipro Infrastructure Engineering -->
+            <div class="premium-cs-row-card">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-img-wrap">
+                            <span class="premium-cs-row-badge">Digital Marketing</span>
+                            <img src="<?= base_url('assets/images/home-case-05.webp') ?>"
+                                width="600" height="338" alt="Wipro Infrastructure Engineering" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="premium-cs-row-content">
+                            <h3 class="premium-cs-row-title">Wipro Infrastructure Engineering</h3>
+                            <div class="premium-cs-row-stats">Global Reach | Targeted PPC | More Brand Authority</div>
+                            <p class="premium-cs-row-desc">Operating across India, Europe, and the UAE, Wipro
+                                Infrastructure Engineering needed a digital strategy as powerful as their global
+                                operations. BrandStory created high-impact social media and PPC campaigns that improved
+                                online presence and drove qualified leads.</p>
+                            <a href="<?= base_url('case-study/wipro-infrastructure-engineering/') ?>"
+                                class="premium-cs-row-link">
+                                <span>View Case Study</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 <section class="new-client-section">
     <div class="container">
-        <h2 class="text-left mb-5 text-white">Trusted by 1000+ Visionary Businesses</h2>
+        <h2 class="text-left mb-5 text-white">Trusted by Visionary Brands</h2>
         <?php include __DIR__ . '/component/client_section.php' ?>
     </div>
 </section>
-
-<section id="premium-services-section" class="premium-services-section">
+<section class="premium-services-section">
     <div class="container">
-        <h2 class="premium-services-title">Explore Our Digital Marketing <br>Services in Dubai, UAE</h2>
+        <h2 class="premium-services-title">Experience Our Next-Level Digital Marketing <br>Services in Dubai, UAE</h2>
         <div class="row g-4">
             <!-- Card 1: SEO -->
             <div class="col-lg-4 col-md-6">
@@ -406,7 +556,7 @@
             </div>
             <!-- Card 6: Content Marketing -->
             <div class="col-lg-4 col-md-6">
-                <a href="/digital-marketing-strategy-in-dubai/" class="premium-service-card">
+                <a href="/influencer-marketing-agency-in-dubai/" class="premium-service-card">
                     <div class="service-card-icon">
                         <svg width="77" height="70" viewBox="0 0 77 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -487,18 +637,18 @@
                         </svg>
 
                     </div>
-                    <h3 class="service-card-title">Digital Marketing Strategy</h3>
+                    <h3 class="service-card-title">Content Marketing</h3>
                     <div class="service-card-hover-details">
-                        <p class="service-card-desc">Every performing campaign starts with a clear blueprint.
-                             Our strategists audit your digital ecosystem- spanning web, mobile, and social to craft
-                              tailored buyer models, conversion-led messaging, and multi-channel acquisition strategies.</p>
+                        <p class="service-card-desc">Content marketing is a crucial aspect of digital marketing to
+                            inform and engage the potential audience. We create highly compelling text, multimedia, and
+                            audio content to bring your brand’s essence and vision to life.</p>
                         <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
                     </div>
                 </a>
             </div>
             <!-- Card 7: Performance Marketing -->
             <div class="col-lg-4 col-md-6">
-                <a href="/sales-lead-generation-service-in-dubai/" class="premium-service-card">
+                <a href="/performance-marketing-agency-in-dubai-uae/" class="premium-service-card">
                     <div class="service-card-icon">
                         <svg width="72" height="80" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -507,9 +657,9 @@
                         </svg>
 
                     </div>
-                    <h3 class="service-card-title">Lead Generation Services</h3>
+                    <h3 class="service-card-title">Performance Marketing</h3>
                     <div class="service-card-hover-details">
-                        <p class="service-card-desc">Turn clicks into qualified sales opportunities. We combine precision audience targeting, CRO-focused landing pages, and marketing strategies to deliver a consistent flow of high-intent leads that drive measurable growth.</p>
+                        <p class="service-card-desc">Accelerate growth with the premier performance marketing agency in Dubai, blending smart strategy, compelling campaigns, and data-driven insights to turn every marketing effort into measurable results.</p>
                         <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
                     </div>
                 </a>
@@ -534,7 +684,7 @@
             </div>
             <!-- Card 9: Website & Development -->
             <div class="col-lg-4 col-md-6">
-                <a href="/website-design-company-in-dubai/" class="premium-service-card">
+                <a href="/website-development-company-in-dubai/" class="premium-service-card">
                     <div class="service-card-icon">
                         <svg width="80" height="77" viewBox="0 0 80 77" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -543,9 +693,11 @@
                         </svg>
 
                     </div>
-                    <h3 class="service-card-title">Web Design Services</h3>
+                    <h3 class="service-card-title">Website & <br>Development</h3>
                     <div class="service-card-hover-details">
-                        <p class="service-card-desc">A high-converting website starts with seamless user experience. We design and build custom, mobile-responsive websites using modern tech stacks- combining intuitive navigation, fast load times, and compelling UI/UX.</p>
+                        <p class="service-card-desc">A website built for user experience is essential for bringing leads
+                            into the sales funnel. We create custom websites with the latest technology stack that are
+                            easy to navigate, mobile responsive, and visually attractive.</p>
                         <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
                     </div>
                 </a>
@@ -553,1319 +705,6 @@
         </div>
     </div>
 </section>
-
-
-<section class="bs-why-choose-section" aria-labelledby="bsWhyChooseHeading">
-    <div class="bs-why-bg" aria-hidden="true">
-        <span class="bs-why-orb bs-why-orb--red"></span>
-        <span class="bs-why-orb bs-why-orb--blue"></span>
-        <span class="bs-why-gridlines"></span>
-    </div>
-
-    <div class="container">
-        <div class="bs-why-choose-header text-center">
-            
-            <h2 id="bsWhyChooseHeading" class="bs-why-choose-title">What Makes <span class="premium-purple-highlight bs-why-grad-text">BrandStory</span> the Preferred Digital Marketing Partner</h2>
-        </div>
-
-        <div class="bs-why-grid">
-            <!-- Card 01 -->
-            <article class="bs-why-card bs-why-c1" style="--acc:#E83924; --acc-rgb:232,57,36;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">EXPERTISE & EXPERIENCE</span>
-                    <span class="bs-why-num">01</span>
-                </div>
-                <h3 class="bs-why-metric"><span class="bs-why-hl">14</span>+ Years</h3>
-                <p class="bs-why-sub">Building Dubai brands since 2012</p>
-                <p class="bs-why-desc">More than 950 businesses have grown with BrandStory, from first-time founders to names like TravelEX, NIMS School and Crystal Plaza.</p>
-                <div class="bs-why-visual bs-vis-timeline" aria-hidden="true">
-                    <div class="bs-timeline-track">
-                        <span class="bs-timeline-fill"></span>
-                        <span class="bs-timeline-node" style="left:0%"></span>
-                        <span class="bs-timeline-node" style="left:50%"></span>
-                        <span class="bs-timeline-node is-now" style="left:100%"></span>
-                    </div>
-                    <div class="bs-timeline-years">
-                        <span>2012</span>
-                        <span>2019</span>
-                        <span>2026</span>
-                    </div>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>950+ BUSINESSES SERVED</span>
-                </div>
-            </article>
-
-            <!-- Card 02 -->
-            <article class="bs-why-card bs-why-c2" style="--acc:#855BFF; --acc-rgb:133,91,255;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">IN-HOUSE TEAM</span>
-                    <span class="bs-why-num">02</span>
-                </div>
-                <h3 class="bs-why-metric"><span class="bs-why-hl">100</span>+ Experts</h3>
-                <p class="bs-why-sub">Strategy, creative and tech in one team</p>
-                <p class="bs-why-desc">SEO specialists, ad strategists, designers, writers and developers work side by side, so you get one joined-up plan, not scattered vendors.</p>
-                <div class="bs-why-visual bs-vis-team" aria-hidden="true">
-                    <div class="bs-team-node is-active">
-                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
-                        <span class="bs-node-lbl">SEO</span>
-                    </div>
-                    <div class="bs-team-node">
-                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
-                        <span class="bs-node-lbl">PPC</span>
-                    </div>
-                    <div class="bs-team-node">
-                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
-                        <span class="bs-node-lbl">Social</span>
-                    </div>
-                    <div class="bs-team-node">
-                        <span class="bs-node-avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2-8 4.5V20h16v-1.5c0-2.5-3.58-4.5-8-4.5z"/></svg></span>
-                        <span class="bs-node-lbl">Web</span>
-                    </div>
-                    <div class="bs-team-node is-count">
-                        <span class="bs-node-avatar">+96</span>
-                        <span class="bs-node-lbl">IN-HOUSE</span>
-                    </div>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>END-TO-END SUPPORT</span>
-                </div>
-            </article>
-
-            <!-- Card 03 -->
-            <article class="bs-why-card bs-why-c3" style="--acc:#2E63D8; --acc-rgb:46,99,216;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">PROVEN RESULTS</span>
-                    <span class="bs-why-num">03</span>
-                </div>
-                <h3 class="bs-why-metric"><span class="bs-why-hl">1,000</span>+ Campaigns</h3>
-                <p class="bs-why-sub">Delivered across SEO, PPC, email & social</p>
-                <p class="bs-why-desc">Results you can measure, like 5.2x ROAS and 40+ first-page rankings for Crystal Plaza, and top-5 rankings for NIMS School.</p>
-                <div class="bs-why-visual bs-vis-bars" aria-hidden="true">
-                    <div class="bs-bars-head">
-                        <span>ROAS</span>
-                        <span class="bs-bars-trend">&#9650; 5.2x</span>
-                    </div>
-                    <div class="bs-bars-wrap">
-                        <span style="--h:26%"></span>
-                        <span style="--h:32%"></span>
-                        <span style="--h:38%"></span>
-                        <span style="--h:46%"></span>
-                        <span style="--h:56%"></span>
-                        <span style="--h:68%"></span>
-                        <span style="--h:78%"></span>
-                        <span style="--h:92%"></span>
-                    </div>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>GOOGLE &amp; META PARTNER AGENCY</span>
-                </div>
-            </article>
-
-            <!-- Card 04 -->
-            <article class="bs-why-card bs-why-c4" style="--acc:#855BFF; --acc-rgb:133,91,255;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">SEARCH VISIBILITY</span>
-                    <span class="bs-why-num">04</span>
-                </div>
-                <h3 class="bs-why-metric">Google + <span class="bs-why-hl">AI</span> Search</h3>
-                <p class="bs-why-sub">Be found wherever your buyers search</p>
-                <p class="bs-why-desc">We optimise your site and content to rank on Google and to be cited in AI answers from ChatGPT, Perplexity and AI Overviews.</p>
-                <div class="bs-why-visual bs-vis-aisearch" aria-hidden="true">
-                    <div class="bs-ai-searchbox">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                        <span class="bs-ai-rotator"><span class="bs-ai-list"><span>digital marketing dubai</span><span>best seo agency in uae</span><span>ppc agency dubai</span><span>arabic seo services uae</span><span>digital marketing dubai</span></span></span><i class="bs-ai-cursor">|</i>
-                    </div>
-                    <div class="bs-ai-chips">
-                        <span><i class="bs-why-dot"></i> ChatGPT</span>
-                        <span><i class="bs-why-dot"></i> Perplexity</span>
-                        <span><i class="bs-why-dot"></i> AI Overviews</span>
-                    </div>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>FREE DIGITAL MARKETING AUDIT</span>
-                </div>
-            </article>
-
-            <!-- Card 05 -->
-            <article class="bs-why-card bs-why-c5" style="--acc:#E83924; --acc-rgb:232,57,36;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">LOCAL EXPERTISE</span>
-                    <span class="bs-why-num">05</span>
-                </div>
-                <h3 class="bs-why-metric">Built for <span class="bs-why-hl">Dubai</span></h3>
-                <p class="bs-why-sub">Local insight, Arabic &amp; English reach</p>
-                <p class="bs-why-desc">Based in Deira, we know how UAE customers search, scroll and decide, and we create campaigns in both Arabic and English to reach them.</p>
-                <div class="bs-why-visual bs-vis-lang" aria-hidden="true">
-                    <div class="bs-lang-box is-active">
-                        <strong>EN</strong>
-                        <span>en-ae</span>
-                    </div>
-                    <div class="bs-lang-box">
-                        <strong>عربي</strong>
-                        <span>ar-ae</span>
-                    </div>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>ARABIC &amp; ENGLISH CAMPAIGNS</span>
-                </div>
-            </article>
-
-            <!-- Card 06 -->
-            <article class="bs-why-card bs-why-c6" style="--acc:#2E63D8; --acc-rgb:46,99,216;">
-                <div class="bs-why-card-top">
-                    <span class="bs-why-pill">INDUSTRY EXPERTISE</span>
-                    <span class="bs-why-num">06</span>
-                </div>
-                <h3 class="bs-why-metric"><span class="bs-why-hl">10</span>+ Industries</h3>
-                <p class="bs-why-sub">Proven growth playbooks for UAE sectors</p>
-                <p class="bs-why-desc">From real estate and healthcare to e-commerce, education, travel, and B2B, every strategy is shaped by what already works in your sector.</p>
-                <div class="bs-why-visual bs-vis-industry" aria-hidden="true">
-                    <span>Real Estate</span>
-                    <span>Healthcare</span>
-                    <span>E-commerce</span>
-                    <span>Education</span>
-                    <span>Travel</span>
-                    <span>B2B</span>
-                </div>
-                <div class="bs-why-foot">
-                    <span class="bs-why-dot"></span>
-                    <span>SECTOR-SPECIFIC STRATEGY</span>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<style>
-    .bs-why-choose-section {
-        --bs-red: #E83924;
-        --bs-blue: #2E63D8;
-        --bs-violet: #855BFF;
-        --bs-violet-2: #7F56DA;
-        --bs-bg: #0A0B0F;
-        --bs-card: #111217;
-        --bs-line: rgba(255, 255, 255, 0.07);
-        --bs-text-dim: rgba(255, 255, 255, 0.68);
-        --bs-brand-grad: linear-gradient(100deg, #E83924 0%, #855BFF 50%, #2E63D8 100%);
-
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        background: var(--bs-bg);
-        padding: 96px 0 104px;
-        color: #ffffff;
-        font-family: var(--font-main, 'Poppins', sans-serif);
-    }
-
-    .bs-why-choose-section * {
-        font-family: var(--font-main, 'Poppins', sans-serif);
-        box-sizing: border-box;
-    }
-
-    /* ---------- Ambient background ---------- */
-    .bs-why-bg {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-    }
-
-    .bs-why-orb {
-        position: absolute;
-        width: 520px;
-        height: 520px;
-        border-radius: 50%;
-        filter: blur(120px);
-        opacity: 0.22;
-    }
-
-    .bs-why-orb--red  { background: var(--bs-red);  top: -180px; left: -160px; }
-    .bs-why-orb--blue { background: var(--bs-blue); bottom: -220px; right: -160px; opacity: 0.25; }
-
-    .bs-why-gridlines {
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        background-size: 56px 56px;
-        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
-                mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
-    }
-
-    /* ---------- Header ---------- */
-    .bs-why-choose-header {
-        max-width: 860px;
-        margin: 0 auto 56px;
-    }
-
-    .bs-why-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 16px;
-        margin-bottom: 18px;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        color: rgba(255, 255, 255, 0.82);
-        border: 1px solid var(--bs-line);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(6px);
-    }
-
-    .bs-why-eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--bs-red);
-        box-shadow: 0 0 0 4px rgba(232, 57, 36, 0.18);
-        animation: bsWhyPing 2.2s ease-out infinite;
-    }
-
-    @keyframes bsWhyPing {
-        0%   { box-shadow: 0 0 0 0 rgba(232, 57, 36, 0.55); }
-        80%, 100% { box-shadow: 0 0 0 9px rgba(232, 57, 36, 0); }
-    }
-
-    .bs-why-choose-title {
-        font-size: var(--font-size-h2, 42px);
-        line-height: var(--line-height-h2, 54px);
-        font-weight: 600;
-        color: #ffffff;
-        margin: 0;
-        letter-spacing: -0.01em;
-    }
-
-    .bs-why-choose-section .bs-why-grad-text {
-        background: var(--bs-brand-grad);
-        background-size: 200% 100%;
-        -webkit-background-clip: text;
-                background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        animation: bsWhyGradShift 6s ease-in-out infinite alternate;
-    }
-
-    @keyframes bsWhyGradShift {
-        from { background-position: 0% 50%; }
-        to   { background-position: 100% 50%; }
-    }
-
-    /* ---------- Bento grid ---------- */
-    .bs-why-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
-    }
-
-    /* ---------- Card ---------- */
-    .bs-why-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        padding: 28px 26px 22px;
-        border-radius: 20px;
-        background:
-            radial-gradient(420px circle at 100% 0%, rgba(var(--acc-rgb), 0.14), transparent 60%),
-            linear-gradient(180deg, #15161c 0%, var(--bs-card) 100%);
-        border: 1px solid var(--bs-line);
-        overflow: hidden;
-        transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    /* hover glow */
-    .bs-why-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: radial-gradient(520px circle at 30% 0%, rgba(var(--acc-rgb), 0.16), transparent 60%);
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        pointer-events: none;
-    }
-
-    /* gradient border on hover */
-    .bs-why-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        border-radius: inherit;
-        background: linear-gradient(135deg, rgba(var(--acc-rgb), 0.9), rgba(255, 255, 255, 0.06) 45%, rgba(var(--acc-rgb), 0.35));
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-                mask-composite: exclude;
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        pointer-events: none;
-    }
-
-    .bs-why-card:hover {
-        transform: translateY(-4px);
-        border-color: transparent;
-        box-shadow: 0 24px 50px -18px rgba(var(--acc-rgb), 0.45), 0 4px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .bs-why-card:hover::before,
-    .bs-why-card:hover::after { opacity: 1; }
-
-    .bs-why-card > * { position: relative; z-index: 1; }
-
-    /* Line up pill, metric, sub, desc, visual and footer across cards in a row */
-    @supports (grid-template-rows: subgrid) {
-        .bs-why-card {
-            display: grid;
-            grid-row: span 6;
-            grid-template-rows: subgrid;
-            row-gap: 0;
-        }
-        .bs-why-visual { align-self: end; }
-    }
-
-    .bs-why-card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 22px;
-    }
-
-    .bs-why-pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 6px 12px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        color: #ffffff;
-        border: 1px solid rgba(var(--acc-rgb), 0.45);
-        border-radius: 999px;
-        background: rgba(var(--acc-rgb), 0.12);
-    }
-
-    .bs-why-num {
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: rgba(255, 255, 255, 0.28);
-        transition: color 0.35s ease;
-    }
-
-    .bs-why-card:hover .bs-why-num { color: var(--acc); }
-
-    .bs-why-metric {
-        font-size: clamp(24px, 2vw, 30px);
-        font-weight: 600;
-        line-height: 1.15;
-        letter-spacing: -0.015em;
-        color: #ffffff;
-        margin: 0 0 8px;
-    }
-
-    .bs-why-hl {
-        color: var(--acc);
-        font-variant-numeric: tabular-nums;
-    }
-
-    .bs-why-sub {
-        font-size: 15px;
-        font-weight: 600;
-        color: #ffffff;
-        margin: 0 0 10px;
-        line-height: 1.45;
-    }
-
-    .bs-why-desc {
-        font-size: 18px !important;
-        font-weight: 400;
-        line-height: 28px;
-        color: var(--bs-text-dim);
-        margin: 0 0 26px;
-    }
-
-    .bs-why-visual {
-        margin-top: auto;
-        margin-bottom: 20px;
-    }
-
-    /* ---------- Card 01: Timeline ---------- */
-    .bs-timeline-track {
-        position: relative;
-        height: 4px;
-        margin: 8px 7px 14px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-    }
-
-    .bs-timeline-fill {
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 100%;
-        overflow: hidden;
-        border-radius: inherit;
-        background: linear-gradient(90deg, var(--bs-red), var(--bs-violet), var(--bs-blue));
-        box-shadow: 0 0 14px rgba(232, 57, 36, 0.45);
-    }
-
-    .bs-timeline-fill::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -30%;
-        width: 30%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-        animation: bsWhySweep 3.2s ease-in-out infinite;
-    }
-
-    @keyframes bsWhySweep { to { left: 100%; } }
-
-    .bs-timeline-node {
-        position: absolute;
-        top: 50%;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--bs-bg);
-        border: 2px solid rgba(255, 255, 255, 0.35);
-        transform: translate(-50%, -50%);
-    }
-
-    .bs-timeline-node.is-now {
-        border-color: var(--bs-blue);
-        background: var(--bs-blue);
-        animation: bsWhyNodePulse 2s ease-out infinite;
-    }
-
-    @keyframes bsWhyNodePulse {
-        0%   { box-shadow: 0 0 0 0 rgba(46, 99, 216, 0.6); }
-        100% { box-shadow: 0 0 0 10px rgba(46, 99, 216, 0); }
-    }
-
-    .bs-timeline-years {
-        display: flex;
-        justify-content: space-between;
-        font-size: 12px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.55);
-    }
-
-    /* ---------- Card 02: Team ---------- */
-    .bs-vis-team {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 4px;
-    }
-
-    .bs-team-node {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 7px;
-        flex: 1;
-    }
-
-    .bs-node-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--bs-line);
-        color: rgba(255, 255, 255, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 11px;
-        font-weight: 700;
-        transition: all 0.4s ease;
-    }
-
-    .bs-node-avatar svg { width: 18px; height: 18px; }
-
-    .bs-team-node.is-active .bs-node-avatar {
-        background: var(--bs-violet);
-        border-color: var(--bs-violet);
-        color: #ffffff;
-        box-shadow: 0 0 18px rgba(133, 91, 255, 0.7);
-        transform: translateY(-3px) scale(1.08);
-    }
-
-    .bs-team-node.is-count .bs-node-avatar {
-        background: rgba(133, 91, 255, 0.16);
-        border-color: rgba(133, 91, 255, 0.45);
-        color: #ffffff;
-    }
-
-    .bs-node-lbl {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.6);
-        white-space: nowrap;
-        transition: color 0.4s ease;
-    }
-
-    .bs-team-node.is-active .bs-node-lbl { color: #ffffff; }
-
-    /* auto-cycle highlight (CSS only, 5 nodes x 1.3s) */
-    .bs-team-node .bs-node-avatar { animation: bsWhyTeam 6.5s ease-in-out infinite both; }
-    .bs-team-node:nth-child(2) .bs-node-avatar { animation-delay: 1.3s; }
-    .bs-team-node:nth-child(3) .bs-node-avatar { animation-delay: 2.6s; }
-    .bs-team-node:nth-child(4) .bs-node-avatar { animation-delay: 3.9s; }
-    .bs-team-node:nth-child(5) .bs-node-avatar { animation-delay: 5.2s; }
-
-    @keyframes bsWhyTeam {
-        0%, 24%, 100% {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.07);
-            color: rgba(255, 255, 255, 0.45);
-            box-shadow: none;
-            transform: none;
-        }
-        4%, 18% {
-            background: #855BFF;
-            border-color: #855BFF;
-            color: #ffffff;
-            box-shadow: 0 0 18px rgba(133, 91, 255, 0.7);
-            transform: translateY(-3px) scale(1.08);
-        }
-    }
-
-    /* ---------- Card 03: Bars ---------- */
-    .bs-bars-head {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 10px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        color: rgba(255, 255, 255, 0.5);
-    }
-
-    .bs-bars-trend { color: #6ea0ff; }
-
-    .bs-bars-wrap {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        align-items: end;
-        gap: 8px;
-        height: 64px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .bs-bars-wrap span {
-        display: block;
-        height: var(--h);
-        border-radius: 5px 5px 2px 2px;
-        background: linear-gradient(180deg, #6ea0ff 0%, var(--bs-blue) 100%);
-        transform-origin: bottom center;
-    }
-
-    .bs-bars-wrap span:last-child {
-        background: linear-gradient(180deg, #ff7a63 0%, var(--bs-red) 100%);
-        box-shadow: 0 0 16px rgba(232, 57, 36, 0.55);
-    }
-
-    .bs-why-c3:hover .bs-bars-wrap span { animation: bsWhyBarBob 1.4s ease-in-out infinite; }
-    .bs-why-c3:hover .bs-bars-wrap span:nth-child(even) { animation-delay: 0.2s; }
-
-    @keyframes bsWhyBarBob {
-        0%, 100% { transform: scaleY(1); }
-        50%      { transform: scaleY(0.82); }
-    }
-
-    /* ---------- Card 04: AI Search ---------- */
-    .bs-ai-searchbox {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: rgba(0, 0, 0, 0.35);
-        border: 1px solid rgba(133, 91, 255, 0.3);
-        box-shadow: 0 0 0 4px rgba(133, 91, 255, 0.06);
-        font-size: 13.5px;
-        color: #ffffff;
-        margin-bottom: 12px;
-    }
-
-    .bs-ai-searchbox svg { color: var(--bs-violet); flex-shrink: 0; }
-
-    .bs-ai-rotator {
-        display: inline-block;
-        height: 20px;
-        line-height: 20px;
-        overflow: hidden;
-        vertical-align: middle;
-    }
-
-    .bs-ai-list {
-        display: flex;
-        flex-direction: column;
-        animation: bsWhyRotate 10s cubic-bezier(.7,0,.3,1) infinite;
-    }
-
-    .bs-ai-list span { display: block; height: 20px; white-space: nowrap; }
-
-    @keyframes bsWhyRotate {
-        0%, 20%   { transform: translateY(0); }
-        25%, 45%  { transform: translateY(-20px); }
-        50%, 70%  { transform: translateY(-40px); }
-        75%, 95%  { transform: translateY(-60px); }
-        100%      { transform: translateY(-80px); }
-    }
-
-    .bs-ai-cursor {
-        font-style: normal;
-        color: var(--bs-violet);
-        margin-left: 1px;
-        animation: bsWhyBlink 1s steps(2, start) infinite;
-    }
-
-    @keyframes bsWhyBlink { to { opacity: 0; } }
-
-    .bs-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .bs-ai-chips span {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 500;
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--bs-line);
-        border-radius: 999px;
-        transition: border-color 0.3s ease, background-color 0.3s ease;
-    }
-
-    .bs-ai-chips span { animation: bsWhyChip 2.5s ease-in-out infinite both; }
-    .bs-ai-chips span:nth-child(2) { animation-delay: 0.25s; }
-    .bs-ai-chips span:nth-child(3) { animation-delay: 0.5s; }
-
-    @keyframes bsWhyChip {
-        0%, 45%, 100% { border-color: rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.04); }
-        15%, 30%      { border-color: rgba(133, 91, 255, 0.55); background: rgba(133, 91, 255, 0.14); }
-    }
-
-    .bs-ai-chips span:nth-child(1) .bs-why-dot { background: #10a37f; box-shadow: 0 0 8px rgba(16, 163, 127, 0.8); }
-    .bs-ai-chips span:nth-child(2) .bs-why-dot { background: #2E63D8; box-shadow: 0 0 8px rgba(46, 99, 216, 0.8); }
-    .bs-ai-chips span:nth-child(3) .bs-why-dot { background: #E83924; box-shadow: 0 0 8px rgba(232, 57, 36, 0.8); }
-
-    /* ---------- Card 05: Bilingual ---------- */
-    .bs-vis-lang {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .bs-lang-box {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid var(--bs-line);
-        font-size: 16px;
-        color: rgba(255, 255, 255, 0.6);
-        transition: all 0.45s ease;
-    }
-
-    .bs-lang-box strong { font-weight: 600; }
-
-    .bs-lang-box.is-active {
-        border-color: var(--bs-red);
-        background: rgba(232, 57, 36, 0.14);
-        color: #ffffff;
-        box-shadow: 0 0 20px rgba(232, 57, 36, 0.3);
-    }
-
-    .bs-lang-box { animation: bsWhyLang 4.8s ease-in-out infinite both; }
-    .bs-lang-box:nth-child(2) { animation-delay: 2.4s; }
-
-    @keyframes bsWhyLang {
-        0%, 50%, 100% {
-            border-color: rgba(255, 255, 255, 0.07);
-            background: rgba(0, 0, 0, 0.3);
-            color: rgba(255, 255, 255, 0.6);
-            box-shadow: none;
-        }
-        8%, 42% {
-            border-color: #E83924;
-            background: rgba(232, 57, 36, 0.14);
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(232, 57, 36, 0.3);
-        }
-    }
-
-    .bs-lang-box span {
-        font-size: 11px;
-        letter-spacing: 0.06em;
-        color: rgba(255, 255, 255, 0.45);
-    }
-
-    /* ---------- Card 06: Industries ---------- */
-    .bs-vis-industry {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .bs-vis-industry span {
-        padding: 9px 6px;
-        border-radius: 10px;
-        font-size: 12px;
-        font-weight: 600;
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        animation: bsWhyInd 7.2s ease-in-out infinite both;
-    }
-
-    .bs-vis-industry span:nth-child(2) { animation-delay: 1.2s; }
-    .bs-vis-industry span:nth-child(3) { animation-delay: 2.4s; }
-    .bs-vis-industry span:nth-child(4) { animation-delay: 3.6s; }
-    .bs-vis-industry span:nth-child(5) { animation-delay: 4.8s; }
-    .bs-vis-industry span:nth-child(6) { animation-delay: 6s; }
-
-    @keyframes bsWhyInd {
-        0%, 17%, 100% {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255, 0.07);
-            color: rgba(255, 255, 255, 0.7);
-            box-shadow: none;
-        }
-        3%, 14% {
-            background: #2E63D8;
-            border-color: #2E63D8;
-            color: #ffffff;
-            box-shadow: 0 0 18px rgba(46, 99, 216, 0.55);
-        }
-    }
-
-    /* ---------- Footer line ---------- */
-    .bs-why-foot {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding-top: 16px;
-        border-top: 1px solid var(--bs-line);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.09em;
-        color: rgba(255, 255, 255, 0.62);
-    }
-
-    .bs-why-dot {
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--acc, var(--bs-violet));
-        box-shadow: 0 0 8px rgba(var(--acc-rgb, 133,91,255), 0.9);
-        flex-shrink: 0;
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 991px) {
-        .bs-why-choose-section { padding: 72px 0 80px; }
-        .bs-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .bs-why-desc { font-size: 16px !important; line-height: 26px; }
-    }
-
-    @media (max-width: 575px) {
-        .bs-why-choose-section { padding: 56px 0 64px; }
-        .bs-why-choose-header { margin-bottom: 36px; }
-        .bs-why-grid { grid-template-columns: 1fr; gap: 14px; }
-        .bs-why-card { padding: 22px 20px 18px; border-radius: 16px; }
-        .bs-vis-industry span { font-size: 11.5px; }
-        .bs-why-orb { width: 320px; height: 320px; }
-    }
-
-    /* ---------- Scroll reveal: pure CSS, only in browsers that support it ---------- */
-    @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-            .bs-why-card {
-                animation: bsWhyReveal linear both;
-                animation-timeline: view();
-                animation-range: entry 0% entry 60%;
-            }
-            .bs-bars-wrap span {
-                animation: bsWhyGrow linear both;
-                animation-timeline: view();
-                animation-range: entry 20% cover 35%;
-            }
-            .bs-why-c3:hover .bs-bars-wrap span { animation: bsWhyBarBob 1.4s ease-in-out infinite; }
-        }
-    }
-
-    @keyframes bsWhyReveal {
-        from { opacity: 0; translate: 0 28px; }
-        to   { opacity: 1; translate: 0 0; }
-    }
-
-    @keyframes bsWhyGrow {
-        from { transform: scaleY(0.1); }
-        to   { transform: scaleY(1); }
-    }
-
-    /* ---------- Reduced motion ---------- */
-    @media (prefers-reduced-motion: reduce) {
-        .bs-why-choose-section *,
-        .bs-why-choose-section *::before,
-        .bs-why-choose-section *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-
-<section class="premium-roi-section">
-    <div class="container">
-        <!-- Section Heading -->
-
-        <div class="row align-items-center">
-            <!-- Left Side: Image -->
-            <div class="col-lg-6 mb-4 mb-lg-0">
-                <h2 class="premium-roi-title">Full-Funnel Digital Marketing, Powered by BrandStory</h2>
-
-                <div class="premium-roi-img-wrap">
-                    <img src="<?= base_url('assets/images/digital-022.webp') ?>" width="1332" height="1088"
-                        alt="The True ROI of Digital Marketing" class="img-fluid premium-roi-img" loading="lazy" decoding="async" >
-                </div>
-            </div>
-            <!-- Right Side: Content -->
-            <div class="col-lg-6">
-                <div class="premium-roi-content">
-                    <!-- <p class="premium-roi-text">Investment in digital marketing is not a cost- it's a multiplier.</p>-->
-                    <p class="premium-roi-desc">We don’t run isolated channels- we connect strategy, creative, technology, and performance into one growth system. From initial discovery to lead capture
-                         and CRM attribution, we manage how your brand shows up, converts, and scales:</p>
-
-                    <ul class="premium-roi-list">
-                        <li><b>Online Reputation Management:</b> We elevate how buyers perceive your brand across search and review platforms- encouraging verified feedback and building authority.</li>
-                        <li><b>Targeted Digital Marketing:</b> Combining SEO, PPC, paid social, and intent-led content, we reach active buyers and tie every click to real ROAS.</li>
-                        <li><b>Conversion-Ready Engagement:</b> From CRO-focused landing pages and UI/UX to responsive multi-channel follow-ups, we turn traffic into booked calls, repeat orders, and long-term retention.</li>
-                    </ul>
-
-                    <p class="premium-roi-desc">At BrandStory, we align reputation, acquisition, and conversion under one roof- compounding every campaign into brand equity, pipeline, and revenue.</p>
-
-                    <div class="premium-roi-action">
-                        <a href="/contact/" class="premium-roi-btn">
-                            <span>Contact Us</span>
-                            <span class="roi-btn-arrow-circle">
-                                <svg viewBox="0 0 24 24" class="roi-btn-arrow-svg">
-                                    <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- A Little About Us Section (Dark Theme) -->
-<?php /* <section class="bs-about-section">
-    <div class="bs-about-glow" aria-hidden="true"></div>
-    <div class="container position-relative" style="z-index: 2;">
-        <!-- Top Header Row -->
-        <div class="bs-about-header">
-            <div class="bs-about-title-wrap">
-                <h2 class="bs-about-title">
-                    <span class="bs-title-line-1">About Us</span>
-                    <span class="bs-title-line-2"> BrandStory<span class="bs-accent-dot">.</span></span>
-                </h2>
-            </div>
-            <div class="bs-about-intro-wrap">
-                <p class="bs-about-desc">
-                    Most businesses don't need more marketing. They need marketing that works. That's what BrandStory has delivered for 950+ UAE brands from our Dubai office since 2012: clear plans, standout creative and digital marketing that brings explosive growth.
-                </p>
-                <a href="/about/" class="bs-about-link">
-                    <span>More About Us</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7 17L17 7M17 7H8M17 7V16"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <!-- Middle Dotted Dubai Map + Stats -->
-        <div class="bs-about-map-stage">
-            <!-- Left Stats Column -->
-            <div class="bs-about-stats-col">
-                <div class="bs-stat-block">
-                    <div class="bs-stat-number">2012</div>
-                    <div class="bs-stat-divider"></div>
-                    <div class="bs-stat-info">
-                        <div class="bs-stat-label">Dubai Born, UAE Grown</div>
-                        <p class="bs-stat-desc">Our office is at G5, Al Meheri Plaza, Al Khabaisi Area, Deira Dubai.</p>
-                    </div>
-                </div>
-
-                <div class="bs-stat-block">
-                    <div class="bs-stat-number">100<span class="bs-accent-plus">+</span></div>
-                    <div class="bs-stat-divider"></div>
-                    <div class="bs-stat-info">
-                        <div class="bs-stat-label">
-                            <span class="bs-inline-dot"></span>Specialists, One mission
-                        </div>
-                        <p class="bs-stat-desc">100+ experts across marketing, SEO, creative & tech, under one roof.</p>
-                    </div>
-                </div>
-
-                <!-- Mobile-only 3rd Row (replaces floating UAE card on mobile) -->
-                <div class="bs-stat-block bs-stat-uae-mobile">
-                    <div class="bs-stat-uae-left">
-                        <span class="bs-stat-number mb-0">UAE</span>
-                        <span class="bs-uae-flag" aria-hidden="true">
-                            <span class="bs-flag-pole">
-                                <span class="bs-flag-finial"></span>
-                            </span>
-                            <span class="bs-flag-cloth" aria-hidden="true">
-                                <?php for ($i = 0; $i < 24; $i++):
-                                    $amp = number_format(($i / 23), 3);
-                                    $stripClass = ($i < 6) ? 'bs-strip-red' : 'bs-strip-tri';
-                                ?>
-                                    <span class="bs-flag-strip <?= $stripClass ?>" style="--i:<?= $i ?>; --amp:<?= $amp ?>;"></span>
-                                <?php endfor; ?>
-                            </span>
-                        </span>
-                    </div>
-                    <div class="bs-stat-info">
-                        <div class="bs-stat-label">Based in the UAE</div>
-                        <p class="bs-stat-desc">Working across industries and markets.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dotted UAE Map Image + Overlay Pin -->
-            <div class="bs-map-visual-wrap">
-                <div class="bs-map-canvas">
-                    <img src="<?= base_url('assets/images/map-760.webp') ?>"
-                        srcset="<?= base_url('assets/images/map-760.webp') ?> 760w, <?= base_url('assets/images/map.webp') ?> 1594w"
-                        sizes="(max-width: 991px) 92vw, 721px"
-                        alt="BrandStory UAE Map" class="bs-uae-map-img" loading="lazy" decoding="async" width="1594" height="1197">
-                    <svg class="bs-dubai-map-svg bs-map-overlay-svg" id="bsDubaiDotMap" viewBox="0 0 1594 1197" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <radialGradient id="bsPinHalo" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#855BFF" stop-opacity="0.55"/>
-                                <stop offset="100%" stop-color="#855BFF" stop-opacity="0"/>
-                            </radialGradient>
-                        </defs>
-
-                        <!-- Soft purple glow behind Al Khabaisi / Deira pin -->
-                        <circle class="bs-pin-halo" cx="1210" cy="370" r="150" fill="url(#bsPinHalo)"/>
-
-                        <!-- Leader lines from stats dividers to Deira pin (1210, 370) -->
-                        <polyline id="bsLeaderLine1" points="-400,260 650,260 1194,366" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="6 6" fill="none" class="bs-leader-line"/>
-                        <polyline id="bsLeaderLine2" points="-400,680 580,680 1194,374" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="6 6" fill="none" class="bs-leader-line"/>
-
-                        <!-- Clickable Office Pin Pill (Dubai, Deira - Al Meheri Plaza) -->
-                        <a href="https://www.google.com/maps/place/BrandStory+%7C+Marketing+Agency+in+Dubai/@25.2629278,55.330417,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6d3d63755bdb:0xcb6dc8a6ec14f4a2!8m2!3d25.262923!4d55.3329919!16s%2Fg%2F11jn2396qs!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="BrandStory Office Location on Google Maps">
-                            <g transform="translate(1210, 370) scale(1.7)" style="cursor: pointer;">
-                                <circle class="bs-pin-ripple" cx="0" cy="0" r="10" fill="none" stroke="#855BFF" stroke-width="1.5"/>
-                                <circle class="bs-pin-ring" cx="0" cy="0" r="12" fill="rgba(133, 91, 255, 0.35)"/>
-                                <circle cx="0" cy="0" r="5" fill="#855BFF" stroke="#ffffff" stroke-width="1.5"/>
-                                <g transform="translate(14, -16)">
-                                    <rect x="0" y="0" width="156" height="32" rx="16" fill="#18181f" stroke="rgba(133,91,255,0.75)" stroke-width="1"/>
-                                    <text x="78" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600" letter-spacing="0.2">Al Meheri Plaza</text>
-                                </g>
-                            </g>
-                        </a>
-                    </svg>
-                </div>
-
-                <!-- Floating Dark Glass UAE Card -->
-                <div class="bs-uae-card">
-                    <div class="bs-uae-card-top">
-                        <span class="bs-uae-code">UAE</span>
-                        <span class="bs-uae-flag" aria-hidden="true">
-                            <span class="bs-flag-pole">
-                                <span class="bs-flag-finial"></span>
-                            </span>
-                            <span class="bs-flag-cloth" aria-hidden="true">
-                                <?php for ($i = 0; $i < 24; $i++):
-                                    $amp = number_format(($i / 23), 3);
-                                    $stripClass = ($i < 6) ? 'bs-strip-red' : 'bs-strip-tri';
-                                ?>
-                                    <span class="bs-flag-strip <?= $stripClass ?>" style="--i:<?= $i ?>; --amp:<?= $amp ?>;"></span>
-                                <?php endfor; ?>
-                            </span>
-                        </span>
-                    </div>
-                    <div class="bs-uae-divider"></div>
-                    <div class="bs-uae-title">Based in the UAE</div>
-                    <p class="bs-uae-sub">Working across industries and markets.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bottom Dark Certified Partners Box -->
-        <div class="bs-cert-card">
-            <div class="bs-cert-header">
-                <h3 class="bs-cert-title">Officially certified, proudly partnered</h3>
-                <p class="bs-cert-sub">Tested, certified and trusted by the biggest names in digital marketing.</p>
-            </div>
-
-            <div class="bs-cert-grid">
-                <a href="https://www.google.com/partners/agency?id=1975289574" target="_blank" rel="noopener" class="bs-partner-tile">
-                    <img src="/assets/images/hover-google.svg" alt="Google Partner" loading="lazy" decoding="async" width="150" height="67">
-                </a>
-                <div class="bs-partner-tile">
-                    <img src="/assets/images/hover-meta.svg" alt="Meta Business Partner" loading="lazy" decoding="async" width="164" height="58">
-                </div>
-                <div class="bs-partner-tile">
-                    <img src="/assets/images/hover-shopify.svg" alt="Shopify Partner" loading="lazy" decoding="async" width="155" height="67">
-                </div>
-                <a href="/contact/" class="bs-partner-tile bs-partner-tile-link">
-                    <img src="/assets/images/hover-tiktok.svg" alt="TikTok Marketing Partner" loading="lazy" decoding="async" width="156" height="64">
-                    
-                </a>
-            </div>
-        </div>
-    </div>
-</section> */ ?>
-
-
- <!-- <section class="premium-partner-banner-section">
-    <div class="container">
-        <div class="partner-banner-card">
-            <div class="partner-banner-content">
-                <h2 class="partner-banner-title">Partner with Dubai’s Leading Digital Marketing Agency</h2>
-                <p class="partner-banner-desc">BrandStory is a next-generation digital transformation agency serving businesses across Dubai, Abu Dhabi, Sharjah, and across the UAE. Our deep understanding of the local market enables us to craft data-driven campaigns aligned with regional search behavior and buying intent, driving seamless market dominance in Dubai.</p>
-            </div>
-            <div class="partner-stats-grid">
-                <div class="partner-stat-item">
-                    <div class="partner-stat-number">13+</div>
-                    <div class="partner-stat-label">Years of Experience</div>
-                </div>
-                <div class="partner-stat-item">
-                    <div class="partner-stat-number">100+</div>
-                    <div class="partner-stat-label">Marketing Experts</div>
-                </div>
-                <div class="partner-stat-item">
-                    <div class="partner-stat-number">4.5X</div>
-                    <div class="partner-stat-label">Ads ROI Generated</div>
-                </div>
-                <div class="partner-stat-item">
-                    <div class="partner-stat-number">10,000+</div>
-                    <div class="partner-stat-label">Page-1 Rankings</div>
-                </div>
-                <div class="partner-stat-item">
-                    <div class="partner-stat-number">1,000+</div>
-                    <div class="partner-stat-label">Projects Delivered</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
- -->
-
-<section class="premium-cs-section">
-    <div class="container">
-        <!-- Header row -->
-        <div class="row align-items-center mb-5">
-            <div class="col-md-7">
-                <h2 class="premium-cs-title">Case Studies: The Real Business Growth in Action</h2>
-            </div>
-            <div class="col-md-5">
-                <p class="premium-cs-subtitle">Discover how our strategic digital marketing approach has turned business
-                    challenges into measurable growth for brands in Dubai, UAE.</p>
-                <div class="mt-4">
-                    <a href="/case-study/" class="premium-cs-btn">View All Portfolio</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Redesigned Case Study list -->
-        <div class="premium-cs-list">
-            <!-- Card 1: Sand Dollar -->
-            <div class="premium-cs-row-card">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-img-wrap">
-                            <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-01-768.webp') ?>"
-                                srcset="<?= base_url('assets/images/home-case-01-768.webp') ?> 768w, <?= base_url('assets/images/home-case-01.webp') ?> 1169w"
-                                sizes="(max-width: 991px) 92vw, 600px"
-                                width="600" height="338" alt="Sand Dollar Dubai- Ecommerce" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-content">
-                            <h3 class="premium-cs-row-title">Sand Dollar Dubai- Ecommerce</h3>
-                            <div class="premium-cs-row-stats">135% More Sales | 400% More Traffic | Just 3 Months</div>
-                            <p class="premium-cs-row-desc">A thriving e-commerce brand in Downtown Dubai faced stagnant
-                                sales- BrandStory crafted a data-driven SEO, PPC, and social media strategy that
-                                transformed their digital performance completely.</p>
-                            <a href="<?= base_url('case-study/e-commerce/') ?>" class="premium-cs-row-link">
-                                <span>View Case Study</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 2: TravelEX -->
-            <div class="premium-cs-row-card">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-img-wrap">
-                            <span class="premium-cs-row-badge">Branding & Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-02-768.webp') ?>"
-                                srcset="<?= base_url('assets/images/home-case-02-768.webp') ?> 768w, <?= base_url('assets/images/home-case-02.webp') ?> 1169w"
-                                sizes="(max-width: 991px) 92vw, 600px"
-                                width="600" height="338" alt="TravelEX"
-                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-content">
-                            <h3 class="premium-cs-row-title">TravelEX</h3>
-                            <div class="premium-cs-row-stats">210% More Enquiries | Stronger Visibility | Just 3 Months
-                            </div>
-                            <p class="premium-cs-row-desc">TravelEX faced growing competition in UAE's financial
-                                services market- BrandStory crafted a data-driven PPC, SEO, and social media strategy
-                                that significantly boosted visibility and drove customer enquiries.</p>
-                            <a href="<?= base_url('case-study/travel-agency/') ?>" class="premium-cs-row-link">
-                                <span>View Case Study</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 3: Crystal Plaza -->
-            <div class="premium-cs-row-card">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-img-wrap">
-                            <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-03-768.webp') ?>"
-                                srcset="<?= base_url('assets/images/home-case-03-768.webp') ?> 768w, <?= base_url('assets/images/home-case-03.webp') ?> 1169w"
-                                sizes="(max-width: 991px) 92vw, 600px"
-                                width="600" height="338" alt="Crystal Plaza"
-                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-content">
-                            <h3 class="premium-cs-row-title">Crystal Plaza</h3>
-                            <div class="premium-cs-row-stats">5.2x ROAS | 40+ 1st Page Rankings | Bookings Soared</div>
-                            <p class="premium-cs-row-desc">Crystal Plaza, one of Sharjah's well-known hotel chains,
-                                needed to cut through the noise and drive direct bookings- BrandStory delivered paid
-                                marketing and local SEO strategy that put them ahead of the competition. (Ex. "luxury
-                                hotel in Dubai", "business stay Dubai")</p>
-                            <a href="<?= base_url('case-study/hotel/') ?>" class="premium-cs-row-link">
-                                <span>View Case Study</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 4: NIMS School -->
-            <div class="premium-cs-row-card">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-img-wrap">
-                            <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-04-768.webp') ?>"
-                                srcset="<?= base_url('assets/images/home-case-04-768.webp') ?> 768w, <?= base_url('assets/images/home-case-04.webp') ?> 1169w"
-                                sizes="(max-width: 991px) 92vw, 600px"
-                                width="600" height="338" alt="NIMS School"
-                                class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-content">
-                            <h3 class="premium-cs-row-title">NIMS School</h3>
-                            <div class="premium-cs-row-stats">Top 5 Rankings | 80% More Engagement | Enrollment Surged
-                            </div>
-                            <p class="premium-cs-row-desc">In Dubai's competitive education landscape, NIMS School
-                                needed more than visibility- they needed trust. BrandStory delivered a data-driven SEO
-                                and social media strategy to improve awareness & turn interest into enrollments.</p>
-                            <a href="<?= base_url('case-study/education-institution/') ?>" class="premium-cs-row-link">
-                                <span>View Case Study</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 5: Wipro Infrastructure Engineering -->
-            <div class="premium-cs-row-card">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-img-wrap">
-                            <span class="premium-cs-row-badge">Digital Marketing</span>
-                            <img src="<?= base_url('assets/images/home-case-05-768.webp') ?>"
-                                srcset="<?= base_url('assets/images/home-case-05-768.webp') ?> 768w, <?= base_url('assets/images/home-case-05.webp') ?> 1169w"
-                                sizes="(max-width: 991px) 92vw, 600px"
-                                width="600" height="338" alt="Wipro Infrastructure Engineering" class="premium-cs-row-img img-fluid" loading="lazy" decoding="async" >
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                        <div class="premium-cs-row-content">
-                            <h3 class="premium-cs-row-title">Wipro Infrastructure Engineering</h3>
-                            <div class="premium-cs-row-stats">Global Reach | Targeted PPC | More Brand Authority</div>
-                            <p class="premium-cs-row-desc">Operating across India, Europe, and the UAE, Wipro
-                                Infrastructure Engineering needed a digital strategy as powerful as their global
-                                operations. BrandStory created high-impact social media and PPC campaigns that improved
-                                online presence and drove qualified leads.</p>
-                            <a href="<?= base_url('case-study/wipro-infrastructure-engineering/') ?>"
-                                class="premium-cs-row-link">
-                                <span>View Case Study</span>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-
 
 <div class="strategy-scroll-outer" id="strategyScrollOuter">
     <div class="strategy-scroll-sticky">
@@ -2066,13 +905,110 @@
     </div>
 </div>
 
+<section class="premium-roi-section">
+    <div class="container">
+        <!-- Section Heading -->
 
+        <div class="row align-items-center">
+            <!-- Left Side: Image -->
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="premium-roi-title">The True ROI of Digital Marketing</h2>
+
+                <div class="premium-roi-img-wrap">
+                    <img src="<?= base_url('assets/images/digital-022.webp') ?>" width="1332" height="1088"
+                        alt="The True ROI of Digital Marketing" class="img-fluid premium-roi-img" loading="lazy" decoding="async" >
+                </div>
+            </div>
+            <!-- Right Side: Content -->
+            <div class="col-lg-6">
+                <div class="premium-roi-content">
+                    <p class="premium-roi-text">Investment in digital marketing is not a cost- it's a multiplier.</p>
+                    <p class="premium-roi-desc">Smart digital marketing doesn't just drive traffic, it helps your
+                        business climb the growth ladder. Whether you're exploring <a
+                            href="/pay-per-click-ppc-services-in-dubai/">PPC advertising</a>, <a
+                            href="/email-marketing-company-in-dubai/">Email marketing</a>, <a
+                            href="/social-media-marketing-agency-in-dubai/">social media marketing</a>, or <a
+                            href="/seo-services-company-in-dubai/">SEO services in Dubai</a>, every digital marketing
+                        initiative can deliver exceptional results when executed strategically.</p>
+
+                    <h3 class="premium-roi-list-title">With the right campaigns, your brand can:</h3>
+                    <ul class="premium-roi-list">
+                        <li>Attract high-converting leads with consistency</li>
+                        <li>Improve customer engagement and conversion rates</li>
+                        <li>Enhance your brand visibility across platforms</li>
+                        <li>Optimize ad spend for maximum ROI</li>
+                    </ul>
+
+                    <p class="premium-roi-desc">At BrandStory, we put serious focus on driving growth results that align
+                        with your business KPIs. We don't follow vanity metrics, we increase and achieve real growth
+                        results with expert precision & strategy.</p>
+
+                    <div class="premium-roi-action">
+                        <a href="/contact/" class="premium-roi-btn">
+                            <span>Contact Us</span>
+                            <span class="roi-btn-arrow-circle">
+                                <svg viewBox="0 0 24 24" class="roi-btn-arrow-svg">
+                                    <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 
+<section class="home-dummy-showcase-sec">
+    <div class="container">
+      <h2 class="text-start text-white mb-lg-5 mb-4">BrandStory Builds Legacy <br>Branding and Marketing Solutions</h2>
+    </div>
+  <div class="home-dummy-showcase-grid">
+   
+    <div class="home-dummy-card">
+      <img src="<?= base_url('assets/images/dummy-01.webp') ?>" alt="Solana Yoga Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <div class="dummy-card-badge">Logo Design</div>
+      <a href="/logo-designing-dubai/" class="dummy-card-hover">
+        <span class="dummy-hover-text">View More &rarr;</span>
+      </a>
+    </div>
+
+    
+    <div class="home-dummy-card">
+      <img src="<?= base_url('assets/images/dummy-02.webp') ?>" alt="Wissh Skincare Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <div class="dummy-card-badge">Creative Branding</div>
+      <a href="/branding-agency-in-dubai/" class="dummy-card-hover">
+        <span class="dummy-hover-text">View More &rarr;</span>
+      </a>
+    </div>
+
+    
+    <div class="home-dummy-card">
+      <img src="<?= base_url('assets/images/dummy-03.webp') ?>" alt="Maxx Apparel Creative Branding" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <div class="dummy-card-badge">Creative Branding</div>
+      <a href="/branding-agency-in-dubai/" class="dummy-card-hover">
+        <span class="dummy-hover-text">View More &rarr;</span>
+      </a>
+    </div>
+
+    
+    <div class="home-dummy-card">
+      <img src="<?= base_url('assets/images/dummy-04.webp') ?>" alt="Fitwares Logo Design" class="home-dummy-bg-img" loading="lazy" decoding="async" >
+      <div class="dummy-card-badge">Logo Design</div>
+      <a href="/logo-designing-dubai/" class="dummy-card-hover">
+        <span class="dummy-hover-text">View More &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>-->
 
 
 
 <section class="premium-industries-section">
     <div class="container">
-        <h2 class="premium-industries-title">Industries We Help <br>Scale Across Dubai, UAE</h2>
+        <h2 class="premium-industries-title">Industries We Proudly Serve and Dominate</h2>
         <div class="row g-4">
             <!-- Card 1: Education -->
             <div class="col-lg-4 col-md-6">
@@ -2340,51 +1276,6 @@
 </section>
 
 
-
-<!-- <section class="premium-organic-cta-section">
-    <div class="container">
-        <div class="organic-cta-card">
-            <div class="organic-cta-content">
-                <h2 class="organic-cta-title">If Buyers Can’t Find You Online, <br class="d-none d-md-inline">They Choose Your Competitor</h2>
-                <p class="organic-cta-desc">Every non-ranked keyword is a missed revenue opportunity flowing directly to your rivals. Our data-driven SEO strategies ensure your brand appears exactly when and where buying intent is highest, turning regional searches into measurable commercial growth.</p>
-                <div class="organic-cta-action">
-                    <a href="javascript:void(0);" class="organic-cta-btn uniq-contact-lead-btn">
-                        <span>Accelerate Your SEO Growth</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="organic-cta-arrow" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="organic-cta-wave-wrap" aria-hidden="true">
-                <svg class="organic-cta-wave" viewBox="0 0 500 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="orgWaveGrad1" x1="100%" y1="100%" x2="0%" y2="0%">
-                            <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.85" />
-                            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.5" />
-                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
-                        </linearGradient>
-                        <linearGradient id="orgWaveGrad2" x1="100%" y1="100%" x2="0%" y2="0%">
-                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75" />
-                            <stop offset="60%" stop-color="#c084fc" stop-opacity="0.45" />
-                            <stop offset="100%" stop-color="#e879f9" stop-opacity="0" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M500 240C420 220 370 180 380 140C390 100 450 120 480 160C495 180 500 200 500 240Z" fill="url(#orgWaveGrad1)" opacity="0.35" />
-                    <path d="M500 280C410 270 340 230 350 170C365 110 440 130 460 170C480 210 495 240 500 280Z" stroke="url(#orgWaveGrad1)" stroke-width="2.5" opacity="0.75" />
-                    <path d="M500 280C380 280 310 210 330 150C350 90 430 110 450 160C470 210 490 250 500 280Z" stroke="url(#orgWaveGrad2)" stroke-width="1.8" opacity="0.8" />
-                    <path d="M500 280C360 280 290 200 310 140C330 80 410 100 430 150C450 200 480 240 500 280Z" stroke="url(#orgWaveGrad1)" stroke-width="1.2" opacity="0.6" />
-                    <path d="M500 280C340 280 270 190 290 130C310 70 390 90 410 140C430 190 470 240 500 280Z" stroke="url(#orgWaveGrad2)" stroke-width="1" opacity="0.5" />
-                    <path d="M500 280C320 280 250 180 270 120C290 60 370 80 390 130C410 180 460 240 500 280Z" stroke="url(#orgWaveGrad1)" stroke-width="0.8" opacity="0.4" />
-                </svg>
-            </div>
-        </div>
-    </div>
-</section>
-
- -->
-
-
 <section class="tools-section">
     <div class="sction-header">
         <h2 class="section-title text-md-start">The Tools and Tech Powering Our Digital<br> Marketing Success</h2>
@@ -2397,50 +1288,50 @@
         <div class="tools-list-wrapper">
             <div class="tools-list">
                 <div class="tool-card" data-tool="gds">
-                    <img src="<?= base_url('assets/images/tools-tech/google-data.svg') ?>" alt="GDS"  loading="lazy" decoding="async"  width="108" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-data.svg') ?>" alt="GDS"  loading="lazy" decoding="async" />
                     <span>Google Data Studio</span>
                 </div>
                 <div class="tool-card" data-tool="ga">
-                    <img src="<?= base_url('assets/images/tools-tech/google-analytics.svg') ?>" alt="GA"  loading="lazy" decoding="async"  width="92" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-analytics.svg') ?>" alt="GA"  loading="lazy" decoding="async" />
                     <span>Google Analytics</span>
                 </div>
                 <div class="tool-card" data-tool="hubspot">
-                    <img src="<?= base_url('assets/images/tools-tech/hubspot.svg') ?>" alt="hubspot"  loading="lazy" decoding="async"  width="100" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/hubspot.svg') ?>" alt="hubspot"  loading="lazy" decoding="async" />
                     <span>HubSpot</span>
                 </div>
                 <div class="tool-card" data-tool="semrush">
-                    <img src="<?= base_url('assets/images/tools-tech/semrush.svg') ?>" alt="Semrush"  loading="lazy" decoding="async"  width="130" height="79" />
+                    <img src="<?= base_url('assets/images/tools-tech/semrush.svg') ?>" alt="Semrush"  loading="lazy" decoding="async" />
                     <span>SemRush</span>
                 </div>
                 <div class="tool-card" data-tool="surfer">
-                    <img src="<?= base_url('assets/images/tools-tech/surfer.svg') ?>" alt="surfer"  loading="lazy" decoding="async"  width="101" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/surfer.svg') ?>" alt="surfer"  loading="lazy" decoding="async" />
                     <span>Surfer SEO</span>
                 </div>
                 <div class="tool-card" data-tool="mailchimp">
-                    <img src="<?= base_url('assets/images/tools-tech/mailchimp.svg') ?>" alt="mailchimp "  loading="lazy" decoding="async"  width="95" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/mailchimp.svg') ?>" alt="mailchimp "  loading="lazy" decoding="async" />
                     <span>Mailchimp</span>
                 </div>
                 <div class="tool-card" data-tool="adroll">
-                    <img src="<?= base_url('assets/images/tools-tech/adroll.svg') ?>" alt="adroll"  loading="lazy" decoding="async"  width="111" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/adroll.svg') ?>" alt="adroll"  loading="lazy" decoding="async" />
                     <span>AdRoll</span>
                 </div>
                 <div class="tool-card" data-tool="google-ads">
-                    <img src="<?= base_url('assets/images/tools-tech/google-ads.svg') ?>" alt="google-ads"  loading="lazy" decoding="async"  width="111" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/google-ads.svg') ?>" alt="google-ads"  loading="lazy" decoding="async" />
                     <span>Google Ads</span>
                 </div>
 
                 <div class="tool-card" data-tool="meta-ads-manager">
                     <img src="<?= base_url('assets/images/tools-tech/meta-ads-manager.svg') ?>"
-                        alt="Meta Ads Manager"  loading="lazy" decoding="async"  width="151" height="100" />
+                        alt="Meta Ads Manager"  loading="lazy" decoding="async" />
                     <span>Meta Ads Manager</span>
                 </div>
                 <div class="tool-card" data-tool="google-tag-manager">
                     <img src="<?= base_url('assets/images/tools-tech/google-tag-manager.svg') ?>"
-                        alt="google-tag-manager"  loading="lazy" decoding="async"  width="100" height="100" />
+                        alt="google-tag-manager"  loading="lazy" decoding="async" />
                     <span>Google Tag Manager</span>
                 </div>
                 <div class="tool-card" data-tool="hootsuite">
-                    <img src="<?= base_url('assets/images/tools-tech/hootsuite.svg') ?>" alt="hootsuite"  loading="lazy" decoding="async"  width="100" height="100" />
+                    <img src="<?= base_url('assets/images/tools-tech/hootsuite.svg') ?>" alt="hootsuite"  loading="lazy" decoding="async" />
                     <span>Hootsuite</span>
                 </div>
 
@@ -2457,126 +1348,44 @@
     </div>
 
 </section>
-
-
-
-
-  <!--<section class="premium-why-choose-section">
-    <div class="container">
-        <h2 class="premium-why-choose-title">What Sets Us Apart as a Leading <br>Digital Marketing Company in Dubai</h2>
-        
-        <div class="premium-why-choose-grid">
-            
-            <div class="premium-why-card">
-                <h3 class="why-card-title">Expertise in Dubai’s Digital Scene</h3>
-                <p class="why-card-desc">We don't just work in Dubai- we live it. From understanding the city's competitive landscape to knowing its consumers inside out, we craft ROI-driven digital marketing strategies built specifically for Dubai's local businesses, online retailers, and industries like hospitality, real estate, healthcare, and more.</p>
-            </div>
-            
-            
-            <div class="premium-why-card">
-                <h3 class="why-card-title">Expert Team with Zen Precision</h3>
-                <p class="why-card-desc">Our top-of-the-line experts ensure relevance, precision, and ROI-driven performance at every stage. Business-specific digital marketing strategies based on the target audience, business objectives, and long-term brand growth.</p>
-            </div>
-            
-         
-            <div class="premium-why-card">
-                <h3 class="why-card-title">Performance Backed by Proven Results</h3>
-                <p class="why-card-desc">Successfully executed 200+ digital marketing (SEO, PPC, Email Marketing, Performance Marketing) campaigns across various industries. From boosting lead generation to doubling ROI, each strategy is focused on driving client success.</p>
-            </div>
-            
-         
-            <div class="premium-why-card">
-                <h3 class="why-card-title">Data-Driven Decision Making</h3>
-                <p class="why-card-desc">Actionable decisions based on real performance data and results, not assumptions. Every insight fuels improvement, ensuring campaigns stay aligned with evolving market trends and real business needs.</p>
-            </div>
-            
-         
-            <div class="premium-why-card">
-                <h3 class="why-card-title">End-to-End Support</h3>
-                <p class="why-card-desc">From strategy mankind to campaign planning and execution, we keep you informed at every stage. Dedicated support and feedback ensure your digital marketing campaigns run smoothly and deliver optimal results.</p>
-            </div>
-            
-       
-            <div class="premium-why-card">
-                <h3 class="why-card-title">In-depth and Transparent Reporting</h3>
-                <p class="why-card-desc">In-depth and transparent reports to give you full visibility into campaign effectiveness and ROI. Data-driven recommendations turn those insights into strategic and precise actions that drive consistent growth.</p>
-            </div>
-        </div>
-        
-      
-        <div class="premium-why-bottom-banner">
-            <img class="img-fluid" src="<?= base_url('assets/images/bg-4r.webp') ?>" alt="Our Office Workspace" loading="lazy" decoding="async"  width="1512" height="760">
-        </div>
-    </div>
-</section>-->
-
-
-
-<section class="premium-badges-section">
-    <div class="container">
-        <div class="premium-badges-grid">
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/clutch-01.webp') ?>" alt="Clutch Rating Badge" loading="lazy" decoding="async"  width="306" height="326">
-            </div>
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/truestpilot-01.webp') ?>" alt="Trustpilot Rating Badge" loading="lazy" decoding="async"  width="386" height="180">
-            </div>
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/sortlist-01.webp') ?>" alt="Sortlist Rating Badge" class="sortlist-badge-img" loading="lazy" decoding="async" width="516" height="160">
-            </div>
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/goodfirms-01.webp') ?>" alt="GoodFirms Rating Badge" loading="lazy" decoding="async"  width="314" height="270">
-            </div>
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/digitalmarketing-01.webp') ?>" alt="Digital Marketing Agencies Rating Badge" loading="lazy" decoding="async"  width="252" height="306">
-            </div>
-            <div class="premium-badge-cell">
-                <img src="<?= base_url('assets/images/marketing-agencies-01.webp.webp') ?>" alt="Marketing Agencies Rating Badge" loading="lazy" decoding="async"  width="374" height="220">
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<?php /*
 <section class="platform-partnerships-section">
     <div class="container">
         <!-- Section Header -->
         <div class="platform-partnerships-header">
-            <h2 class="platform-partnerships-title">Dominate Every Digital Touchpoint with BrandStory</h2>
-            <p class="platform-partnerships-desc">Modern audience engagement requires a unified strategy. Your customers are already searching on Google, scrolling through Meta, and making business decisions on LinkedIn. From search to social to emails, we make your brand impossible to miss and turn attention into enquiries.</p>
+            <h2 class="platform-partnerships-title">We Turn Google, Meta & TikTok Ads Into Your Sales Pipeline</h2>
+            <p class="platform-partnerships-desc">Marketing has evolved, and your customers are already searching on Google, scrolling through Meta, and making business decisions on LinkedIn. As a full-service marketing agency in Dubai, BrandStory brings you access to the world's most powerful digital channels.</p>
         </div>
 
         <!-- Two Column Interactive Tabs -->
         <div class="platform-partnerships-row">
             <!-- Left: Platform Tabs List -->
             <div class="platform-tabs-col">
-                <div class="platform-tabs-list">
+                <div class="platform-tabs-list" role="tablist">
                     <!-- Tab 01: Google Marketing -->
-                    <div class="platform-tab-item active" data-tab="platform-tab-1">
+                    <div class="platform-tab-item active" data-tab="platform-tab-1" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">01</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">Google Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/google.svg') ?>" alt="Google" class="platform-tab-icon" loading="lazy" width="800" height="800">
+                            <img src="<?= base_url('assets/images/icons/google.svg') ?>" alt="Google" class="platform-tab-icon" loading="lazy">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
                         <h3 class="platform-detail-heading">Google Marketing</h3>
-                        <p class="platform-detail-text">BrandStory is a Google Partner agency running campaigns across Organic SEO, Google Search Ads, Display, YouTube, Shopping and Performance Max. We study your brand and your target audience, then optimise every campaign to get more leads, sales, and maximum ROI.</p>
+                        <p class="platform-detail-text">BranStory is a Google Partner agency running campaigns across Organic SEO, Google Search Ads, Display, YouTube, Shopping and Performance Max. We study your brand and your target audience, then optimize every campaign to get more leads, sales, and maximum ROI.</p>
                     </div>
 
                     <!-- Tab 02: Facebook Marketing -->
-                    <div class="platform-tab-item" data-tab="platform-tab-2">
+                    <div class="platform-tab-item" data-tab="platform-tab-2" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">02</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">Facebook Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/facebook.svg') ?>" alt="Facebook" class="platform-tab-icon" loading="lazy" width="65" height="65">
+                            <img src="<?= base_url('assets/images/icons/facebook.svg') ?>" alt="Facebook" class="platform-tab-icon" loading="lazy">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -2585,30 +1394,30 @@
                     </div>
 
                     <!-- Tab 03: Instagram Marketing -->
-                    <div class="platform-tab-item" data-tab="platform-tab-3">
+                    <div class="platform-tab-item" data-tab="platform-tab-3" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">03</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">Instagram Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/instagram.svg') ?>" alt="Instagram" class="platform-tab-icon" loading="lazy" width="65" height="65">
+                            <img src="<?= base_url('assets/images/icons/instagram.svg') ?>" alt="Instagram" class="platform-tab-icon" loading="lazy">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
                         <h3 class="platform-detail-heading">Instagram Marketing</h3>
-                        <p class="platform-detail-text">We create high-performance Instagram ad campaigns designed to stop the scroll, capture attention and drive real sales. From engaging Reels to high-converting Carousel and Story ads, we maximise your brand visibility and ROI across Dubai and the UAE.</p>
+                        <p class="platform-detail-text">We create high-performance Instagram ad campaigns designed to stop the scroll, capture attention and drive real sales. From engaging Reels to high-converting Carousel and Story ads, we maximize your brand visibility and ROI across Dubai and the UAE.</p>
                     </div>
 
                     <!-- Tab 04: LinkedIn Marketing -->
-                    <div class="platform-tab-item" data-tab="platform-tab-4">
+                    <div class="platform-tab-item" data-tab="platform-tab-4" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">04</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">LinkedIn Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <img src="<?= base_url('assets/images/icons/linkdin.svg') ?>" alt="LinkedIn" class="platform-tab-icon" loading="lazy" width="77" height="65">
+                            <img src="<?= base_url('assets/images/icons/linkdin.svg') ?>" alt="LinkedIn" class="platform-tab-icon" loading="lazy">
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
@@ -2617,51 +1426,51 @@
                     </div>
 
                     <!-- Tab 05: TikTok Marketing -->
-                    <div class="platform-tab-item" data-tab="platform-tab-5">
+                    <div class="platform-tab-item" data-tab="platform-tab-5" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">05</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">TikTok Marketing</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <svg width="28" height="28" viewBox="0 0 200 227" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TikTok">
-                                <title>TikTok</title>
-                                <g clip-path="url(#clip0_779_27425)">
-                                    <path d="M148.22 81.7358C162.812 92.1817 180.688 98.3279 199.995 98.3279V61.1234C196.341 61.1248 192.697 60.7428 189.122 59.9837V89.269C169.816 89.269 151.942 83.1236 137.347 72.6785V148.603C137.347 186.585 106.6 217.372 68.675 217.372C54.5242 217.372 41.3711 213.088 30.4453 205.74C42.9156 218.51 60.3062 226.43 79.5453 226.43C117.473 226.43 148.221 195.643 148.221 157.659V81.7358H148.22ZM161.634 44.2009C154.176 36.0422 149.279 25.4985 148.22 13.8416V9.05664H137.916C140.509 23.8719 149.357 36.5291 161.634 44.2009ZM54.4328 176.595C50.2659 171.125 48.0136 164.432 48.0242 157.551C48.0242 140.18 62.0875 126.095 79.4383 126.095C82.6713 126.093 85.8853 126.59 88.9672 127.569V89.5321C85.3656 89.0381 81.7312 88.8276 78.0984 88.9051V118.511C75.015 117.532 71.7994 117.035 68.5648 117.037C51.2148 117.037 37.1523 131.121 37.1523 148.494C37.1523 160.779 44.1812 171.414 54.4328 176.595Z" fill="#FF004F"/>
-                                    <path d="M137.348 72.6777C151.945 83.1228 169.817 89.2683 189.123 89.2683V59.9829C178.347 57.684 168.807 52.045 161.634 44.2009C149.357 36.5283 140.511 23.8711 137.917 9.05664H110.852V157.658C110.791 174.982 96.7516 189.009 79.4383 189.009C69.2367 189.009 60.1727 184.139 54.4328 176.594C44.1828 171.414 37.1531 160.778 37.1531 148.495C37.1531 131.123 51.2156 117.038 68.5656 117.038C71.8898 117.038 75.0938 117.556 78.0992 118.511V88.9058C40.8398 89.6769 10.875 120.164 10.875 157.659C10.875 176.376 18.3367 193.344 30.4477 205.742C41.3734 213.088 54.5258 217.374 68.6773 217.374C106.603 217.374 137.349 186.584 137.349 148.603L137.348 72.6777Z" fill="black"/>
-                                    <path d="M189.121 59.9828V52.066C179.403 52.0801 169.877 49.3548 161.632 44.2016C168.93 52.203 178.541 57.7209 189.121 59.9844M137.914 9.05652C137.667 7.64095 137.477 6.21595 137.345 4.785V0H99.975V148.603C99.9156 165.925 85.8766 179.952 68.5625 179.952C63.6541 179.96 58.8128 178.81 54.4297 176.597C60.1695 184.14 69.2336 189.009 79.4352 189.009C96.7477 189.009 110.788 174.983 110.849 157.659V9.0573L137.914 9.05652ZM78.0984 88.9057V80.4762C74.9757 80.049 71.8275 79.8351 68.6758 79.8359C30.7461 79.8359 0 110.625 0 148.603C0 172.414 12.0836 193.398 30.4461 205.741C18.3352 193.344 10.8734 176.375 10.8734 157.659C10.8734 120.164 40.8375 89.6767 78.0984 88.9057Z" fill="#00F2EA"/>
-                                </g>
-                                <defs>
-                                    <clipPath id="clip0_779_27425">
-                                        <rect width="200" height="227" fill="white"/>
-                                    </clipPath>
-                                </defs>
+                           <svg width="28" height="28" viewBox="0 0 200 227" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_779_27425)">
+                            <path d="M148.22 81.7358C162.812 92.1817 180.688 98.3279 199.995 98.3279V61.1234C196.341 61.1248 192.697 60.7428 189.122 59.9837V89.269C169.816 89.269 151.942 83.1236 137.347 72.6785V148.603C137.347 186.585 106.6 217.372 68.675 217.372C54.5242 217.372 41.3711 213.088 30.4453 205.74C42.9156 218.51 60.3062 226.43 79.5453 226.43C117.473 226.43 148.221 195.643 148.221 157.659V81.7358H148.22ZM161.634 44.2009C154.176 36.0422 149.279 25.4985 148.22 13.8416V9.05664H137.916C140.509 23.8719 149.357 36.5291 161.634 44.2009ZM54.4328 176.595C50.2659 171.125 48.0136 164.432 48.0242 157.551C48.0242 140.18 62.0875 126.095 79.4383 126.095C82.6713 126.093 85.8853 126.59 88.9672 127.569V89.5321C85.3656 89.0381 81.7312 88.8276 78.0984 88.9051V118.511C75.015 117.532 71.7994 117.035 68.5648 117.037C51.2148 117.037 37.1523 131.121 37.1523 148.494C37.1523 160.779 44.1812 171.414 54.4328 176.595Z" fill="#FF004F"/>
+                            <path d="M137.348 72.6777C151.945 83.1228 169.817 89.2683 189.123 89.2683V59.9829C178.347 57.684 168.807 52.045 161.634 44.2009C149.357 36.5283 140.511 23.8711 137.917 9.05664H110.852V157.658C110.791 174.982 96.7516 189.009 79.4383 189.009C69.2367 189.009 60.1727 184.139 54.4328 176.594C44.1828 171.414 37.1531 160.778 37.1531 148.495C37.1531 131.123 51.2156 117.038 68.5656 117.038C71.8898 117.038 75.0938 117.556 78.0992 118.511V88.9058C40.8398 89.6769 10.875 120.164 10.875 157.659C10.875 176.376 18.3367 193.344 30.4477 205.742C41.3734 213.088 54.5258 217.374 68.6773 217.374C106.603 217.374 137.349 186.584 137.349 148.603L137.348 72.6777Z" fill="black"/>
+                            <path d="M189.121 59.9828V52.066C179.403 52.0801 169.877 49.3548 161.632 44.2016C168.93 52.203 178.541 57.7209 189.121 59.9844M137.914 9.05652C137.667 7.64095 137.477 6.21595 137.345 4.785V0H99.975V148.603C99.9156 165.925 85.8766 179.952 68.5625 179.952C63.6541 179.96 58.8128 178.81 54.4297 176.597C60.1695 184.14 69.2336 189.009 79.4352 189.009C96.7477 189.009 110.788 174.983 110.849 157.659V9.0573L137.914 9.05652ZM78.0984 88.9057V80.4762C74.9757 80.049 71.8275 79.8351 68.6758 79.8359C30.7461 79.8359 0 110.625 0 148.603C0 172.414 12.0836 193.398 30.4461 205.741C18.3352 193.344 10.8734 176.375 10.8734 157.659C10.8734 120.164 40.8375 89.6767 78.0984 88.9057Z" fill="#00F2EA"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_779_27425">
+                            <rect width="200" height="227" fill="white"/>
+                            </clipPath>
+                            </defs>
                             </svg>
+
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
                         <h3 class="platform-detail-heading">TikTok Marketing</h3>
-                        <p class="platform-detail-text">TikTok is where Dubai's young, fast-moving audience spends hours every day, and BrandStory puts your brand right in that feed. We create short, creative video ads that feel native to the platform, stop the scroll and push people to act. We then optimise every campaign to bring more views, leads and sales.</p>
+                        <p class="platform-detail-text">TikTok is where Dubai's young, fast-moving audience spends hours every day, and BrandStory puts your brand right in that feed. We create short, creative video ads that feel native to the platform, stop the scroll and push people to act. We then optimize every campaign to bring more views, leads and sales.</p>
                     </div>
 
-                    <!-- Tab 06: Amazon and Noon Ads 
-                    <div class="platform-tab-item" data-tab="platform-tab-6">
+                    <!-- Tab 06: Amazon and Noon Ads -->
+                    <div class="platform-tab-item" data-tab="platform-tab-6" role="tab" tabindex="0">
                         <div class="platform-tab-left">
                             <span class="platform-tab-num">06</span>
                             <span class="platform-tab-line"></span>
                             <span class="platform-tab-title">Amazon and Noon Ads</span>
                         </div>
                         <div class="platform-tab-icons">
-                            <svg width="28" height="28" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amazon and Noon Ads">
-                                <title>Amazon and Noon Ads</title>
-                                <path d="M175.003 49.9994H58.7526L49.5026 22.3327C48.9436 20.6775 47.8785 19.2399 46.4578 18.2231C45.0372 17.2062 43.333 16.6615 41.5859 16.666H16.5859V33.3327H35.5859L65.0859 121.916C66.1898 125.242 68.3139 128.135 71.1564 130.185C73.9988 132.234 77.415 133.336 80.9193 133.333H144.169C147.56 133.327 150.869 132.287 153.654 130.351C156.438 128.415 158.566 125.676 159.753 122.499L182.753 61.2494C183.669 58.666 183.336 55.8327 181.836 53.5827C181.07 52.4788 180.049 51.5765 178.859 50.9525C177.669 50.3286 176.346 50.0016 175.003 49.9994ZM144.253 116.666H81.0026L64.3359 66.666H163.003L144.253 116.666ZM83.3359 149.999C78.9157 149.999 74.6764 151.755 71.5508 154.881C68.4252 158.007 66.6693 162.246 66.6693 166.666C66.6693 171.086 68.4252 175.326 71.5508 178.451C74.6764 181.577 78.9157 183.333 83.3359 183.333C87.7562 183.333 91.9954 181.577 95.1211 178.451C98.2467 175.326 100.003 171.086 100.003 166.666C100.003 162.246 98.2467 158.007 95.1211 154.881C91.9954 151.755 87.7562 149.999 83.3359 149.999ZM141.669 149.999C137.249 149.999 133.01 151.755 129.884 154.881C126.759 158.007 125.003 162.246 125.003 166.666C125.003 171.086 126.759 175.326 129.884 178.451C133.01 181.577 137.249 183.333 141.669 183.333C146.09 183.333 150.329 181.577 153.454 178.451C156.58 175.326 158.336 171.086 158.336 166.666C158.336 162.246 156.58 158.007 153.454 154.881C150.329 151.755 146.09 149.999 141.669 149.999Z" fill="#D69A5F"/>
+                            <svg width="28" height="28" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M175.003 49.9994H58.7526L49.5026 22.3327C48.9436 20.6775 47.8785 19.2399 46.4578 18.2231C45.0372 17.2062 43.333 16.6615 41.5859 16.666H16.5859V33.3327H35.5859L65.0859 121.916C66.1898 125.242 68.3139 128.135 71.1564 130.185C73.9988 132.234 77.415 133.336 80.9193 133.333H144.169C147.56 133.327 150.869 132.287 153.654 130.351C156.438 128.415 158.566 125.676 159.753 122.499L182.753 61.2494C183.669 58.666 183.336 55.8327 181.836 53.5827C181.07 52.4788 180.049 51.5765 178.859 50.9525C177.669 50.3286 176.346 50.0016 175.003 49.9994ZM144.253 116.666H81.0026L64.3359 66.666H163.003L144.253 116.666ZM83.3359 149.999C78.9157 149.999 74.6764 151.755 71.5508 154.881C68.4252 158.007 66.6693 162.246 66.6693 166.666C66.6693 171.086 68.4252 175.326 71.5508 178.451C74.6764 181.577 78.9157 183.333 83.3359 183.333C87.7562 183.333 91.9954 181.577 95.1211 178.451C98.2467 175.326 100.003 171.086 100.003 166.666C100.003 162.246 98.2467 158.007 95.1211 154.881C91.9954 151.755 87.7562 149.999 83.3359 149.999ZM141.669 149.999C137.249 149.999 133.01 151.755 129.884 154.881C126.759 158.007 125.003 162.246 125.003 166.666C125.003 171.086 126.759 175.326 129.884 178.451C133.01 181.577 137.249 183.333 141.669 183.333C146.09 183.333 150.329 181.577 153.454 178.451C156.58 175.326 158.336 171.086 158.336 166.666C158.336 162.246 156.58 158.007 153.454 154.881C150.329 151.755 146.09 149.999 141.669 149.999Z" fill="#D69A5F"/>
                             </svg>
+
                         </div>
                     </div>
                     <div class="platform-tab-mobile-pane">
                         <h3 class="platform-detail-heading">Amazon and Noon Ads</h3>
-                        <p class="platform-detail-text">Online shoppers in the UAE start their search on Amazon and Noon, and BrandStory makes sure your products show up first. We optimise bids, keywords and product pages. We run Sponsored Products, Sponsored Brands and Display campaigns that put your listings in front of buyers who are ready to purchase.</p>
-                    </div>-->
+                        <p class="platform-detail-text">Online shoppers in the UAE start their search on Amazon and Noon, and BrandStory makes sure your products show up first- optimise bids, keywords and product pages. We run Sponsored Products, Sponsored Brands and Display campaigns that put your listings in front of buyers who are ready to purchase.</p>
+                    </div>
                 </div>
             </div>
 
@@ -2671,19 +1480,19 @@
                     <!-- Detail Pane 01: Google Marketing -->
                     <div class="platform-detail-pane active" id="platform-tab-1">
                         <h3 class="platform-detail-heading">Google Marketing</h3>
-                        <p class="platform-detail-text">BrandStory is a Google Partner agency running campaigns across Organic SEO, Google Search Ads, Display, YouTube, Shopping and Performance Max. We study your brand and your target audience, then optimise every campaign to get more leads, sales, and maximum ROI.</p>
+                        <p class="platform-detail-text">BranStory is a Google Partner agency running campaigns across Google Search Ads, Display, YouTube, Shopping and Performance Max. We study your brand and your target audience, then optimize every campaign to get more leads, sales, and maximum ROI.</p>
                     </div>
 
                     <!-- Detail Pane 02: Facebook Marketing -->
                     <div class="platform-detail-pane" id="platform-tab-2">
                         <h3 class="platform-detail-heading">Facebook Marketing</h3>
-                        <p class="platform-detail-text">We are a Meta Business Partner agency creating high-performance ad campaigns across Facebook & Instagram. We build creative ad campaigns that stop the scroll, win the click and drive real sales. We are the creative digital advertising agency in Dubai working for your brand visibility.</p>
+                        <p class="platform-detail-text">We are a Meta Business Partner agency creating high-performance ad campaigns across Facebook. We build creative ad campaigns that stop the scroll, win the click and drive real sales. We are the creative digital advertising agency in Dubai working for your brand visibility.</p>
                     </div>
 
                     <!-- Detail Pane 03: Instagram Marketing -->
                     <div class="platform-detail-pane" id="platform-tab-3">
                         <h3 class="platform-detail-heading">Instagram Marketing</h3>
-                        <p class="platform-detail-text">We create high-performance Instagram ad campaigns designed to stop the scroll, capture attention and drive real sales. From engaging Reels to high-converting Carousel and Story ads, we maximise your brand visibility and ROI across Dubai and the UAE.</p>
+                        <p class="platform-detail-text">We create high-performance Instagram ad campaigns designed to stop the scroll, capture attention and drive real sales. From engaging Reels to high-converting Carousel and Story ads, we maximize your brand visibility and ROI across Dubai and the UAE.</p>
                     </div>
 
                     <!-- Detail Pane 04: LinkedIn Marketing -->
@@ -2695,31 +1504,29 @@
                     <!-- Detail Pane 05: TikTok Marketing -->
                     <div class="platform-detail-pane" id="platform-tab-5">
                         <h3 class="platform-detail-heading">TikTok Marketing</h3>
-                        <p class="platform-detail-text">TikTok is where Dubai's young, fast-moving audience spends hours every day, and BrandStory puts your brand right in that feed. We create short, creative video ads that feel native to the platform, stop the scroll and push people to act. We then optimise every campaign to bring more views, leads and sales.</p>
+                        <p class="platform-detail-text">TikTok is where Dubai's young, fast-moving audience spends hours every day, and BrandStory puts your brand right in that feed. We create short, creative video ads that feel native to the platform, stop the scroll and push people to act. We then optimize every campaign to bring more views, leads and sales.</p>
                     </div>
 
-                    <!-- Detail Pane 06: Amazon and Noon Ads
+                    <!-- Detail Pane 06: Amazon and Noon Ads -->
                     <div class="platform-detail-pane" id="platform-tab-6">
                         <h3 class="platform-detail-heading">Amazon and Noon Ads</h3>
-                        <p class="platform-detail-text">Online shoppers in the UAE start their search on Amazon and Noon, and BrandStory makes sure your products show up first. We optimise bids, keywords and product pages. We run Sponsored Products, Sponsored Brands and Display campaigns that put your listings in front of buyers who are ready to purchase.</p>
-                    </div>-->
+                        <p class="platform-detail-text">Online shoppers in the UAE start their search on Amazon and Noon, and BrandStory makes sure your products show up first- optimise bids, keywords and product pages. We run Sponsored Products, Sponsored Brands and Display campaigns that put your listings in front of buyers who are ready to purchase.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Initiate Partnership Button -->
+        <!-- Initiate Partnership Button (Matching Screenshot) -->
         <div class="platform-cta-wrap">
             <a href="javascript:void(0);" class="platform-cta-btn uniq-contact-lead-btn">
-                <span>Explore Partnership!</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <span>Initiate Partnership!</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
             </a>
         </div>
     </div>
 </section>
-
-
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -2753,56 +1560,141 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-*/ ?>
-<!-- <section class="premium-adspend-banner-section">
+
+
+
+  <section class="premium-why-choose-section">
     <div class="container">
-        <div class="adspend-banner-card">
-            <div class="adspend-banner-overlay"></div>
-            <div class="adspend-banner-content">
-                <h2 class="adspend-banner-title">
-                    <span class="adspend-title-light">UAE Online Consumer Spending is Projected to Cross</span>
-                    <span class="adspend-title-main">AED 42 Billion by 2027!- Are You Ready to Claim Your Revenue?</span>
-                </h2>
-                <p class="adspend-banner-desc">Partner with Dubai’s leading digital growth agency to dominate online visibility, capture high-intent buyers, and turn that demand into revenue.</p>
-                <div class="adspend-banner-action">
-                    <a href="javascript:void(0);" class="adspend-banner-btn uniq-contact-lead-btn">
-                        <span>Schedule a Free Call!</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="adspend-btn-arrow" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </a>
-                </div>
+        <h2 class="premium-why-choose-title">What Sets Us Apart as a Leading <br>Digital Marketing Company in Dubai</h2>
+        
+        <div class="premium-why-choose-grid">
+            <!-- Card 1 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">Expertise in Dubai’s Digital Scene</h3>
+                <p class="why-card-desc">We don't just work in Dubai- we live it. From understanding the city's competitive landscape to knowing its consumers inside out, we craft ROI-driven digital marketing strategies built specifically for Dubai's local businesses, online retailers, and industries like hospitality, real estate, healthcare, and more.</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">Expert Team with Zen Precision</h3>
+                <p class="why-card-desc">Our top-of-the-line experts ensure relevance, precision, and ROI-driven performance at every stage. Business-specific digital marketing strategies based on the target audience, business objectives, and long-term brand growth.</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">Performance Backed by Proven Results</h3>
+                <p class="why-card-desc">Successfully executed 200+ digital marketing (SEO, PPC, Email Marketing, Performance Marketing) campaigns across various industries. From boosting lead generation to doubling ROI, each strategy is focused on driving client success.</p>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">Data-Driven Decision Making</h3>
+                <p class="why-card-desc">Actionable decisions based on real performance data and results, not assumptions. Every insight fuels improvement, ensuring campaigns stay aligned with evolving market trends and real business needs.</p>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">End-to-End Support</h3>
+                <p class="why-card-desc">From strategy mankind to campaign planning and execution, we keep you informed at every stage. Dedicated support and feedback ensure your digital marketing campaigns run smoothly and deliver optimal results.</p>
+            </div>
+            
+            <!-- Card 6 -->
+            <div class="premium-why-card">
+                <h3 class="why-card-title">In-depth and Transparent Reporting</h3>
+                <p class="why-card-desc">In-depth and transparent reports to give you full visibility into campaign effectiveness and ROI. Data-driven recommendations turn those insights into strategic and precise actions that drive consistent growth.</p>
             </div>
         </div>
+        
+        <!-- Large Office Image Banner -->
+        <div class="premium-why-bottom-banner">
+            <img class="img-fluid" src="<?= base_url('assets/images/bg-4r.webp') ?>" alt="Our Office Workspace" loading="lazy" decoding="async" >
+        </div>
     </div>
-</section> -->
-<section class="premium-adspend-banner-section">
+</section>
+
+<section class="premium-badges-section">
     <div class="container">
-        <div class="adspend-banner-card">
-            <div class="adspend-banner-overlay"></div>
-            <div class="adspend-banner-content">
-                <h2 class="adspend-banner-title">
-                    <span class="adspend-title-main">Get Your Free Digital Marketing Audit</span>
-                </h2>
-                <p class="adspend-banner-desc">Tell us about your business. Within 2 working days you get a short audit of your website, ads and rankings, with the three changes that will bring the most leads.</p>
-                <div class="adspend-banner-action">
-                    <a href="javascript:void(0);" class="adspend-banner-btn adspend-banner-btn--primary uniq-contact-lead-btn">
-                        <span>Request My Free Audit</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="adspend-btn-arrow" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </a>
-                    <a href="https://wa.me/971522831655" target="_blank" rel="noopener noreferrer" class="adspend-banner-btn adspend-banner-btn--whatsapp">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.84 11.84 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.91 1.23 3.11.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
-                        </svg>
-                        <span>WhatsApp Now</span>
-                    </a>
-                </div>
+        <div class="premium-badges-grid">
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/clutch-01.webp') ?>" alt="Clutch Rating Badge" loading="lazy" decoding="async" >
+            </div>
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/truestpilot-01.webp') ?>" alt="Trustpilot Rating Badge" loading="lazy" decoding="async" >
+            </div>
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/sortlist-01.webp') ?>" alt="Sortlist Rating Badge" class="sortlist-badge-img" loading="lazy" decoding="async">
+            </div>
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/goodfirms-01.webp') ?>" alt="GoodFirms Rating Badge" loading="lazy" decoding="async" >
+            </div>
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/digitalmarketing-01.webp') ?>" alt="Digital Marketing Agencies Rating Badge" loading="lazy" decoding="async" >
+            </div>
+            <div class="premium-badge-cell">
+                <img src="<?= base_url('assets/images/marketing-agencies-01.webp.webp') ?>" alt="Marketing Agencies Rating Badge" loading="lazy" decoding="async" >
             </div>
         </div>
     </div>
 </section>
+
+<section class="premium-showcase-section">
+    <div class="premium-showcase-container container">
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="premium-showcase-title">360° Marketing Agency in Dubai, UAE</h2>
+                <p class="premium-showcase-subtitle">At BrandStory, we transform businesses into unforgettable brands. Through strategy-led creativity, powerful storytelling, and iconic visual identities, we build brands that lead, convert, and thrive in Dubai's competitive digital ecosystem.</p>
+                <div class="premium-showcase-action">
+                    <a href="/contact/" class="premium-showcase-btn">
+                        <span>Get In Touch</span>
+                        <span class="showcase-btn-arrow-circle">
+                            <svg viewBox="0 0 24 24" class="showcase-btn-arrow-svg">
+                                <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="premium-marquee-wrap">
+        <div class="premium-marquee-inner">
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+            <span>BRANDSTORY <span class="purple-text">UAE</span> <span class="bullet-dot">•</span></span>
+        </div>
+    </div>
+</section>
+
+<section class="premium-stats-section">
+    <div class="container">
+        <div class="premium-stats-row">
+            <div class="premium-stat-card">
+                <div class="premium-stat-num"><b>1000+</b></div>
+                <div class="premium-stat-label">Campaigns Executed</div>
+            </div>
+            <div class="premium-stat-card">
+                <div class="premium-stat-num"><b>900+</b></div>
+                <div class="premium-stat-label">Satisfied Clients</div>
+            </div>
+            <div class="premium-stat-card">
+                <div class="premium-stat-num"><b>12+</b></div>
+                <div class="premium-stat-label">Years of Expertise</div>
+            </div>
+            <div class="premium-stat-card">
+                <div class="premium-stat-num"><b>100+</b></div>
+                <div class="premium-stat-label">Expert Professionals</div>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 
 
@@ -2816,43 +1708,43 @@ document.addEventListener('DOMContentLoaded', function() {
                     <!-- Column 1: Upwards (di-01 to di-04) -->
                     <div class="scroll-column column-up">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async" >
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-01.webp') ?>" alt="Showcase 1" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-02.webp') ?>" alt="Showcase 2" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-03.webp') ?>" alt="Showcase 3" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-04.webp') ?>" alt="Showcase 4" loading="lazy" decoding="async" >
                         </div>
                     </div>
                     <!-- Column 2: Downwards (di-05 to di-08) -->
                     <div class="scroll-column column-down">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async" >
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-05.webp') ?>" alt="Showcase 5" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-06.webp') ?>" alt="Showcase 6" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-07.webp') ?>" alt="Showcase 7" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-08.webp') ?>" alt="Showcase 8" loading="lazy" decoding="async" >
                         </div>
                     </div>
                     <!-- Column 3: Upwards (di-09 to di-12) -->
                     <div class="scroll-column column-up">
                         <div class="scroll-track">
-                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async" >
                             <!-- Loop repeats for seamless transition -->
-                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async"  width="646" height="660">
-                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async"  width="646" height="660">
+                            <img src="<?= base_url('assets/images/di-09.webp') ?>" alt="Showcase 9" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-10.webp') ?>" alt="Showcase 10" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-11.webp') ?>" alt="Showcase 11" loading="lazy" decoding="async" >
+                            <img src="<?= base_url('assets/images/di-12.webp') ?>" alt="Showcase 12" loading="lazy" decoding="async" >
                         </div>
                     </div>
                 </div>
@@ -2910,15 +1802,14 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
-
-
-
-<!--<section class="agency-comparison-section">
+<section class="agency-comparison-section">
     <div class="container">
+        <!-- Section Header -->
         <div class="agency-comparison-header">
             <h2 class="agency-comparison-title">BrandStory vs Other Agencies: The Real Difference</h2>
         </div>
 
+        <!-- Comparison Table Card -->
         <div class="agency-comparison-card">
             <div class="agency-comparison-table-wrap">
                 <table class="agency-comparison-table">
@@ -2931,7 +1822,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         </tr>
                     </thead>
                     <tbody>
-                        
+                        <!-- Row 1 -->
                         <tr>
                             <td class="feature-name">Dubai &amp; UAE Market Expertise</td>
                             <td class="status-col">
@@ -2951,7 +1842,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        
+                        <!-- Row 2 -->
                         <tr>
                             <td class="feature-name">Full-Service Marketing Experience</td>
                             <td class="status-col">
@@ -2971,7 +1862,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                       
+                        <!-- Row 3 -->
                         <tr>
                             <td class="feature-name">In-house Marketing and Production Team</td>
                             <td class="status-col">
@@ -2991,7 +1882,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                      
+                        <!-- Row 4 -->
                         <tr>
                             <td class="feature-name">AI-Led Marketing Expertise</td>
                             <td class="status-col">
@@ -3011,7 +1902,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                      
+                        <!-- Row 5 -->
                         <tr>
                             <td class="feature-name">Cutting-Edge Tech Adoption</td>
                             <td class="status-col">
@@ -3031,7 +1922,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        
+                        <!-- Row 6 -->
                         <tr>
                             <td class="feature-name">Niche Expertise in Every Industry</td>
                             <td class="status-col">
@@ -3051,7 +1942,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                       
+                        <!-- Row 7 -->
                         <tr>
                             <td class="feature-name">Cost Efficiency and ROI Delivery</td>
                             <td class="status-col">
@@ -3071,7 +1962,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        
+                        <!-- Row 8 -->
                         <tr>
                             <td class="feature-name">Accurate Conversion Tracking</td>
                             <td class="status-col">
@@ -3091,7 +1982,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        
+                        <!-- Row 9 -->
                         <tr>
                             <td class="feature-name">Known &amp; Recommended Across Dubai</td>
                             <td class="status-col">
@@ -3116,11 +2007,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
-
--->
 <?php
 $reviewSection = [
-    'title' =>  "What Our Clients Say About BrandStory",
+    'title' =>  "What Our Clients Say About Us",
     'bgClass' => 'bg-black', // optional custom class
 ];
 include __DIR__ . '/component/client_reviews.php';
@@ -3159,12 +2048,12 @@ include __DIR__ . '/component/client_reviews.php';
                         <a href="https://www.google.com/partners/agency?id=1975289574" target="_blank"
                             style="display: flex;">
                             <img src="<?= base_url('assets/images/home/partner1.svg') ?>" alt="Google Partner"
-                                class="partner-logo" loading="lazy" decoding="async"  width="169" height="76">
+                                class="partner-logo" loading="lazy" decoding="async" >
                         </a>
                     </div>
                     <div class="partner-badge">
                         <img src="<?= base_url('assets/images/home/partner2.svg') ?>" alt="Meta Business Partner"
-                            class="partner-logo" loading="lazy" decoding="async"  width="141" height="81">
+                            class="partner-logo" loading="lazy" decoding="async" >
                     </div>
                 </div>
             </div>
@@ -3182,22 +2071,20 @@ include __DIR__ . '/component/client_reviews.php';
     </div>
 </section>
 
-
-
 <!-- Dubai Office Contact Bar -->
 <section class="dm-dubai-office-bar">
     <div class="container">
         <div class="office-bar-row">
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-phone.svg') ?>" alt="Phone" class="bar-icon" loading="lazy" decoding="async"  width="24" height="25">
+                <img src="<?= base_url('assets/images/home/dubai-phone.svg') ?>" alt="Phone" class="bar-icon" loading="lazy" decoding="async" >
                 <a href="tel:+971522831655">+971 52 283 1655</a>
             </div>
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-mail.svg') ?>" alt="Email" class="bar-icon" loading="lazy" decoding="async"  width="24" height="25">
+                <img src="<?= base_url('assets/images/home/dubai-mail.svg') ?>" alt="Email" class="bar-icon" loading="lazy" decoding="async" >
                 <a href="mailto:info@brandstory.ae">info@brandstory.ae</a>
             </div>
             <div class="office-bar-item">
-                <img src="<?= base_url('assets/images/home/dubai-location.svg') ?>" alt="Location" class="bar-icon" loading="lazy" decoding="async"  width="32" height="32">
+                <img src="<?= base_url('assets/images/home/dubai-location.svg') ?>" alt="Location" class="bar-icon" loading="lazy" decoding="async" >
                 <a target="_blank"
                     href="https://www.google.com/search?sca_esv=5aa11a5588fe31d3&kgmid=/g/11jn2396qs&q=Brandstory&shndl=30&shem=lcuae,lste,uaasie&source=sh/x/loc/uni/m1/1&kgs=0f7c634ee2c79aaf">G5,
                     Al Meheri Plaza, opp DBC Building, Al Khabaisi Area, Deira Dubai- 81577, United Arab Emirates</a>
@@ -3205,8 +2092,6 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
-
-
 <?php 
   $category = 'Digital Marketing';
   $padding= 'sp-50';
@@ -3371,6 +2256,28 @@ include __DIR__ . '/component/client_reviews.php';
                             </div>
                         </div>
                         <div class="accordion-item">
+                            <h4 class="accordion-header" id="flush-headingsix1-6">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapsesix1-6" aria-expanded="false"
+                                    aria-controls="flush-collapsesix1-6">
+                                    Is digital marketing effective for businesses in Dubai?
+                                </button>
+                            </h4>
+                            <div id="flush-collapsesix1-6" class="accordion-collapse collapse"
+                                aria-labelledby="flush-headingsix1-6" data-bs-parent="#accordionFlushExample1">
+                                <div class="accordion-body">
+                                    <p class="fs-20 text-white mb-2">Dubai is one of the best places to implement
+                                        digital marketing strategies. The emirate of Dubai has the highest internet
+                                        penetration in the UAE, and business owners can reach millions of people looking
+                                        for information about their services and products.</p>
+                                    <p class="fs-20 text-white mb-0">With a tech-savvy population, a booming e-commerce
+                                        scene, and high mobile usage, digital marketing helps brands in Dubai build
+                                        strong online visibility, drive targeted traffic, and stay competitive in a
+                                        fast-paced market.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
                             <h4 class="accordion-header" id="flush-headingseven1-7">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#flush-collapseseven1-7" aria-expanded="false"
@@ -3407,177 +2314,6 @@ include __DIR__ . '/component/client_reviews.php';
                                         consulting to help businesses define their unique positioning, create a
                                         consistent brand voice, and develop impactful go-to-market strategies that drive
                                         long-term growth.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-9">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-9" aria-expanded="false"
-                                    aria-controls="flush-collapse1-9">
-                                    Do You Provide Digital Marketing for D2C Businesses in Dubai, UAE?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-9" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-9" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">Yes. We help D2C brands in Dubai and across the UAE
-                                        sell directly to customers online. Our services include SEO, Google Ads, social
-                                        media ads, content and conversion-focused website improvements. We build the
-                                        plan around your product, your margins and your buyers. The goal is simple. We
-                                        want more qualified visitors, more orders and a lower cost for each sale.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-10">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-10" aria-expanded="false"
-                                    aria-controls="flush-collapse1-10">
-                                    Where are Most of Your Clients from?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-10" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-10" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">At BrandStory UAE, most of our clients are based in
-                                        Dubai, Abu Dhabi and the wider UAE. We also work with businesses from other
-                                        countries that want to enter the UAE market. They come to us because we know how
-                                        local buyers search, shop and decide. Our major clients are ICCA Dubai, Sharpa
-                                        Communications, TAKELEAP, HashedIn by Deloitte, Amazon Flex, CoverB, UNO
-                                        Capital, The Electronics Group.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-11">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-11" aria-expanded="false"
-                                    aria-controls="flush-collapse1-11">
-                                    How do I Know if My Digital Marketing Campaigns are Successful?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-11" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-11" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">Start with your goal. Then track the numbers that
-                                        match it. For sales, watch orders, revenue, cost per sale and return on ad
-                                        spend. For leads, watch the number of enquiries, cost per lead and how many turn
-                                        into customers. For SEO, watch organic traffic, keyword rankings and clicks from
-                                        Google. We share clear reports so you can see what is working and what needs a
-                                        fix.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-12">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-12" aria-expanded="false"
-                                    aria-controls="flush-collapse1-12">
-                                    What Digital Marketing Technique Would be The Best for My Business?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-12" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-12" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">It depends on your goal, your budget and your
-                                        market. SEO suits brands that want steady, long-term traffic. Google Ads suit
-                                        brands that need leads or sales fast. Social media ads work well for products
-                                        people like to see and share. Most brands get the best results from a mix. We
-                                        look at your business first. Then we suggest the channels that fit.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-13">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-13" aria-expanded="false"
-                                    aria-controls="flush-collapse1-13">
-                                    Will There be Instant Results?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-13" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-13" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">Not always. Paid ads can bring traffic within days.
-                                        Still, they need testing and fine-tuning to get the best return. SEO and content
-                                        take longer. Most brands see steady gains over a few months. Be wary of anyone
-                                        who promises overnight success. Good marketing builds over time.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-14">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-14" aria-expanded="false"
-                                    aria-controls="flush-collapse1-14">
-                                    What Industries Do You Serve?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-14" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-14" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">We work with businesses across many industries in
-                                        the UAE. These include real estate, healthcare and dental clinics, law firms,
-                                        e-commerce and D2C brands, and service businesses. Each industry has its own
-                                        buyers and rules. We shape the strategy to suit them.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-15">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-15" aria-expanded="false"
-                                    aria-controls="flush-collapse1-15">
-                                    Is Digital Marketing in Demand in Dubai?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-15" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-15" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">Yes. Dubai is a highly competitive and
-                                        digital-first market. Many people search, compare and buy online. Brands of
-                                        every size now compete for the same customers on Google, Instagram, TikTok and
-                                        other platforms. This is why businesses in Dubai keep investing in digital
-                                        marketing to stay visible.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-16">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-16" aria-expanded="false"
-                                    aria-controls="flush-collapse1-16">
-                                    Is it Worth Paying for Digital Marketing in Dubai?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-16" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-16" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">Yes, when it is done well. Your customers are
-                                        already online. Digital marketing puts your brand in front of them at the right
-                                        moment. Unlike many traditional channels, you can measure the results. You see
-                                        what you spend and what you earn. That makes it easier to adjust and grow.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h4 class="accordion-header" id="flush-heading1-17">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#flush-collapse1-17" aria-expanded="false"
-                                    aria-controls="flush-collapse1-17">
-                                    Is it Worth Hiring a Digital Marketing Agency in Dubai?
-                                </button>
-                            </h4>
-                            <div id="flush-collapse1-17" class="accordion-collapse collapse"
-                                aria-labelledby="flush-heading1-17" data-bs-parent="#accordionFlushExample1">
-                                <div class="accordion-body">
-                                    <p class="fs-20 text-white mb-0">For most businesses, yes. A digital marketing
-                                        agency in Dubai brings a full team under one roof. You get strategists,
-                                        writers, designers, ad specialists and SEO experts. You also save time and avoid
-                                        costly trial and error. A good agency knows the local market and tracks results
-                                        honestly. That lets you focus on running your business while we focus on
-                                        growing it.</p>
                                 </div>
                             </div>
                         </div>
@@ -3897,8 +2633,6 @@ include __DIR__ . '/component/client_reviews.php';
         </div>
     </div>
 </section>
-
-
 <!-- Blog Carousel Section -->
 
 
@@ -3910,7 +2644,7 @@ include __DIR__ . '/component/client_reviews.php';
                 Grow Traffic. Build Engagement. Amplify Results. With BrandStory
             </h2>
             <p class="new-cta-footer-text">
-                Digital marketing today is no longer just a support tool- it is the backbone of your business growth.
+                Digital marketing today is no longer just a support tool – it is the backbone of your business growth.
                 At BrandStory, we believe every business should have a digital transformation strategy that is bold,
                 unique, innovative, and performance-driven. As Dubai’s premier marketing partner for 100+ local and
                 global brands, we craft campaigns that go beyond visibility and drive real business value.
@@ -3923,7 +2657,7 @@ include __DIR__ . '/component/client_reviews.php';
                     Inspired by the unity of the Arab Emirates and the heights of the Burj Khalifa, we design digital
                     transformation that elevates, inspires, and etches brands into the Skyline itself.
                 </p>
-                <!-- <h3 class="mt-4 text-white">We are a 360-Degree Digital Marketing Agency</h3>
+                <h3 class="mt-4 text-white">We are a 360-Degree Digital Marketing Agency</h3>
                 <p class="new-cta-footer-text">
                     Your audience is constantly evolving with time, shifting across social media, search engines, and
                     digital platforms. We craft targeted digital marketing campaigns and strategies that engage users,
@@ -3960,44 +2694,6 @@ include __DIR__ . '/component/client_reviews.php';
                     insights with results-focused strategies, we create campaigns that engage and convert. For us,
                     success is about conversions, brand credibility, and long-term customer loyalty. At BrandStory, we
                     don’t just market your business – we help build its digital legacy.
-                </p> -->
-
-                <h3 class="mt-4 text-white">Why Choose BrandStory as Your Digital Marketing Company in Dubai</h3>
-                <p class="new-cta-footer-text">
-                    <strong>5-Star Rated, Google Partner Certified.</strong> We hold a 5-star rating on Clutch and DesignRush, earned from real client reviews. We are also a Google Partner agency. Both show we run campaigns the right way.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>We Start With Your Revenue Target.</strong> Every plan begins with one question. What number do you want to hit? We work backwards from that figure and build the campaigns that get you there. Every channel, every budget and every report ties back to that goal.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>Built for the Dubai Market.</strong> Dubai buyers compare fast and decide faster. We know where they search, what they click and why they leave. We turn that knowledge into traffic that converts, not traffic that just looks good in a report.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>Every Dirham Is Tracked.</strong> We show you what you spend, what each channel earns and where the next dirham should go. We skip vanity metrics like likes and impressions that do not pay the bills. You get clear reports that show real leads, real sales and real returns.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>One Team, Every Channel.</strong> SEO, Google Ads, social media, content and branding sit under one roof. Your channels work together instead of competing for credit. That means a stronger message, less wasted spend and faster growth.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>Strategy Made for You.</strong> We skip the copy-paste packages. We study your product, your buyers and your rivals before we plan a single campaign. The result is a strategy that fits your brand and your market, not a template we use on every client.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>Testing Never Stops.</strong> We test ads, landing pages and keywords all the time. Winners get more budget. We cut losers fast. This keeps your cost per lead and cost per sale moving in the right direction.
-                </p>
-                <p class="new-cta-footer-text">
-                    <strong>Built for the Long Run.</strong> Quick spikes fade. Steady growth lasts. We build your SEO, content and brand so your traffic, leads and sales climb month after month, long after the first campaign ends.
-                </p>
-                <p class="new-cta-footer-text">
-                    Choose BrandStory when you want a Dubai digital marketing agency that treats your revenue as its own scorecard.
-                </p>
-
-                <h4 class="mt-4 text-white" style="font-size: 1.3rem;">Locations We Serve</h4>
-                <p class="new-cta-footer-text">
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-abu-dhabi/" class="text-white text-decoration-underline">Digital marketing Agency in Abu Dhabi</a>,
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-sharjah/" class="text-white text-decoration-underline">Digital Marketing Agency in Sharjah</a>,
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-ajman/" class="text-white text-decoration-underline">Digital Marketing Agency in Ajman</a>,
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-fujairah/" class="text-white text-decoration-underline">Digital Marketing Agency in Fujairah</a>,
-                    <a href="https://www.brandstory.ae/digital-marketing-agency-in-ras-al-khaimah/" class="text-white text-decoration-underline">Digital Marketing Agency in Ras Al Khaimah</a>
                 </p>
             </div>
 
@@ -4024,193 +2720,6 @@ include __DIR__ . '/component/client_reviews.php';
     </div>
 </section>
 
-
-<script>
-    (function () {
-        // Card 02: Cycle team icons one by one
-        const teamNodes = document.querySelectorAll('.bs-vis-team .bs-team-node');
-        if (teamNodes.length) {
-            let teamIdx = 0;
-            setInterval(() => {
-                teamNodes.forEach(n => n.classList.remove('is-active'));
-                teamNodes[teamIdx].classList.add('is-active');
-                teamIdx = (teamIdx + 1) % teamNodes.length;
-            }, 900);
-        }
-
-        // Card 04: Continuous typing animation in AI Search input
-        const typedEl = document.getElementById('bsAiTypedText');
-        if (typedEl) {
-            const phrases = [
-                'digital marketing dubai',
-                'seo agency in dubai',
-                'ai search optimization'
-            ];
-            let phraseIdx = 0;
-            let charIdx = 0;
-            let deleting = false;
-
-            function tickTyping() {
-                const current = phrases[phraseIdx];
-                if (!deleting) {
-                    charIdx++;
-                    typedEl.textContent = current.slice(0, charIdx);
-                    if (charIdx === current.length) {
-                        deleting = true;
-                        setTimeout(tickTyping, 1400);
-                        return;
-                    }
-                    setTimeout(tickTyping, 75);
-                } else {
-                    charIdx--;
-                    typedEl.textContent = current.slice(0, charIdx);
-                    if (charIdx === 0) {
-                        deleting = false;
-                        phraseIdx = (phraseIdx + 1) % phrases.length;
-                        setTimeout(tickTyping, 350);
-                        return;
-                    }
-                    setTimeout(tickTyping, 40);
-                }
-            }
-            typedEl.textContent = '';
-            tickTyping();
-        }
-
-        // Card 05: Toggle EN / Arabic language buttons continuously
-        const langBoxes = document.querySelectorAll('.bs-vis-lang .bs-lang-box');
-        if (langBoxes.length > 1) {
-            let langIdx = 0;
-            setInterval(() => {
-                langIdx = (langIdx + 1) % langBoxes.length;
-                langBoxes.forEach((b, i) => b.classList.toggle('is-active', i === langIdx));
-            }, 1600);
-        }
-
-        // Card 06: Cycle funnel tabs (Click -> Lead -> Deal -> Revenue)
-        const funnelSteps = document.querySelectorAll('.bs-vis-funnel .bs-funnel-step');
-        if (funnelSteps.length) {
-            let stepIdx = 0;
-            setInterval(() => {
-                funnelSteps.forEach(s => s.classList.remove('is-highlight'));
-                funnelSteps[stepIdx].classList.add('is-highlight');
-                stepIdx = (stepIdx + 1) % funnelSteps.length;
-            }, 900);
-        }
-    })();
-</script>
-
-
-
-
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        // Align dashed leader lines on desktop with map.png (1594x1197 viewBox)
-        function updateMapLayout() {
-            const svg = document.getElementById("bsDubaiDotMap");
-            if (!svg) return;
-
-            if (window.innerWidth <= 991) return;
-
-            const dividers = document.querySelectorAll(".bs-about-stats-col .bs-stat-divider");
-            const line1 = document.getElementById("bsLeaderLine1");
-            const line2 = document.getElementById("bsLeaderLine2");
-            if (dividers.length < 2 || !line1 || !line2) return;
-
-            const svgRect = svg.getBoundingClientRect();
-            if (svgRect.width === 0 || svgRect.height === 0) return;
-
-            const updateLine = (divider, lineEl, elbowOffset, targetY) => {
-                const dRect = divider.getBoundingClientRect();
-                const startX = ((dRect.right - svgRect.left) / svgRect.width) * 1594;
-                const startY = ((dRect.top + dRect.height / 2 - svgRect.top) / svgRect.height) * 1197;
-                const elbowX = Math.min(1020, Math.max(startX + 60, startX + elbowOffset));
-                lineEl.setAttribute("points", `${startX.toFixed(1)},${startY.toFixed(1)} ${elbowX.toFixed(1)},${startY.toFixed(1)} 1194,${targetY}`);
-            };
-
-            updateLine(dividers[0], line1, 320, 366);
-            updateLine(dividers[1], line2, 240, 374);
-        }
-
-        updateMapLayout();
-        window.addEventListener("resize", updateMapLayout);
-        window.addEventListener("load", updateMapLayout);
-    });
-</script>
-
-<?php
-
-// $title      = "Our Exclusive Creators";
-// $titleColor = "white"; // ব্ল্যাক পেজে টাইটেল পরিষ্কার দেখতে 'white' দিন
-// $variant    = "black"; // হোয়াইট কার্ড হবে
-
-// $influencers = [
-//     [
-//         'name'           => 'Sarah & Omar',
-//         'tagline'        => 'Lifestyle & Food Bloggers',
-//         'location'       => 'Dubai, UAE',
-//         'avatar'         => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-//         'verified'       => true,
-//         'followers'      => '1.2M',
-//         'avg_views'      => '3.5M',
-//         'engagement_rate'=> '2.45%',
-//         'collabs'        => [
-//             ['name' => 'Nike', 'label' => 'Nike', 'bg' => '#111', 'color' => '#fff'],
-//             ['name' => 'Dior', 'label' => 'CD', 'bg' => '#000', 'color' => '#fff']
-//         ]
-//     ],
-//     [
-//         'name'=>'Lia',
-//         'tagline'=>'Travel & Lifestyle Blogger',
-//         'location'=>'Dubai, UAE',
-//         'avatar'=>'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-//         'verified'=>true,
-//         'followers'=>'1.2M',
-//         'avg_views'=>'3.5M',
-//         'engagement_rate'=>'2.45%',
-//         'collabs'=>[
-//             ['name'=>'Nike','label'=>'Nike','bg'=>'#111','color'=>'#fff'],
-//             ['name'=>'Dior','label'=>'CD','bg'=>'#000','color'=>'#fff']
-//         ]
-//     ]
-// ];
-
-// include __DIR__ . '/component/influencer_card.php';
-?>
-<!-- [influencer-list title="Our Exclusive Creators" variant="black" titleColor="white"]
-[
-    {
-        "name": "Sarah & Omar",
-        "tagline": "Lifestyle & Food Bloggers",
-        "location": "Dubai, UAE",
-        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-        "verified": true,
-        "followers": "1.2M",
-        "avg_views": "3.5M",
-        "engagement_rate": "2.45%",
-        "collabs": [
-            {"name": "Nike", "label": "Nike", "bg": "#111", "color": "#fff"},
-            {"name": "Dior", "label": "CD", "bg": "#000", "color": "#fff"}
-        ]
-    },
-    {
-        "name": "Lia",
-        "tagline": "Travel & Lifestyle Blogger",
-        "location": "Dubai, UAE",
-        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-        "verified": true,
-        "followers": "1.2M",
-        "avg_views": "3.5M",
-        "engagement_rate": "2.45%",
-        "collabs": [
-            {"name": "Nike", "label": "Nike", "bg": "#111", "color": "#fff"},
-            {"name": "Dior", "label": "CD", "bg": "#000", "color": "#fff"}
-        ]
-    }
-]
-[/influencer-list] -->
 
 
 <script>
