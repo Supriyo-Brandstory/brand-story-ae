@@ -8,10 +8,18 @@
         <?php unset($_SESSION['success']); ?>
     <?php endif; ?>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h1 class="h3 mb-0">
             <i class="bi bi-envelope-paper text-primary me-2"></i> Enquiries / Leads
         </h1>
+        <div class="d-flex gap-2">
+            <a href="<?= route('admin.enquiries.export_csv') ?>" class="btn btn-outline-success">
+                <i class="bi bi-table me-1"></i> View Combined CSV
+            </a>
+            <a href="<?= route('admin.enquiries.export_csv') ?>?download=1" class="btn btn-success">
+                <i class="bi bi-download me-1"></i> Download CSV
+            </a>
+        </div>
     </div>
 
     <!-- Search Form -->
@@ -48,6 +56,7 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Phone</th>
+                            <th>Monday CRM</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -71,6 +80,13 @@
                                     <td><?= htmlspecialchars($enquiry['name']) ?></td>
                                     <td><small><?= htmlspecialchars($enquiry['email']) ?></small></td>
                                     <td><small><?= htmlspecialchars($enquiry['phone']) ?></small></td>
+                                    <td>
+                                        <?php if (!empty($enquiry['monday_item_id'])): ?>
+                                            <span class="badge bg-success">Synced #<?= htmlspecialchars($enquiry['monday_item_id']) ?></span>
+                                        <?php else: ?>
+                                            <span class="badge bg-secondary">Not Synced</span>
+                                        <?php endif; ?>
+                                    </td>
                                     <td class="text-center" style="white-space: nowrap;">
                                         <a href="<?= route('admin.enquiries.show', ['id' => $enquiry['id']]) ?>"
                                             class="btn btn-sm btn-outline-primary" title="View Enquiry">

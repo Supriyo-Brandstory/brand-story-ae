@@ -17,6 +17,7 @@ class Enquiry extends BaseModel
         'services',
         'budget',
         'message',
-        'calculator_data'
+        'calculator_data',
+        'monday_item_id'
     ];
 }

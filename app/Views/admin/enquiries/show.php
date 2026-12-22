@@ -60,6 +60,16 @@
                                 <td><?= htmlspecialchars($enquiry['budget']) ?></td>
                             </tr>
                         <?php endif; ?>
+                        <tr>
+                            <th>Monday CRM Item ID</th>
+                            <td>
+                                <?php if (!empty($enquiry['monday_item_id'])): ?>
+                                    <span class="badge bg-success">Synced (#<?= htmlspecialchars($enquiry['monday_item_id']) ?>)</span>
+                                <?php else: ?>
+                                    <span class="badge bg-secondary">Not Synced</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
                     </table>
 
                     <?php if (!empty($enquiry['message'])): ?>

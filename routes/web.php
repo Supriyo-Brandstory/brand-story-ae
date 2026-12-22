@@ -410,6 +410,7 @@ Route::group(['prefix' => '/admin'], function () {
 
         // Enquiries Management
         Route::get('/enquiries', 'Admin\AdminEnquiryController@index', 'admin.enquiries.index');
+        Route::get('/enquiries-export-csv', 'Admin\AdminEnquiryController@exportCsv', 'admin.enquiries.export_csv');
         Route::get('/enquiries/{id}', 'Admin\AdminEnquiryController@show', 'admin.enquiries.show');
         Route::post('/enquiries/{id}/delete', 'Admin\AdminEnquiryController@destroy', 'admin.enquiries.destroy');
 

@@ -2276,11 +2276,10 @@ class FrontendController extends Controller
         IP Address: {$_SERVER['REMOTE_ADDR']}<br>
         Sent From Url: $httpReferer";
 
-        // Send Email using PHPMailer
-        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
-
+        // 1. Send Email using PHPMailer (non-blocking: errors logged, never block DB/CRM/CSV)
+        $emailSent = false;
         try {
-            // SMTP Configuration
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
             $mail->isSMTP();
             $mail->Host       = getenv('smtp_host');
             $mail->SMTPAuth   = true;
@@ -2294,7 +2293,10 @@ class FrontendController extends Controller
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
-            // $mail->addCC('supriyo@brandstory.in');
+            $mail->addCC('supriyo@brandstory.in');
+            if (!empty($email)) {
+                $mail->addReplyTo($email, $name);
+            }
 
             $mail->isHTML(true);
             $mail->Subject = $subject;
@@ -2302,22 +2304,13 @@ class FrontendController extends Controller
             $mail->AltBody = strip_tags($emailBody);
 
             $mail->send();
+            $emailSent = true;
+        } catch (\Throwable $e) {
+            error_log("Contact Email Error: " . $e->getMessage());
+        }
 
-            // Save to Database
-            $enquiryModel = new \App\Models\Enquiry();
-            $enquiryModel->save([
-                'type' => 'contact',
-                'name' => $name,
-                'email' => $email,
-                'phone' => "+" . $country_code . " " . $phone,
-                'company' => $company,
-                'designation' => $designation,
-                'services' => $services,
-                'budget' => $budget,
-                'message' => $message
-            ]);
-
-            // Push to Monday.com CRM
+        try {
+            // 2. Push to Monday.com CRM
             $apiToken = 'eyJhbGciOiJIUzI1NiJ9.eyJ0aWQiOjczMjczNzIxNCwiYWFpIjoxMSwidWlkIjo3ODE2NDU5OCwiaWFkIjoiMjAyNi0xMi0xNFQwNjoyMjozMS45MzlaIiwicGVyIjoibWU6d3JpdGUiLCJhY3RpZCI6MzAzMTc0NjksInJnbiI6ImFwc2UyIn0.aA6u3g9DgtQqpv8qWP3TgSy9xZH5WNXCZ86YbVbKFoE';
             $boardId = 5026739620;
             $groupId = 'group_mm10rw6q';
@@ -2457,6 +2450,7 @@ class FrontendController extends Controller
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, [
                 'Content-Type: application/json',
+                'API-Version: 2024-10',
                 'Authorization: ' . $apiToken
             ]);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
@@ -2470,16 +2464,44 @@ class FrontendController extends Controller
             error_log("Monday.com API HTTP Status: " . $httpCode);
             error_log("Monday.com API Response: " . $response);
 
-            // Output JSON response from Monday.com
-            if ($curlError) {
-                echo json_encode(["status" => "error", "message" => $curlError]);
-            } else {
-                // echo $response;
-                echo json_encode(["status" => "success", "message" => "Thank you! Your quote request has been sent.", "redirect_url" => route('thankyou')]);
+            $mondayItemId = null;
+            if (!$curlError && !empty($response)) {
+                $decoded = json_decode((string)$response, true);
+                $mondayItemId = $decoded['data']['create_item']['id'] ?? null;
             }
-        } catch (\PHPMailer\PHPMailer\Exception $e) {
-            echo json_encode(["status" => "error", "message" => "Email error: " . $mail->ErrorInfo]);
-        } catch (\Exception $e) {
+
+            // 3. Save to Database
+            $enquiryModel = new \App\Models\Enquiry();
+            $enquiryModel->save([
+                'type' => 'contact',
+                'name' => $name,
+                'email' => $email,
+                'phone' => "+" . $country_code . " " . $phone,
+                'company' => $company,
+                'designation' => $designation,
+                'services' => $services,
+                'budget' => $budget,
+                'message' => $message,
+                'monday_item_id' => $mondayItemId ? (string)$mondayItemId : null,
+            ]);
+
+            // 4. Append to Combined Leads CSV
+            \App\Services\LeadCsvService::appendLead([
+                'lead_type' => 'Contact',
+                'name' => $name,
+                'email' => $email,
+                'phone' => "+" . $country_code . " " . $phone,
+                'company_or_position' => $company . ($designation !== '' ? " ({$designation})" : ''),
+                'services_or_experience' => $services,
+                'budget_or_nationality' => $budget,
+                'message' => $message,
+                'page_url' => $actualLink ?: $httpReferer,
+                'monday_item_id' => $mondayItemId,
+            ]);
+
+            echo json_encode(["status" => "success", "message" => "Thank you! Your quote request has been sent.", "redirect_url" => route('thankyou')]);
+        } catch (\Throwable $e) {
+            error_log("Contact Submit Error: " . $e->getMessage());
             echo json_encode(["status" => "error", "message" => "Server error: " . $e->getMessage()]);
         }
     }
@@ -2651,6 +2673,7 @@ class FrontendController extends Controller
             curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_HTTPHEADER, [
                 'Content-Type: application/json',
+                'API-Version: 2024-10',
                 'Authorization: ' . $apiToken,
             ]);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
@@ -2662,6 +2685,7 @@ class FrontendController extends Controller
             error_log("Monday.com Career API HTTP Status: " . $httpCode);
             error_log("Monday.com Career API Response: " . $response);
 
+            $createdItemId = null;
             if (!$curlError) {
                 $decoded = json_decode((string)$response, true);
                 $createdItemId = $decoded['data']['create_item']['id'] ?? null;
@@ -2680,6 +2704,7 @@ class FrontendController extends Controller
                         curl_setopt($fch, CURLOPT_RETURNTRANSFER, true);
                         curl_setopt($fch, CURLOPT_POST, true);
                         curl_setopt($fch, CURLOPT_HTTPHEADER, [
+                            'API-Version: 2024-10',
                             'Authorization: ' . $apiToken,
                         ]);
                         curl_setopt($fch, CURLOPT_POSTFIELDS, [
@@ -2702,7 +2727,55 @@ class FrontendController extends Controller
             error_log("Monday.com Career Exception: " . $e->getMessage());
         }
 
-        // 2. Send Email Notification using PHPMailer
+        // 2. Save Career Application to Enquiries Database & Combined CSV
+        $careerExpSummary = trim(($experienceYears !== '' ? $experienceYears . 'y ' : '') . ($experienceMonths !== '' ? $experienceMonths . 'm' : ''));
+        $careerDetailsText = trim(
+            ($gender !== '' ? "Gender: $gender\n" : '') .
+            ($natName !== '' ? "Nationality: $natName\n" : '') .
+            ($dob !== '' ? "DOB: $dob\n" : '') .
+            ($careerExpSummary !== '' ? "Experience: $careerExpSummary\n" : '') .
+            ($currentSalary !== '' ? "Current Salary (INR): $currentSalary\n" : '') .
+            ($expectedSalary !== '' ? "Expected Salary (INR): $expectedSalary\n" : '') .
+            ($availableToJoin !== '' ? "Available To Join (days): $availableToJoin\n" : '') .
+            ($currentLocation !== '' ? "Location: $currentLocation\n" : '') .
+            ($experienceDetails !== '' ? "Experience Details: $experienceDetails\n" : '') .
+            ($educationDetails !== '' ? "Education Details: $educationDetails\n" : '') .
+            ($skills !== '' ? "Skills: $skills\n" : '') .
+            ($httpReferer !== '' ? "Page: $httpReferer" : '')
+        );
+
+        try {
+            $enquiryModel = new \App\Models\Enquiry();
+            $enquiryModel->save([
+                'type' => 'career',
+                'name' => $rawName,
+                'email' => $email,
+                'phone' => $formattedPhone,
+                'company' => $currentLocation,
+                'designation' => 'Career Application',
+                'services' => $skills,
+                'budget' => $expectedSalary !== '' ? ('INR ' . $expectedSalary) : '',
+                'message' => $careerDetailsText,
+                'monday_item_id' => !empty($createdItemId) ? (string)$createdItemId : null,
+            ]);
+        } catch (\Throwable $e) {
+            error_log("Career DB Save Error: " . $e->getMessage());
+        }
+
+        \App\Services\LeadCsvService::appendLead([
+            'lead_type' => 'Career',
+            'name' => $rawName,
+            'email' => $email,
+            'phone' => $formattedPhone,
+            'company_or_position' => $currentLocation !== '' ? $currentLocation : 'Career Application',
+            'services_or_experience' => $careerExpSummary !== '' ? $careerExpSummary : $skills,
+            'budget_or_nationality' => $natName,
+            'message' => $careerDetailsText,
+            'page_url' => $httpReferer,
+            'monday_item_id' => $createdItemId ?? '',
+        ]);
+
+        // 3. Send Email Notification using PHPMailer
         try {
             $subject = "brandstory.ae | Career Application | $name";
             $emailBody = "Hello,<br><br>
@@ -2738,7 +2811,10 @@ class FrontendController extends Controller
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
-            // $mail->addCC('supriyo@brandstory.in');
+            $mail->addCC('supriyo@brandstory.in');
+            if (!empty($email)) {
+                $mail->addReplyTo($email, $rawName);
+            }
 
             $mail->addAttachment($_FILES['resume']['tmp_name'], $_FILES['resume']['name']);
             if ($hasAdditionalDoc) {

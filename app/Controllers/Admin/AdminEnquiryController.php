@@ -94,4 +94,31 @@ class AdminEnquiryController extends AdminBaseController
         header('Location: ' . route('admin.enquiries.index'));
         exit;
     }
+
+    public function exportCsv()
+    {
+        $this->requireAdminAuth();
+
+        $filePath = \App\Services\LeadCsvService::getFilePath();
+
+        if (!empty($_GET['download']) && $_GET['download'] == '1') {
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="all_leads_' . date('Y-m-d') . '.csv"');
+            if (file_exists($filePath) && filesize($filePath) > 0) {
+                readfile($filePath);
+            } else {
+                $out = fopen('php://output', 'w');
+                $csvData = \App\Services\LeadCsvService::readAll();
+                fputcsv($out, $csvData['headers'], ',', '"', '\\');
+                fclose($out);
+            }
+            exit;
+        }
+
+        $csvData = \App\Services\LeadCsvService::readAll();
+        return $this->adminView('enquiries/csv_viewer', [
+            'headers' => $csvData['headers'],
+            'rows' => $csvData['rows'],
+        ]);
+    }
 }
