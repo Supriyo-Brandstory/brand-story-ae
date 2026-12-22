@@ -2295,7 +2295,6 @@ class FrontendController extends Controller
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
             // $mail->addCC('supriyo@brandstory.in');
-            // $mail->addCC('supriyo@brandstory.in');
 
             $mail->isHTML(true);
             $mail->Subject = $subject;
@@ -2739,6 +2738,7 @@ class FrontendController extends Controller
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
+            // $mail->addCC('supriyo@brandstory.in');
 
             $mail->addAttachment($_FILES['resume']['tmp_name'], $_FILES['resume']['name']);
             if ($hasAdditionalDoc) {
