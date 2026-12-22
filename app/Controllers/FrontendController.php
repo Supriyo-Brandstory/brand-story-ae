@@ -2293,7 +2293,7 @@ class FrontendController extends Controller
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
-            $mail->addCC('supriyo@brandstory.in');
+            // $mail->addCC('supriyo@brandstory.in');
             if (!empty($email)) {
                 $mail->addReplyTo($email, $name);
             }
@@ -2811,7 +2811,7 @@ class FrontendController extends Controller
             $mail->addAddress('leads@brandstory.in');
             $mail->addCC('bala@brandstory.in');
             $mail->addCC('madhavan@brandstory.in');
-            $mail->addCC('supriyo@brandstory.in');
+            // $mail->addCC('supriyo@brandstory.in');
             if (!empty($email)) {
                 $mail->addReplyTo($email, $rawName);
             }
