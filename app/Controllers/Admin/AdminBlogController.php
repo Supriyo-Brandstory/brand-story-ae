@@ -90,7 +90,9 @@ class AdminBlogController extends AdminBaseController
             exit;
         }
 
-        $slug = generateUniqueSlug($title, $this->blogModel);
+        $is_arabic = isset($_POST['is_arabic']) && $_POST['is_arabic'] == '1' ? 1 : 0;
+        $slugInput = trim($_POST['slug'] ?? '');
+        $slug = generateUniqueSlug(!empty($slugInput) ? $slugInput : $title, $this->blogModel, null, $is_arabic);
 
         $imagePath = null;
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
@@ -98,7 +100,6 @@ class AdminBlogController extends AdminBaseController
         }
 
         $created_at = !empty($_POST['created_at']) ? date('Y-m-d H:i:s', strtotime($_POST['created_at'])) : date('Y-m-d H:i:s');
-        $is_arabic = isset($_POST['is_arabic']) && $_POST['is_arabic'] == '1' ? 1 : 0;
 
         $data = [
             'title' => $title,
@@ -171,11 +172,12 @@ class AdminBlogController extends AdminBaseController
             exit;
         }
 
+        $is_arabic = isset($_POST['is_arabic']) && $_POST['is_arabic'] == '1' ? 1 : 0;
         $slugInput = trim($_POST['slug'] ?? '');
         if (!empty($slugInput)) {
-            $slug = generateUniqueSlug($slugInput, $this->blogModel, $id);
+            $slug = generateUniqueSlug($slugInput, $this->blogModel, $id, $is_arabic);
         } else {
-            $slug = generateUniqueSlug($title, $this->blogModel, $id);
+            $slug = generateUniqueSlug($title, $this->blogModel, $id, $is_arabic);
         }
 
         $imagePath = $blog['image'] ?? null;
@@ -193,7 +195,6 @@ class AdminBlogController extends AdminBaseController
         }
 
         $created_at = !empty($_POST['created_at']) ? date('Y-m-d H:i:s', strtotime($_POST['created_at'])) : $blog['created_at'];
-        $is_arabic = isset($_POST['is_arabic']) && $_POST['is_arabic'] == '1' ? 1 : 0;
 
         $data = [
             'id' => $id,
@@ -475,7 +476,8 @@ class AdminBlogController extends AdminBaseController
             $slugCandidate = !empty($rawSlug) ? $rawSlug : $title;
             $slugCandidate = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $slugCandidate), '-'));
 
-            $existing = $this->blogModel->query("SELECT id, slug FROM blogs WHERE slug = ? LIMIT 1", [$slugCandidate]);
+            $arScopeSql = $isArabic ? "is_arabic = 1" : "(is_arabic = 0 OR is_arabic IS NULL)";
+            $existing = $this->blogModel->query("SELECT id, slug FROM blogs WHERE slug = ? AND {$arScopeSql} LIMIT 1", [$slugCandidate]);
             
             $blogId = null;
             $finalSlug = $slugCandidate;
@@ -491,7 +493,7 @@ class AdminBlogController extends AdminBaseController
                     ];
                     continue;
                 } elseif ($updateMode === 'create_new_slug') {
-                    $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel);
+                    $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel, null, $isArabic);
                     $saveData = [
                         'blog_category_id' => $categoryId,
                         'blog_sub_category_id' => $subCategoryId,
@@ -535,7 +537,7 @@ class AdminBlogController extends AdminBaseController
                     ];
                 }
             } else {
-                $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel);
+                $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel, null, $isArabic);
                 $saveData = [
                     'blog_category_id' => $categoryId,
                     'blog_sub_category_id' => $subCategoryId,
@@ -791,7 +793,8 @@ class AdminBlogController extends AdminBaseController
                 $slugCandidate = !empty($customSlug) ? $customSlug : $fileSlug;
                 $slugCandidate = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $slugCandidate), '-'));
 
-                $existing = $this->blogModel->query("SELECT id, slug FROM blogs WHERE slug = ? LIMIT 1", [$slugCandidate]);
+                $arScopeSql = $isArabic ? "is_arabic = 1" : "(is_arabic = 0 OR is_arabic IS NULL)";
+                $existing = $this->blogModel->query("SELECT id, slug FROM blogs WHERE slug = ? AND {$arScopeSql} LIMIT 1", [$slugCandidate]);
 
                 if (!empty($existing)) {
                     if ($updateMode === 'skip_existing') {
@@ -804,7 +807,7 @@ class AdminBlogController extends AdminBaseController
                         ];
                         continue;
                     } elseif ($updateMode === 'create_new_slug') {
-                        $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel);
+                        $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel, null, $isArabic);
                         $saveData = [
                             'blog_category_id' => $categoryId,
                             'blog_sub_category_id' => $subCategoryId,
@@ -849,7 +852,7 @@ class AdminBlogController extends AdminBaseController
                         ];
                     }
                 } else {
-                    $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel);
+                    $finalSlug = generateUniqueSlug($slugCandidate, $this->blogModel, null, $isArabic);
                     $saveData = [
                         'blog_category_id' => $categoryId,
                         'blog_sub_category_id' => $subCategoryId,

@@ -291,7 +291,7 @@ if (!function_exists('route')) {
 }
 
 if (!function_exists('generateUniqueSlug')) {
-    function generateUniqueSlug(string $text, object $modelInstance, $excludeId = null): string
+    function generateUniqueSlug(string $text, object $modelInstance, $excludeId = null, ?int $isArabic = null): string
     {
         $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $text), '-'));
         $originalSlug = $slug;
@@ -304,6 +304,14 @@ if (!function_exists('generateUniqueSlug')) {
             $sql = "SELECT COUNT(*) FROM {$tableName} WHERE slug = ?";
             $params = [$slug];
 
+            if ($isBlog && $isArabic !== null) {
+                if ($isArabic === 1) {
+                    $sql .= " AND is_arabic = 1";
+                } else {
+                    $sql .= " AND (is_arabic = 0 OR is_arabic IS NULL)";
+                }
+            }
+
             if ($excludeId) {
                 $sql .= " AND id != ?";
                 $params[] = $excludeId;
@@ -313,9 +321,15 @@ if (!function_exists('generateUniqueSlug')) {
             $inPages = false;
 
             if ($isBlog) {
-                // If creating a blog, also verify it doesn't conflict with custom pages
+                // If creating a blog, also verify it doesn't conflict with custom pages in the same language
                 $pageModel = new \App\Models\Page();
-                $pageCheck = $pageModel->query("SELECT id FROM pages WHERE slug = ? OR slug = ? LIMIT 1", [$slug, 'blogs/' . $slug]);
+                if ($isArabic === 1) {
+                    $pageCheck = $pageModel->query("SELECT id FROM pages WHERE (slug = ? OR slug = ?) AND lang = 'ar' LIMIT 1", [$slug, 'blogs/' . $slug]);
+                } elseif ($isArabic === 0) {
+                    $pageCheck = $pageModel->query("SELECT id FROM pages WHERE (slug = ? OR slug = ?) AND (lang = 'en' OR lang IS NULL OR lang = '') LIMIT 1", [$slug, 'blogs/' . $slug]);
+                } else {
+                    $pageCheck = $pageModel->query("SELECT id FROM pages WHERE slug = ? OR slug = ? LIMIT 1", [$slug, 'blogs/' . $slug]);
+                }
                 $inPages = !empty($pageCheck);
             }
 
