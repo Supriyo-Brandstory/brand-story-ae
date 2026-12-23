@@ -14,10 +14,10 @@
         </h1>
         <div class="d-flex gap-2">
             <a href="<?= route('admin.enquiries.export_csv') ?>" class="btn btn-outline-success">
-                <i class="bi bi-table me-1"></i> View Combined CSV
+                <i class="bi bi-table me-1"></i> View Leads Sheet
             </a>
-            <a href="<?= route('admin.enquiries.export_csv') ?>?download=1" class="btn btn-success">
-                <i class="bi bi-download me-1"></i> Download CSV
+            <a href="<?= route('admin.enquiries.export_csv') ?>?download=xlsx" class="btn btn-success">
+                <i class="bi bi-file-earmark-excel me-1"></i> Download Excel (.xlsx)
             </a>
         </div>
     </div>

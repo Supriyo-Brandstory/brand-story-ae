@@ -99,26 +99,49 @@ class AdminEnquiryController extends AdminBaseController
     {
         $this->requireAdminAuth();
 
-        $filePath = \App\Services\LeadCsvService::getFilePath();
-
-        if (!empty($_GET['download']) && $_GET['download'] == '1') {
-            header('Content-Type: text/csv; charset=utf-8');
-            header('Content-Disposition: attachment; filename="all_leads_' . date('Y-m-d') . '.csv"');
-            if (file_exists($filePath) && filesize($filePath) > 0) {
-                readfile($filePath);
-            } else {
-                $out = fopen('php://output', 'w');
-                $csvData = \App\Services\LeadCsvService::readAll();
-                fputcsv($out, $csvData['headers'], ',', '"', '\\');
-                fclose($out);
+        $download = $_GET['download'] ?? '';
+        if ($download === 'xlsx') {
+            $xlsxPath = \App\Services\LeadCsvService::generateTabbedXlsx();
+            if ($xlsxPath && file_exists($xlsxPath)) {
+                header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                header('Content-Disposition: attachment; filename="all_leads_' . date('Y-m-d') . '.xlsx"');
+                header('Content-Length: ' . filesize($xlsxPath));
+                readfile($xlsxPath);
+                @unlink($xlsxPath);
+                exit;
             }
+        }
+
+        if ($download === '1' || $download === 'csv') {
+            $typeFilter = strtolower(trim((string)($_GET['type'] ?? 'all')));
+            $grouped = \App\Services\LeadCsvService::readGrouped();
+            $rows = $grouped['all'];
+            $suffix = 'all';
+            if ($typeFilter === 'contact') {
+                $rows = $grouped['contact'];
+                $suffix = 'contact_us';
+            } elseif ($typeFilter === 'career') {
+                $rows = $grouped['career'];
+                $suffix = 'career';
+            }
+
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="leads_' . $suffix . '_' . date('Y-m-d') . '.csv"');
+            $out = fopen('php://output', 'w');
+            fputcsv($out, $grouped['headers'], ',', '"', '\\');
+            foreach ($rows as $row) {
+                fputcsv($out, $row, ',', '"', '\\');
+            }
+            fclose($out);
             exit;
         }
 
-        $csvData = \App\Services\LeadCsvService::readAll();
+        $grouped = \App\Services\LeadCsvService::readGrouped();
         return $this->adminView('enquiries/csv_viewer', [
-            'headers' => $csvData['headers'],
-            'rows' => $csvData['rows'],
+            'headers' => $grouped['headers'],
+            'contactRows' => $grouped['contact'],
+            'careerRows' => $grouped['career'],
+            'allRows' => $grouped['all'],
         ]);
     }
 }
