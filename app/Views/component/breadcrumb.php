@@ -61,7 +61,6 @@ $svcUrl   = $bcPrefix . 'services/';
 
 $dmParent = [
     ['label' => $svcLabel, 'url' => $svcUrl],
-    ['label' => $bcIsArabic ? 'التسويق الرقمي' : 'Digital Marketing', 'url' => $bcHomeUrl],
 ];
 $smParent = [
     ['label' => $svcLabel, 'url' => $svcUrl],
