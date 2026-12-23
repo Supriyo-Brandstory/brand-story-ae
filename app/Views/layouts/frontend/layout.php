@@ -432,6 +432,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
         <?php include __DIR__ . '/header.php'; ?>
 
+        <?php include __DIR__ . '/../../component/breadcrumb.php'; ?>
 
         <div>
             <main>
