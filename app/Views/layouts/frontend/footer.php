@@ -99,12 +99,12 @@
           <ul class="ftr-nav-links">
             <li><a href="/">Home</a></li>
             <li><a href="/about/">About Us</a></li>
-            <li><a href="/services/">Our services</a></li>
+            <li><a href="/services/">Our Services</a></li>
+            <li><a href="/industries/">Industries We Serve</a></li>
             <li><a href="/contact/">Contact Us</a></li>
             <li><a href="/case-study/">Case Studies</a></li>
             <li><a href="/blog/">Latest Blogs</a></li>
             <li><a href="/careers/">Careers</a></li>
-            <li><a href="/digital-cost-calculator/">Digital Cost Calculator</a></li>
             <li><a href="/seo-calculator/">SEO Calculator</a></li>
           </ul>
         </div>

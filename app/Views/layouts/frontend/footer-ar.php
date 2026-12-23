@@ -100,6 +100,7 @@
             <li><a href="/ar/">الرئيسية</a></li>
             <li><a href="/ar/about/">من نحن</a></li>
             <li><a href="/ar/services/">خدماتنا</a></li>
+            <li><a href="/ar/industries/">القطاعات التي نخدمها</a></li>
             <li><a href="/ar/contact/">تواصل معنا</a></li>
             <li><a href="/ar/case-study/">دراسات الحالة</a></li>
             <li><a href="/ar/blogs/">أحدث المقالات</a></li>
