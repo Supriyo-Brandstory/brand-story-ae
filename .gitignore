@@ -77,7 +77,7 @@ yarn-error.log
 /storage/framework/cache/*
 /storage/framework/sessions/*
 /storage/framework/views/*
-/public/storage
+/public/storage/*
 /public/hot
 
 # Herd specific
@@ -85,5 +85,6 @@ yarn-error.log
 
 # Uploads
 /public/uploads/
+
 
 
