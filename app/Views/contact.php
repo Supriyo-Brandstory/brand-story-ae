@@ -8,7 +8,7 @@
 					<ul>
 						<li>Learn how to scale your brand digitally</li>
 						<li>Get pricing information</li>
-						<li>Expirence digital growth and sales</li>
+						<li>Experience digital growth and sales</li>
 					</ul>
 				</div>
 				<div class="contact-page-txt-btm">
