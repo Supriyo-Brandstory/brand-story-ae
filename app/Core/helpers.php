@@ -408,6 +408,30 @@ if (!function_exists('getSeoForPage')) {
         }
     }
 }
+if (!function_exists('getFooterContentForPage')) {
+    function getFooterContentForPage()
+    {
+        try {
+            $uri = $_SERVER['REQUEST_URI'] ?? '/';
+            $parsedUrl = parse_url($uri);
+            $path = $parsedUrl['path'] ?? '/';
+
+            if ($path !== '/' && substr($path, -1) === '/') {
+                $path = rtrim($path, '/');
+            }
+            if (substr($path, 0, 1) !== '/') {
+                $path = '/' . $path;
+            }
+
+            $model = new \App\Models\FooterContent();
+            $result = $model->query("SELECT * FROM footer_contents WHERE page_url = ? AND is_active = 1 LIMIT 1", [$path]);
+
+            return $result[0] ?? null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+}
 if (!function_exists('e')) {
     function e($value)
     {

@@ -155,6 +155,53 @@
     </div>
   </div>
 
+  <?php
+  $footerCustom = function_exists('getFooterContentForPage') ? getFooterContentForPage() : null;
+  if ($footerCustom && (!empty(trim((string)($footerCustom['html_content'] ?? ''))) || !empty(trim((string)($footerCustom['css_content'] ?? ''))))):
+  ?>
+    <?php if (!empty(trim((string)($footerCustom['css_content'] ?? '')))): ?>
+      <style><?= $footerCustom['css_content'] ?></style>
+    <?php endif; ?>
+    <section class="footer-custom-seo-content">
+      <div class="container">
+        <?= $footerCustom['html_content'] ?>
+      </div>
+    </section>
+    <style>
+      .footer-custom-seo-content {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 34px 0 28px;
+        color: #c4c9d4;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+      .footer-custom-seo-content h1,
+      .footer-custom-seo-content h2,
+      .footer-custom-seo-content h3,
+      .footer-custom-seo-content h4 {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .footer-custom-seo-content p {
+        color: #b8becb;
+        font-size: 13.5px;
+        line-height: 1.75;
+        margin-bottom: 14px;
+      }
+      .footer-custom-seo-content p:last-child {
+        margin-bottom: 0;
+      }
+      .footer-custom-seo-content a {
+        color: #c4b5fd;
+        text-decoration: underline;
+      }
+    </style>
+  <?php endif; ?>
+
   <!-- Footer Giant Banner -->
   <div class="footer-giant-banner">
     <h1 class="giant-brand-title">BRANDSTORY</h1>
