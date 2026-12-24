@@ -408,6 +408,14 @@ Route::group(['prefix' => '/admin'], function () {
         Route::get('/robots', 'Admin\AdminRobotsController@index', 'admin.robots.index');
         Route::post('/robots', 'Admin\AdminRobotsController@update', 'admin.robots.update');
 
+        // Footer Custom HTML/CSS Content
+        Route::get('/footer-contents', 'Admin\AdminFooterContentController@index', 'admin.footer_contents.index');
+        Route::get('/footer-contents/create', 'Admin\AdminFooterContentController@create', 'admin.footer_contents.create');
+        Route::post('/footer-contents', 'Admin\AdminFooterContentController@store', 'admin.footer_contents.store');
+        Route::get('/footer-contents/{id}/edit', 'Admin\AdminFooterContentController@edit', 'admin.footer_contents.edit');
+        Route::post('/footer-contents/{id}', 'Admin\AdminFooterContentController@update', 'admin.footer_contents.update');
+        Route::post('/footer-contents/{id}/delete', 'Admin\AdminFooterContentController@destroy', 'admin.footer_contents.destroy');
+
         // Enquiries Management
         Route::get('/enquiries', 'Admin\AdminEnquiryController@index', 'admin.enquiries.index');
         Route::get('/enquiries-export-csv', 'Admin\AdminEnquiryController@exportCsv', 'admin.enquiries.export_csv');
