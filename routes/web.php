@@ -416,6 +416,14 @@ Route::group(['prefix' => '/admin'], function () {
         Route::post('/footer-contents/{id}', 'Admin\AdminFooterContentController@update', 'admin.footer_contents.update');
         Route::post('/footer-contents/{id}/delete', 'Admin\AdminFooterContentController@destroy', 'admin.footer_contents.destroy');
 
+        // Explore Related Services Management
+        Route::get('/related-services', 'Admin\AdminRelatedServiceController@index', 'admin.related_services.index');
+        Route::get('/related-services/create', 'Admin\AdminRelatedServiceController@create', 'admin.related_services.create');
+        Route::post('/related-services', 'Admin\AdminRelatedServiceController@store', 'admin.related_services.store');
+        Route::get('/related-services/{id}/edit', 'Admin\AdminRelatedServiceController@edit', 'admin.related_services.edit');
+        Route::post('/related-services/{id}', 'Admin\AdminRelatedServiceController@update', 'admin.related_services.update');
+        Route::post('/related-services/{id}/delete', 'Admin\AdminRelatedServiceController@destroy', 'admin.related_services.destroy');
+
         // Enquiries Management
         Route::get('/enquiries', 'Admin\AdminEnquiryController@index', 'admin.enquiries.index');
         Route::get('/enquiries-export-csv', 'Admin\AdminEnquiryController@exportCsv', 'admin.enquiries.export_csv');

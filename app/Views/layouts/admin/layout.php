@@ -104,6 +104,11 @@
                     </a>
                 </li>
                 <li>
+                    <a href="<?= route('admin.related_services.index') ?>" class="nav-link <?= (strpos($currentRouteName, 'admin.related_services') !== false) ? 'active' : '' ?>">
+                        <i class="bi bi-grid-3x3-gap"></i> Related Services
+                    </a>
+                </li>
+                <li>
                     <a href="<?= route('admin.sitemap.index') ?>" class="nav-link <?= (strpos($currentRouteName, 'admin.sitemap') !== false) ? 'active' : '' ?>">
                         <i class="bi bi-diagram-3"></i> Sitemap
                     </a>
@@ -212,6 +217,11 @@
                     <li>
                         <a href="<?= route('admin.footer_contents.index') ?>" class="nav-link text-white <?= (strpos($currentRouteName, 'admin.footer_contents') !== false) ? 'active' : '' ?>">
                             <i class="bi bi-layout-text-window-reverse"></i> Footer Content
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= route('admin.related_services.index') ?>" class="nav-link text-white <?= (strpos($currentRouteName, 'admin.related_services') !== false) ? 'active' : '' ?>">
+                            <i class="bi bi-grid-3x3-gap"></i> Related Services
                         </a>
                     </li>
                     <li>

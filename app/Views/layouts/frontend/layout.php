@@ -440,6 +440,7 @@ if (trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '', '/') ===
 
             </main>
         </div>
+        <?php include __DIR__ . '/../../component/related-services.php'; ?>
         <?php include __DIR__ . ($isArabic ? '/footer-ar.php' : '/footer.php'); ?>
 
 
