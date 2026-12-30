@@ -59,7 +59,6 @@ foreach ($noPopupPrefixes as $prefix) {
         <div class="popup-header text-center">
             <?php $isArPopup = function_exists('is_arabic_route') && is_arabic_route(); ?>
             <h3><?= $isArPopup ? 'احصل على استشارة مجانية' : 'Get a Free Consultation' ?></h3>
-            <p><?= $isArPopup ? 'املأ النموذج أدناه وسيتواصل معك خبراؤنا قريباً.' : 'Fill out the form below and our experts will get back to you shortly.' ?></p>
         </div>
         <div class="popup-form-wrapper">
             <?php 
@@ -82,8 +81,8 @@ foreach ($noPopupPrefixes as $prefix) {
         display: none; 
         justify-content: center;
         align-items: center;
-        z-index: 10000;
-        padding: 20px;
+        z-index: 1000000 !important;
+        padding: 16px;
     }
 
     .custom-contact-popup-content {
@@ -93,23 +92,23 @@ foreach ($noPopupPrefixes as $prefix) {
         max-height: 90vh;
         border-radius: 20px;
         position: relative;
-        padding: 40px;
+        padding: 36px 32px;
         overflow-y: auto;
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
 
     .custom-contact-popup-close {
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: 16px;
+        right: 16px;
         background: #f0f0f0;
         border: none;
-        font-size: 30px;
+        font-size: 26px;
         line-height: 1;
         cursor: pointer;
         color: #333;
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -125,12 +124,32 @@ foreach ($noPopupPrefixes as $prefix) {
 
     .popup-header h3 {
         font-weight: 700;
-        margin-bottom: 10px;
+        margin-bottom: 18px;
+        padding-right: 36px;
+        padding-left: 36px;
         color: #000 !important;
     }
 
-    .popup-header p {
-        color: #666 !important;
+    @media (max-width: 575px) {
+        .custom-contact-popup-overlay {
+            padding: 12px;
+        }
+        .custom-contact-popup-content {
+            padding: 26px 18px 22px;
+            border-radius: 16px;
+            max-height: 88vh;
+        }
+        .popup-header h3 {
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+        .custom-contact-popup-close {
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            font-size: 24px;
+        }
     }
     .iti {
       color: #000 !important;
