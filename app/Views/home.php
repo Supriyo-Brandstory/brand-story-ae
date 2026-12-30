@@ -1612,7 +1612,9 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </section>
 
-<section class="premium-badges-section">
+<?php include __DIR__ . '/component/client-ratings.php'; ?>
+
+<!--<section class="premium-badges-section">
     <div class="container">
         <div class="premium-badges-grid">
             <div class="premium-badge-cell">
@@ -1635,13 +1637,13 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-</section>
+</section>-->
 
 <section class="premium-showcase-section">
     <div class="premium-showcase-container container">
         <div class="row">
             <div class="col-md-8">
-                <h2 class="premium-showcase-title">360° Marketing Agency in Dubai, UAE</h2>
+                <h2 class="premium-showcase-title">360° Marketing Agency in Dubai</h2>
                 <p class="premium-showcase-subtitle">At BrandStory, we transform businesses into unforgettable brands. Through strategy-led creativity, powerful storytelling, and iconic visual identities, we build brands that lead, convert, and thrive in Dubai's competitive digital ecosystem.</p>
                 <div class="premium-showcase-action">
                     <a href="/contact/" class="premium-showcase-btn">
@@ -1802,14 +1804,15 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 </section>
-<section class="agency-comparison-section">
+
+<!--<section class="agency-comparison-section">
     <div class="container">
-        <!-- Section Header -->
+       
         <div class="agency-comparison-header">
             <h2 class="agency-comparison-title">BrandStory vs Other Agencies: The Real Difference</h2>
         </div>
 
-        <!-- Comparison Table Card -->
+        
         <div class="agency-comparison-card">
             <div class="agency-comparison-table-wrap">
                 <table class="agency-comparison-table">
@@ -1822,7 +1825,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Row 1 -->
+                    
                         <tr>
                             <td class="feature-name">Dubai &amp; UAE Market Expertise</td>
                             <td class="status-col">
@@ -1842,7 +1845,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 2 -->
+                       
                         <tr>
                             <td class="feature-name">Full-Service Marketing Experience</td>
                             <td class="status-col">
@@ -1862,7 +1865,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 3 -->
+                    
                         <tr>
                             <td class="feature-name">In-house Marketing and Production Team</td>
                             <td class="status-col">
@@ -1882,7 +1885,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 4 -->
+                  
                         <tr>
                             <td class="feature-name">AI-Led Marketing Expertise</td>
                             <td class="status-col">
@@ -1902,7 +1905,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 5 -->
+                   
                         <tr>
                             <td class="feature-name">Cutting-Edge Tech Adoption</td>
                             <td class="status-col">
@@ -1922,7 +1925,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 6 -->
+                        
                         <tr>
                             <td class="feature-name">Niche Expertise in Every Industry</td>
                             <td class="status-col">
@@ -1942,7 +1945,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 7 -->
+                      
                         <tr>
                             <td class="feature-name">Cost Efficiency and ROI Delivery</td>
                             <td class="status-col">
@@ -1962,7 +1965,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 8 -->
+                    
                         <tr>
                             <td class="feature-name">Accurate Conversion Tracking</td>
                             <td class="status-col">
@@ -1982,7 +1985,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </td>
                         </tr>
 
-                        <!-- Row 9 -->
+                  
                         <tr>
                             <td class="feature-name">Known &amp; Recommended Across Dubai</td>
                             <td class="status-col">
@@ -2006,10 +2009,11 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-</section>
+</section>-->
+
 <?php
 $reviewSection = [
-    'title' =>  "What Our Clients Say About Us",
+    'title' =>  "What Our Clients Say",
     'bgClass' => 'bg-black', // optional custom class
 ];
 include __DIR__ . '/component/client_reviews.php';
@@ -2720,7 +2724,7 @@ include __DIR__ . '/component/client_reviews.php';
     </div>
 </section>
 
-<?php include __DIR__ . '/component/client-ratings.php'; ?>
+
 
 
 

@@ -566,7 +566,7 @@
     </div>
 </section>
 
-<section class="premium-organic-cta-section">
+<!--<section class="premium-organic-cta-section">
     <div class="container">
         <div class="organic-cta-card">
             <div class="organic-cta-content">
@@ -605,7 +605,7 @@
             </div>
         </div>
     </div>
-</section>
+</section>-->
 
 <section class="ppc-why-choose-section">
     <div class="container">
@@ -761,6 +761,9 @@
         </div>
     </div>
 </section>
+
+<?php include __DIR__ . '/../component/client-ratings.php'; ?>
+
 <section class="premium-showcase-section">
     <div class="premium-showcase-container container">
         <div class="row">
@@ -1394,211 +1397,6 @@
     </div>
 </section>
 
-<section class="agency-comparison-section">
-    <div class="container">
-        <!-- Section Header -->
-        <div class="agency-comparison-header">
-            <h2 class="agency-comparison-title">BrandStory vs Other PPC Agencies: The Real Difference</h2>
-        </div>
-
-        <!-- Comparison Table Card -->
-        <div class="agency-comparison-card">
-            <div class="agency-comparison-table-wrap">
-                <table class="agency-comparison-table">
-                    <thead>
-                        <tr>
-                            <th>Feature / Service</th>
-                            <th>BrandStory</th>
-                            <th>Agency 1</th>
-                            <th>Agency 2</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Row 1 -->
-                        <tr>
-                            <td class="feature-name">Dubai &amp; UAE PPC Expertise</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 2 -->
-                        <tr>
-                            <td class="feature-name">Full-Service PPC Management Experience</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 3 -->
-                        <tr>
-                            <td class="feature-name">In-house Ad Creative &amp; Copywriting Team</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 4 -->
-                        <tr>
-                            <td class="feature-name">AI-Led Bidding &amp; Campaign Optimization</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 5 -->
-                        <tr>
-                            <td class="feature-name">Landing Page &amp; Conversion Optimization</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 6 -->
-                        <tr>
-                            <td class="feature-name">Google, Meta, LinkedIn, & TikTok Ads</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 7 -->
-                        <tr>
-                            <td class="feature-name">Low Cost Per Lead and ROI Delivery</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 8 -->
-                        <tr>
-                            <td class="feature-name">Accurate Click, Lead & Conversion Tracking</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-
-                        <!-- Row 9 -->
-                        <tr>
-                            <td class="feature-name">Known &amp; Recommended Across Dubai</td>
-                            <td class="status-col">
-                                <span class="comparison-icon-check">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                            <td class="status-col">
-                                <span class="comparison-icon-cross">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                </span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</section>
 
 <?php
 $reviewSection = [
