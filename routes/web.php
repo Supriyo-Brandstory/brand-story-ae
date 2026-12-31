@@ -198,7 +198,7 @@ Route::get('/graphic-design-company-in-abu-dhabi', 'FrontendController@graphicde
 Route::get('/mobile-app-development-company-in-abu-dhabi', 'FrontendController@mobileappdevelopmentcompanyinabudhabi', 'mobileappdevelopmentcompanyinabudhabi');
 Route::get('/mobile-app-development-in-dubai', 'FrontendController@mobileappdevelopmentindubai', 'mobileappdevelopmentindubai');
 Route::get('/mobile-app-marketing-dubai', 'FrontendController@mobileappmarketingdubai', 'mobileappmarketingdubai');
-Route::get('/new-about-us', 'FrontendController@newaboutus', 'newaboutus');
+// Route::get('/new-about-us', 'FrontendController@newaboutus', 'newaboutus');
 Route::get('/performance-marketing-agency-in-dubai-uae', 'FrontendController@performancemarketing', 'performancemarketing');
 // Route::get('/performance-marketing-2', 'FrontendController@performancemarketing', 'performancemarketing2');
 Route::get('/ppc-company-in-abu-dhabi', 'FrontendController@ppccompanyinabudhabi', 'ppccompanyinabudhabi');
