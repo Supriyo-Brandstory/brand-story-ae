@@ -365,6 +365,16 @@ class FrontendController extends Controller
         $meta = [];
         return $this->view('services', ['meta' => $meta]);
     }
+
+    public function ourClients()
+    {
+        $meta = [
+            'classname' => 'our-clients-page',
+            'title' => 'Our Clients | Trusted by 950+ Brands | BrandStory Dubai',
+            'description' => 'Explore the 950+ leading brands and businesses across Dubai, UAE, and global markets that trust BrandStory for SEO, PPC, branding, and digital growth.',
+        ];
+        return $this->view('our-clients', ['meta' => $meta]);
+    }
     // service 
     public function socialMediaMarketingDubai()
     {
