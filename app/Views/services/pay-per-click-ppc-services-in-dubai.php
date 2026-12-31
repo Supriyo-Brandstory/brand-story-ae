@@ -47,199 +47,355 @@
 
 <section class="new-client-section">
     <div class="container">
-        <h2 class="text-left mb-5 text-white">Trusted by Visionary Brands</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+            <h2 class="text-left mb-0 text-white">Trusted by Visionary Brands</h2>
+            <a href="/our-clients/" class="bs-see-all-clients-btn">See All Clients <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <?php include __DIR__ . '/../component/client_section.php' ?>
     </div>
 </section>
 
-<div class="strategy-scroll-outer" id="strategyScrollOuter">
-    <div class="strategy-scroll-sticky">
-        <section class="premium-strategy-section">
-            <!-- Header Container for Title alignment -->
-            <div class="premium-strategy-header-container">
-                <h2 class="premium-strategy-title">Our PPC Services in Dubai, UAE</h2>
+<section class="premium-services-section ppc-services-redesign">
+    <div class="container">
+        <h2 class="premium-services-title">Our PPC Services in Dubai, UAE</h2>
+        <div class="row g-4">
+            <!-- Card 1: Search Engine Marketing -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Search Engine <br>Marketing (SEM)</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Search Engine Marketing (SEM) is one of the fastest, most effective ways to get your business seen on Search Engine Results Pages (SERPs) and reach high-intent audiences at the right time.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
             </div>
-            
-            <!-- Banner Image Wrapper -->
-            <div class="premium-strategy-banner-wrap">
-                <img src="<?= base_url('assets/images/digitalmarketing-4.webp') ?>" width="4096" height="2730" loading="lazy" decoding="async" alt="PPC Services in Dubai" class="premium-strategy-banner">
-                <div class="premium-strategy-banner-overlay"></div>
+
+            <!-- Card 2: Video Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Video Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">The fastest, most engaging way to educate your audience, showcase your brand, and drive real emotional connections that turn viewers into loyal customers.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
             </div>
-            
-            <!-- Cards Row -->
-            <div class="premium-strategy-cards-row">
-                <!-- Card 1 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <circle cx="11" cy="11" r="8" style="fill: none !important; stroke: currentColor;"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65" style="fill: none !important; stroke: currentColor;"></line>
-                            <line x1="8" y1="11" x2="14" y2="11" style="fill: none !important; stroke: currentColor;"></line>
-                            <line x1="11" y1="8" x2="11" y2="14" style="fill: none !important; stroke: currentColor;"></line>
+
+            <!-- Card 3: Meta Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                         </svg>
                     </div>
-                    <h3 class="strategy-card-title">Search Engine Marketing</h3>
-                    <p class="strategy-card-desc">Search Engine Marketing (SEM) is one of the fastest, most effective ways to get your business seen on Search Engine Results Pages (SERPs). Whether you're looking to promote products or scale in a crowded digital marketplace, SEM puts your brand in front of the right audience at the right time.</p>
-                    <ul class="strategy-card-list">
-                        <li>Promotes products/services on SERPs</li>
-                        <li>Targets audiences at the right time</li>
-                        <li>Proven strategy for measurable growth</li>
-                    </ul>
-                </div>
-                <!-- Card 2 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <polygon points="23 7 16 12 23 17 23 7" style="fill: none !important; stroke: currentColor;"></polygon>
-                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" style="fill: none !important; stroke: currentColor;"></rect>
-                            <circle cx="8" cy="12" r="2" style="fill: none !important; stroke: currentColor;"></circle>
-                        </svg>
+                    <h3 class="service-card-title">Meta Ads <br>(Facebook &amp; Instagram)</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Reach over 90% of UAE internet users with goal-driven Facebook and Instagram ad campaigns tailored by location, demographics, and buyer intent.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
                     </div>
-                    <h3 class="strategy-card-title">Video Ads</h3>
-                    <p class="strategy-card-desc">It's the fastest, most engaging way to educate your audience, showcase your brand, and drive real emotional connections. Video ads don't just inform- they make your brand feel personal and relatable, turning viewers into loyal customers. Storytelling that sells and outperforms other formats.</p>
-                    <ul class="strategy-card-list">
-                        <li>Drives real emotional connections</li>
-                        <li>High engagement storytelling format</li>
-                        <li>Educates and converts target audiences</li>
-                    </ul>
-                </div>
-                <!-- Card 3 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" style="fill: none !important; stroke: currentColor;"></path>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Meta Ads</h3>
-                    <p class="strategy-card-desc">More than 90% of internet users are active on social media in Dubai and across UAE. We design social media ad campaigns with specific goals and objectives to target your audience based on their location, demographic, and profile information. Connect with the right people with Facebook and Instagram ads.</p>
-                    <ul class="strategy-card-list">
-                        <li>Facebook and Instagram advertising</li>
-                        <li>Precise demographic & location targeting</li>
-                        <li>Connects business with right customers</li>
-                    </ul>
-                </div>
-                <!-- Card 4 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <path d="M4 4l11.733 16h4.267l-11.733 -16z" style="fill: none !important; stroke: currentColor;"></path>
-                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" style="fill: none !important; stroke: currentColor;"></path>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Twitter Ads</h3>
-                    <p class="strategy-card-desc">Twitter (now X) remains one of the most influential social media platforms for businesses looking to engage with targeted audiences. One of the key advantages of Twitter Ads is the ability to promote individual tweets, enabling businesses to tailor each campaign to a specific audience segment.</p>
-                    <ul class="strategy-card-list">
-                        <li>Engage with professional audiences</li>
-                        <li>Promote tweets to target segments</li>
-                        <li>Interest & location-based targeting</li>
-                    </ul>
-                </div>
-                <!-- Card 5 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" style="fill: none !important; stroke: currentColor;"></path>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">TikTok Ads</h3>
-                    <p class="strategy-card-desc">TikTok has redefined how brands connect with audiences through short-form video that feels creative and impossible to scroll past. With ad formats like In-Feed Ads, TopView placements, and Branded Challenges, TikTok pulls customers into the conversation and rewards engagement.</p>
-                    <ul class="strategy-card-list">
-                        <li>Creative short-form video ads</li>
-                        <li>In-feed & TopView placements</li>
-                        <li>Deep engagement algorithm rewards</li>
-                    </ul>
-                </div>
-                <!-- Card 6 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" style="fill: none !important; stroke: currentColor;"></path>
-                            <rect x="2" y="9" width="4" height="12" style="fill: none !important; stroke: currentColor;"></rect>
-                            <circle cx="4" cy="4" r="2" style="fill: none !important; stroke: currentColor;"></circle>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">LinkedIn Ads</h3>
-                    <p class="strategy-card-desc">LinkedIn is the world's premier B2B marketing platform, built specifically for professional outreach. With LinkedIn Ads, your business connects directly with industry leaders, senior professionals, and decision-makers who actively influence purchasing power through precise targeting.</p>
-                    <ul class="strategy-card-list">
-                        <li>Premier B2B marketing platform</li>
-                        <li>Target industry leaders & decision-makers</li>
-                        <li>Filter by title, industry & company size</li>
-                    </ul>
-                </div>
-                <!-- Card 7 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <circle cx="11" cy="11" r="8" style="fill: none !important; stroke: currentColor;"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65" style="fill: none !important; stroke: currentColor;"></line>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Search Ads</h3>
-                    <p class="strategy-card-desc">Search Ads put your business in front of high-intent audiences actively searching for what you offer. Unlike passive advertising, Search Ads capture demand at the exact moment a potential customer is looking to buy, book, or learn more, maximizing your relevance.</p>
-                    <ul class="strategy-card-list">
-                        <li>Captures high-intent search queries</li>
-                        <li>Matches user search intent precisely</li>
-                        <li>Maximizes return on investment (ROI)</li>
-                    </ul>
-                </div>
-                <!-- Card 8 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" style="fill: none !important; stroke: currentColor;"></rect>
-                            <line x1="21" y1="12" x2="3" y2="12" style="fill: none !important; stroke: currentColor;"></line>
-                            <line x1="12" y1="3" x2="12" y2="21" style="fill: none !important; stroke: currentColor;"></line>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Display Ads</h3>
-                    <p class="strategy-card-desc">Display Ads are visually engaging banner advertisements (text, image, or video). They put your brand in front of audiences across millions of websites, Gmail, YouTube, Facebook, and mobile apps, proactively building awareness and keeping your brand top-of-mind.</p>
-                    <ul class="strategy-card-list">
-                        <li>Visually engaging banner placements</li>
-                        <li>Reaches millions of websites & apps</li>
-                        <li>Proactively builds brand awareness</li>
-                    </ul>
-                </div>
-                <!-- Card 9 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <circle cx="9" cy="21" r="1" style="fill: none !important; stroke: currentColor;"></circle>
-                            <circle cx="20" cy="21" r="1" style="fill: none !important; stroke: currentColor;"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" style="fill: none !important; stroke: currentColor;"></path>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Shopping Ads</h3>
-                    <p class="strategy-card-desc">Want to turn browsers into buyers? Shopping Ads put your products front and center with images, prices, and ratings right where high-intent shoppers search. Because users see exactly what you offer before clicking, you attract more qualified traffic and boost e-commerce sales.</p>
-                    <ul class="strategy-card-list">
-                        <li>Showcase product image, price & rating</li>
-                        <li>Attracts highly qualified buyers</li>
-                        <li>Ideal for e-commerce growth</li>
-                    </ul>
-                </div>
-                <!-- Card 10 -->
-                <div class="premium-strategy-card">
-                    <div class="strategy-card-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: currentColor;">
-                            <path d="M21.5 2v6h-6" style="fill: none !important; stroke: currentColor;"></path>
-                            <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" style="fill: none !important; stroke: currentColor;"></path>
-                        </svg>
-                    </div>
-                    <h3 class="strategy-card-title">Remarketing Ads</h3>
-                    <p class="strategy-card-desc">Most website visitors don't convert on their first visit. Remarketing Ads reconnect with users who have already explored your website, used your app, or engaged with your brand elsewhere, yielding higher conversion rates and lower cost per acquisition.</p>
-                    <ul class="strategy-card-list">
-                        <li>Reconnect with past website visitors</li>
-                        <li>Targeted display and search ads</li>
-                        <li>Lowers cost per acquisition (CPA)</li>
-                    </ul>
-                </div>
+                </a>
             </div>
-            <!-- Progress Bar at bottom of section -->
-            <div class="strategy-progress-bar-wrap">
-                <div class="strategy-progress-bar" id="strategyProgressBar"></div>
+
+            <!-- Card 4: Twitter Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Twitter (X) Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Engage influential and professional audiences across Dubai with promoted posts and interest-based targeting tailored to each audience segment.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
             </div>
-        </section>
+
+            <!-- Card 5: TikTok Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">TikTok Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Connect with audiences through creative short-form video formats like In-Feed Ads, TopView placements, and Branded Challenges that drive high engagement.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 6: LinkedIn Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">LinkedIn Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Reach B2B industry leaders, senior professionals, and decision-makers across the UAE with precise targeting by job title, industry, and company size.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 7: Search Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Search Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Capture high-intent demand at the exact moment potential customers are searching to buy, book, or enquire—maximizing relevance and ROI.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 8: Display Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="21" y1="12" x2="3" y2="12"></line>
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Display Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Visually engaging banner placements across millions of websites, Gmail, YouTube, and mobile apps to proactively build awareness and keep your brand top-of-mind.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 9: Shopping Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Shopping Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Showcase your products front and center with images, prices, and ratings where high-intent shoppers search to attract qualified buyers and boost e-commerce sales.</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Card 10: Remarketing Ads -->
+            <div class="col-lg-4 col-md-6">
+                <a href="javascript:void(0);" class="premium-service-card uniq-contact-lead-btn">
+                    <div class="service-card-icon">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6"></path>
+                            <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-card-title">Remarketing Ads</h3>
+                    <div class="service-card-hover-details">
+                        <p class="service-card-desc">Reconnect with past website visitors and engaged prospects across display and search to drive higher conversion rates and lower cost per acquisition (CPA).</p>
+                        <span class="service-card-link">Explore Details <span class="arrow">→</span></span>
+                    </div>
+                </a>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+<style>
+    .ppc-services-redesign.premium-services-section {
+        background-color: #07040F;
+        padding: 80px 0;
+        color: #ffffff;
+        font-family: inherit;
+    }
+
+    .ppc-services-redesign .premium-services-title {
+        line-height: 1.25;
+        color: #ffffff;
+        margin-bottom: 44px;
+        text-align: left;
+    }
+
+    .ppc-services-redesign .premium-service-card {
+        position: relative;
+        display: block;
+        height: 360px;
+        background-color: #1c1c1e;
+        border-radius: 16px;
+        overflow: hidden;
+        padding: 30px;
+        text-decoration: none;
+        transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+        margin-bottom: 10px;
+    }
+
+    .ppc-services-redesign .premium-service-card:hover {
+        background: linear-gradient(135deg, #855BFF 0%, #5633D6 100%);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(133, 91, 255, 0.3);
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-icon {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .ppc-services-redesign .premium-service-card:hover .service-card-icon {
+        right: calc(100% - 30px - 44px);
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-icon svg {
+        width: 44px;
+        height: 44px;
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-title {
+        position: absolute;
+        top: 98px;
+        left: 30px;
+        right: 30px;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #ffffff;
+        margin: 0;
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        transform: translateY(calc(360px - 98px - 30px - 100%));
+    }
+
+    .ppc-services-redesign .premium-service-card:hover .service-card-title {
+        transform: translateY(0);
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-hover-details {
+        position: absolute;
+        top: 170px;
+        left: 30px;
+        right: 30px;
+        bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+        transition-delay: 0s;
+    }
+
+    .ppc-services-redesign .premium-service-card:hover .service-card-hover-details {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition-delay: 0.1s;
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-desc {
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.88);
+        margin: 0 0 15px 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-link {
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .ppc-services-redesign .premium-service-card .service-card-link .arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .ppc-services-redesign .premium-service-card:hover .service-card-link .arrow {
+        transform: translateX(5px);
+    }
+
+    @media (max-width: 767px) {
+        .ppc-services-redesign.premium-services-section {
+            padding: 55px 0;
+        }
+        .ppc-services-redesign .premium-service-card {
+            height: auto;
+            padding: 25px;
+            background: linear-gradient(135deg, #855BFF 0%, #5633D6 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .ppc-services-redesign .premium-service-card .service-card-icon {
+            position: static;
+            align-self: flex-start;
+        }
+        .ppc-services-redesign .premium-service-card .service-card-title {
+            position: static;
+            transform: none;
+            font-size: 20px;
+        }
+        .ppc-services-redesign .premium-service-card .service-card-hover-details {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .ppc-services-redesign .premium-service-card .service-card-desc {
+            margin: 0;
+            -webkit-line-clamp: unset;
+        }
+    }
+</style>
 
 <!-- <div class="bs-trends-section">
         <div class="bs-trends-glow"></div>
@@ -799,94 +955,247 @@
         </div>
     </div>
 </section>
-<section class="ppc-apart-section">
+<section class="ppc-apart-split-section">
     <div class="container">
-        <div class="ppc-apart-header">
-            <h2 class="ppc-apart-title text-white">What Sets Us Apart as a Leading PPC Agency</span></h2>
-            <p class="ppc-apart-subtitle">We don’t just run ads, we build campaigns that deliver measurable ROI. Here's how we deliver results that competitors can't match.</p>
-        </div>
-
-        <div class="ppc-apart-grid">
-
-            <!-- Card 1 -->
-            <div class="ppc-apart-card ppc-apart-card--active" data-index="0">
-                <div class="ppc-apart-card-inner">
-                    <div class="ppc-apart-card-top">
-                        <div class="ppc-apart-card-heading">
-                            <span class="ppc-apart-num">01</span>
-                            <h3 class="ppc-apart-card-title">Increased ROI</h3>
-                        </div>
-                        <div class="ppc-apart-arrow">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-                    <div class="ppc-apart-card-body">
-                        <img class="ppc-apart-img" src="/assets/images/service/ppc/ppc-dubai-service1.png" width="80" height="80" loading="lazy" decoding="async" alt="Increased ROI">
-                        <p class="ppc-apart-desc">Our pay-per-click services in Dubai will help you to plan and control your finances to stay within a budget, thereby improving your ROI. We focus on smart bidding strategies to improve your ad campaigns.</p>
-                    </div>
+        <div class="row align-items-stretch g-4 g-lg-5">
+            <!-- Left Tall Rounded Image (equals right column height on desktop) -->
+            <div class="col-lg-5 d-flex">
+                <div class="ppc-apart-media-card w-100">
+                    <img id="ppcApartActiveImg"
+                         src="<?= base_url('assets/images/service/ppc/ppc-dubai-service1.png') ?>"
+                         width="600" height="600"
+                         loading="lazy" decoding="async"
+                         alt="Increased ROI"
+                         class="ppc-apart-media-img">
                 </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="ppc-apart-card ppc-apart-card--active" data-index="1">
-                <div class="ppc-apart-card-inner">
-                    <div class="ppc-apart-card-top">
-                        <div class="ppc-apart-card-heading">
-                            <span class="ppc-apart-num">02</span>
-                            <h3 class="ppc-apart-card-title">Copyrighted Ads</h3>
+            <!-- Right Heading + Purple-Highlight Accordion -->
+            <div class="col-lg-7 d-flex flex-column justify-content-center">
+                <div class="ppc-apart-right-content">
+                    <h2 class="ppc-apart-split-title">What Sets Us Apart as a <span class="ppc-apart-purple">Leading PPC Agency</span></h2>
+                    <p class="ppc-apart-split-desc">We don’t just run ads, we build campaigns that deliver measurable ROI. Here's how we deliver results that competitors can't match.</p>
+
+                    <div class="ppc-apart-acc-list" id="ppcApartAccList">
+                        <!-- Item 1 (Active by default) -->
+                        <div class="ppc-apart-acc-item is-active" data-img="<?= base_url('assets/images/service/ppc/ppc-dubai-service1.png') ?>" data-alt="Increased ROI">
+                            <button type="button" class="ppc-apart-acc-btn" aria-expanded="true">
+                                <span>Increased ROI</span>
+                                <span class="ppc-apart-acc-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </span>
+                            </button>
+                            <div class="ppc-apart-acc-panel">
+                                <p>Our pay-per-click services in Dubai will help you to plan and control your finances to stay within a budget, thereby improving your ROI. We focus on smart bidding strategies to improve your ad campaigns.</p>
+                            </div>
                         </div>
-                        <div class="ppc-apart-arrow">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+
+                        <!-- Item 2 -->
+                        <div class="ppc-apart-acc-item" data-img="<?= base_url('assets/images/service/ppc/ppc-dubai-service2.png') ?>" data-alt="Copyrighted Ads">
+                            <button type="button" class="ppc-apart-acc-btn" aria-expanded="false">
+                                <span>Copyrighted Ads</span>
+                                <span class="ppc-apart-acc-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </span>
+                            </button>
+                            <div class="ppc-apart-acc-panel">
+                                <p>With Ad copyright service, distinct customised ads can be designed for a greater scope of success and faster growth. Ad copies are designed strategically to connect with the targeted audience and inspire action.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="ppc-apart-card-body">
-                        <img class="ppc-apart-img" src="/assets/images/service/ppc/ppc-dubai-service2.png" width="80" height="80" loading="lazy" decoding="async" alt="Copyrighted Ads">
-                        <p class="ppc-apart-desc">With Ad copyright service, distinct customised ads can be designed for a greater scope of success and faster growth. Ad copies are designed strategically to connect with the targeted audience and inspire action.</p>
+
+                        <!-- Item 3 -->
+                        <div class="ppc-apart-acc-item" data-img="<?= base_url('assets/images/service/ppc/ppc-dubai-service3.png') ?>" data-alt="Regular Campaign Management Reports">
+                            <button type="button" class="ppc-apart-acc-btn" aria-expanded="false">
+                                <span>Regular Campaign Management Reports</span>
+                                <span class="ppc-apart-acc-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </span>
+                            </button>
+                            <div class="ppc-apart-acc-panel">
+                                <p>Effective PPC advertising goes beyond just setting up ads, it requires consistent monitoring, analysis, and fine-tuning. Our team ensures your ads are optimized for maximum clicks, conversions, CTR, and ROAS.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="ppc-apart-acc-item" data-img="<?= base_url('assets/images/service/ppc/ppc-dubai-service4.png') ?>" data-alt="Best Paid Traffic">
+                            <button type="button" class="ppc-apart-acc-btn" aria-expanded="false">
+                                <span>Best Paid Traffic</span>
+                                <span class="ppc-apart-acc-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </span>
+                            </button>
+                            <div class="ppc-apart-acc-panel">
+                                <p>We ensure that our ad campaign plans divert only the best of the paid traffic to your website. Each click made from PPC ads is backed by data-driven insights and brings you closer to your valuable audience.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Card 3 -->
-            <div class="ppc-apart-card" data-index="2">
-                <div class="ppc-apart-card-inner">
-                    <div class="ppc-apart-card-top">
-                        <div class="ppc-apart-card-heading">
-                            <span class="ppc-apart-num">03</span>
-                            <h3 class="ppc-apart-card-title">Regular Campaign Management Reports</h3>
-                        </div>
-                        <div class="ppc-apart-arrow">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-                    <div class="ppc-apart-card-body">
-                        <img class="ppc-apart-img" src="/assets/images/service/ppc/ppc-dubai-service3.png" width="80" height="80" loading="lazy" decoding="async" alt="Campaign Management Reports">
-                        <p class="ppc-apart-desc">Effective PPC advertising goes beyond just setting up ads, it requires consistent monitoring, analysis, and fine-tuning. Our team ensures your ads are optimized for maximum clicks, conversions, CTR, and ROAS.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="ppc-apart-card" data-index="3">
-                <div class="ppc-apart-card-inner">
-                    <div class="ppc-apart-card-top">
-                        <div class="ppc-apart-card-heading">
-                            <span class="ppc-apart-num">04</span>
-                            <h3 class="ppc-apart-card-title">Best Paid Traffic</h3>
-                        </div>
-                        <div class="ppc-apart-arrow">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-                    <div class="ppc-apart-card-body">
-                        <img class="ppc-apart-img" src="/assets/images/service/ppc/ppc-dubai-service4.png" width="80" height="80" loading="lazy" decoding="async" alt="Best Paid Traffic">
-                        <p class="ppc-apart-desc">We ensure that our ad campaign plans divert only the best of the paid traffic to your website. Each click made from PPC ads is backed by data-driven insights and brings you closer to your valuable audience.</p>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
 </section>
+
+<style>
+    .ppc-apart-split-section {
+        background: #07040F;
+        padding: 80px 0;
+        color: #ffffff;
+    }
+
+    .ppc-apart-media-card {
+        position: relative;
+        height: 100%;
+        min-height: 360px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #1b1136 0%, #100921 100%);
+        border: 1px solid rgba(133, 91, 255, 0.25);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .ppc-apart-media-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: opacity 0.25s ease;
+    }
+
+    .ppc-apart-split-title {
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 700;
+        line-height: 1.22;
+        color: #ffffff;
+        margin: 0 0 14px;
+    }
+
+    .ppc-apart-purple {
+        color: #a78bfa;
+    }
+
+    .ppc-apart-split-desc {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: rgba(226, 222, 240, 0.78);
+        margin: 0 0 26px;
+    }
+
+    .ppc-apart-acc-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ppc-apart-acc-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ppc-apart-acc-item.is-active {
+        border-bottom-color: transparent;
+    }
+
+    .ppc-apart-acc-btn {
+        width: 100%;
+        background: transparent;
+        border: none;
+        padding: 16px 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 600;
+        color: #e5e7eb;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.25s ease, color 0.25s ease, padding 0.25s ease;
+    }
+
+    .ppc-apart-acc-btn:hover {
+        color: #ffffff;
+    }
+
+    .ppc-apart-acc-item.is-active .ppc-apart-acc-btn {
+        background: linear-gradient(90deg, #855BFF 0%, #6d28d9 100%);
+        color: #ffffff;
+        padding: 14px 18px;
+        box-shadow: 0 8px 22px rgba(133, 91, 255, 0.3);
+    }
+
+    .ppc-apart-acc-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+    }
+
+    .ppc-apart-acc-item.is-active .ppc-apart-acc-icon {
+        transform: rotate(180deg);
+    }
+
+    .ppc-apart-acc-panel {
+        display: none;
+        padding: 16px 18px 18px;
+    }
+
+    .ppc-apart-acc-item.is-active .ppc-apart-acc-panel {
+        display: block;
+    }
+
+    .ppc-apart-acc-panel p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: rgba(226, 222, 240, 0.84);
+    }
+
+    @media (max-width: 991px) {
+        .ppc-apart-split-section {
+            padding: 58px 0;
+        }
+        .ppc-apart-media-card {
+            min-height: 280px;
+            height: 280px;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const items = document.querySelectorAll('#ppcApartAccList .ppc-apart-acc-item');
+        const activeImg = document.getElementById('ppcApartActiveImg');
+
+        items.forEach(item => {
+            const btn = item.querySelector('.ppc-apart-acc-btn');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                const isOpen = item.classList.contains('is-active');
+                items.forEach(el => {
+                    el.classList.remove('is-active');
+                    const b = el.querySelector('.ppc-apart-acc-btn');
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    item.classList.add('is-active');
+                    btn.setAttribute('aria-expanded', 'true');
+                    const nextSrc = item.getAttribute('data-img');
+                    const nextAlt = item.getAttribute('data-alt') || '';
+                    if (activeImg && nextSrc && activeImg.getAttribute('src') !== nextSrc) {
+                        activeImg.style.opacity = '0.25';
+                        setTimeout(() => {
+                            activeImg.setAttribute('src', nextSrc);
+                            activeImg.setAttribute('alt', nextAlt);
+                            activeImg.style.opacity = '1';
+                        }, 150);
+                    }
+                }
+            });
+        });
+    })();
+</script>
 <!-- Best PPC Agency section -->
 <section class="brandstory-choose-us-section">
   <div class="container">
@@ -1028,129 +1337,7 @@
     </div>
 </section>-->
 
-<section class="mumbai-services-section" id="services">
-    <div class="container">
-        <div class="row">
-            <!-- Heading Column -->
-            <div class="col-12">
-                <span class="mumbai-services-subhead">— WHY INVEST</span>
-                <h2 class="mumbai-services-title">Why Invest in Pay-Per-Click Ads?</h2>
-                <p class="mumbai-services-desc">
-                    Investing in Pay-Per-Click ads ensures immediate visibility and results by targeting high-intent audiences. It offers full control over budget, reach, and campaign performance for maximum ROI.
-                </p>
-               
-                
-                <span class="mumbai-services-label">Key Benefits of PPC</span>
-            </div>
-        </div>
 
-        <!-- 3x2 Grid of Service Cards -->
-        <div class="mumbai-services-grid">
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Customers Are Already Online</h3>
-                <p class="mumbai-service-card-desc">
-                    Did you know 11.3 million people in the UAE are online? That is 99% of the population. Your business has millions of chances to be found. PPC marketing in Dubai helps you reach, attract, engage, and convert potential customers.
-                </p>
-            </div>
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Immediate Visibility</h3>
-                <p class="mumbai-service-card-desc">
-                    PPC advertising in Dubai is an ideal to give your audience the first look of your brand. Since your PPC ads will appear above the search engine results, this is first thing that the viewers will lay their eyes upon. And the first option converts better than the next one.
-                </p>
-            </div>
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Pull Quality Traffic</h3>
-                <p class="mumbai-service-card-desc">
-                     Google Ads brings traffic to your website and business through Google PPC ads like search advertising, display advertising, video advertising, shopping ads or mobile app advertising instead of pushing a product to consumers like traditional advertising.
-                </p>
-            </div>
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Higher Conversion Rates</h3>
-                <p class="mumbai-service-card-desc">
-                    It is a proven fact that search advertising traffic is the most likely to convert than other sources of inbound traffic. Our team of google adwords management Dubai will place the PPC ads are strategically positioned in search engine result pages to win maximum conversions.
-                </p>
-            </div>
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Increased Sales & ROI</h3>
-                <p class="mumbai-service-card-desc">
-                    Business owners love PPC ads because of its instant impact on revenue and turnover for any business. All the business must do it offer quality products or services and PPC ads will put it out for the world to see and convert into a sale.
-                </p>
-            </div>
-            <div class="mumbai-service-card">
-                <h3 class="mumbai-service-card-title">Measurable Campaign Results</h3>
-                <p class="mumbai-service-card-desc">
-                    With Brandstory PPC Agency Dubai, the spend and the ROI is easily measurable. PPC ads, keywords, placement of ads, can be tracked and measured. This metric helps in identifying which component is driving the maximum return and help experts take informed decisions about googe adwords campaign management.
-                </p>
-            </div>
-            
-            <!-- Extra services (Shown when View More is clicked) -->
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">More Advertising Scope</h3>
-                <p class="mumbai-service-card-desc">
-                    PPC advertising formats from Brandstory have more scope and options to generate better results than regular ad listings. The variety of options allow advertisers to add maximum value to the PPC ads such as installing extensions like site links, call tracking, message, rich snippet and even customer reviews.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Algorithm Independence</h3>
-                <p class="mumbai-service-card-desc">
-                    Unlike organic search listings which are affected by Google algorithm updates, PPC advertising formats are stable and independent. This ensures your visibility remains constant without sudden drops in traffic.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Build SEO Strategy</h3>
-                <p class="mumbai-service-card-desc">
-                    Our ppc management services Dubai can help build <a href="/seo-services-company-in-dubai/" style="color:#ffffff; text-decoration:underline;">SEO</a> for company’s marketing efforts through PPC ads. This is performed by identifying the search keywords that are most relevant to your business. These keywords are decided by their ability to bring in most conversions for your business.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Educate Potential Customers</h3>
-                <p class="mumbai-service-card-desc">
-                    Our ppc advertising company Dubai will build PPC ads campaigns that not only inform customers but also educate them. The results they find in their searches help them take informed decisions. PPC ad campaigns reached out to potential customers, educates them and gains their trust in your brand.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Drive Offline & Store Sales</h3>
-                <p class="mumbai-service-card-desc">
-                    Our ppc management services Dubai believes that PPC ads can play key role not only in driving online but offline sales as well. If the customer likes what he sees, he will visit the physical location of the item at the store of the seller. Even if the transaction did not complete online, the purchase journey begins with the PPC ad.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Smart Competitive Advantage</h3>
-                <p class="mumbai-service-card-desc">
-                    Although big businesses may be ready to sell out big amounts for pay per click ads, less popular businesses can still compete with them. You can use target niche keywords that are less popular being missed out by your competitors. Smarty strategy and critical thinking helps in ad design businesses to gain advantage over big competitors through google adwords management Dubai
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Real-Time Performance Picture</h3>
-                <p class="mumbai-service-card-desc">
-                    Advertisement in print or television media cannot be changed instantly if results are not seen. With PPC ads, results are seen in real-time and immediate adjustments can be made to the campaign if they are not satisfactory. This way losses can be cut-off right away and scope for conversions can be increased.
-                </p>
-            </div>
-            <div class="mumbai-service-card mumbai-service-extra d-none">
-                <h3 class="mumbai-service-card-title">Demographic & Interest Targeting</h3>
-                <p class="mumbai-service-card-desc">
-                    As and advertiser, our PPC campaigns allow for very specific forms of targeting. Our ppc experts can target ads towards certain demographics, locations, or with only fixed keywords. Our ppc solution also target consumers based on their online interests and behaviours. PPC ads have the advantage of greater precision than the traditional marketing methods
-                </p>
-            </div>
-        </div>
-
-        <!-- View More & Subsection -->
-        <div class="row">
-            <div class="col-12">
-                <div class="mumbai-view-more-container mt-2 mb-4">
-                    <a href="javascript:void(0);" class="mumbai-btn-view-more">
-                        <span>View More</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </a>
-                </div>
-                
-                
-            </div>
-        </div>
-    </div>
-</section>
 <section class="premium-cs-section">
     <div class="container">
         <!-- Header row -->
@@ -1311,6 +1498,129 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="mumbai-services-section" id="services">
+    <div class="container">
+        <div class="row">
+            <!-- Heading Column -->
+            <div class="col-12">
+                <span class="mumbai-services-subhead">— WHY INVEST</span>
+                <h2 class="mumbai-services-title">Why Invest in Pay-Per-Click Ads?</h2>
+                <p class="mumbai-services-desc">
+                    Investing in Pay-Per-Click ads ensures immediate visibility and results by targeting high-intent audiences. It offers full control over budget, reach, and campaign performance for maximum ROI.
+                </p>
+               
+                
+                <span class="mumbai-services-label">Key Benefits of PPC</span>
+            </div>
+        </div>
+
+        <!-- 3x2 Grid of Service Cards -->
+        <div class="mumbai-services-grid">
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Customers Are Already Online</h3>
+                <p class="mumbai-service-card-desc">
+                    Did you know 11.3 million people in the UAE are online? That is 99% of the population. Your business has millions of chances to be found. PPC marketing in Dubai helps you reach, attract, engage, and convert potential customers.
+                </p>
+            </div>
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Immediate Visibility</h3>
+                <p class="mumbai-service-card-desc">
+                    PPC advertising in Dubai is an ideal to give your audience the first look of your brand. Since your PPC ads will appear above the search engine results, this is first thing that the viewers will lay their eyes upon. And the first option converts better than the next one.
+                </p>
+            </div>
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Pull Quality Traffic</h3>
+                <p class="mumbai-service-card-desc">
+                     Google Ads brings traffic to your website and business through Google PPC ads like search advertising, display advertising, video advertising, shopping ads or mobile app advertising instead of pushing a product to consumers like traditional advertising.
+                </p>
+            </div>
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Higher Conversion Rates</h3>
+                <p class="mumbai-service-card-desc">
+                    It is a proven fact that search advertising traffic is the most likely to convert than other sources of inbound traffic. Our team of google adwords management Dubai will place the PPC ads are strategically positioned in search engine result pages to win maximum conversions.
+                </p>
+            </div>
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Increased Sales & ROI</h3>
+                <p class="mumbai-service-card-desc">
+                    Business owners love PPC ads because of its instant impact on revenue and turnover for any business. All the business must do it offer quality products or services and PPC ads will put it out for the world to see and convert into a sale.
+                </p>
+            </div>
+            <div class="mumbai-service-card">
+                <h3 class="mumbai-service-card-title">Measurable Campaign Results</h3>
+                <p class="mumbai-service-card-desc">
+                    With Brandstory PPC Agency Dubai, the spend and the ROI is easily measurable. PPC ads, keywords, placement of ads, can be tracked and measured. This metric helps in identifying which component is driving the maximum return and help experts take informed decisions about googe adwords campaign management.
+                </p>
+            </div>
+            
+            <!-- Extra services (Shown when View More is clicked) -->
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">More Advertising Scope</h3>
+                <p class="mumbai-service-card-desc">
+                    PPC advertising formats from Brandstory have more scope and options to generate better results than regular ad listings. The variety of options allow advertisers to add maximum value to the PPC ads such as installing extensions like site links, call tracking, message, rich snippet and even customer reviews.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Algorithm Independence</h3>
+                <p class="mumbai-service-card-desc">
+                    Unlike organic search listings which are affected by Google algorithm updates, PPC advertising formats are stable and independent. This ensures your visibility remains constant without sudden drops in traffic.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Build SEO Strategy</h3>
+                <p class="mumbai-service-card-desc">
+                    Our ppc management services Dubai can help build <a href="/seo-services-company-in-dubai/" style="color:#ffffff; text-decoration:underline;">SEO</a> for company’s marketing efforts through PPC ads. This is performed by identifying the search keywords that are most relevant to your business. These keywords are decided by their ability to bring in most conversions for your business.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Educate Potential Customers</h3>
+                <p class="mumbai-service-card-desc">
+                    Our ppc advertising company Dubai will build PPC ads campaigns that not only inform customers but also educate them. The results they find in their searches help them take informed decisions. PPC ad campaigns reached out to potential customers, educates them and gains their trust in your brand.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Drive Offline & Store Sales</h3>
+                <p class="mumbai-service-card-desc">
+                    Our ppc management services Dubai believes that PPC ads can play key role not only in driving online but offline sales as well. If the customer likes what he sees, he will visit the physical location of the item at the store of the seller. Even if the transaction did not complete online, the purchase journey begins with the PPC ad.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Smart Competitive Advantage</h3>
+                <p class="mumbai-service-card-desc">
+                    Although big businesses may be ready to sell out big amounts for pay per click ads, less popular businesses can still compete with them. You can use target niche keywords that are less popular being missed out by your competitors. Smarty strategy and critical thinking helps in ad design businesses to gain advantage over big competitors through google adwords management Dubai
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Real-Time Performance Picture</h3>
+                <p class="mumbai-service-card-desc">
+                    Advertisement in print or television media cannot be changed instantly if results are not seen. With PPC ads, results are seen in real-time and immediate adjustments can be made to the campaign if they are not satisfactory. This way losses can be cut-off right away and scope for conversions can be increased.
+                </p>
+            </div>
+            <div class="mumbai-service-card mumbai-service-extra d-none">
+                <h3 class="mumbai-service-card-title">Demographic & Interest Targeting</h3>
+                <p class="mumbai-service-card-desc">
+                    As and advertiser, our PPC campaigns allow for very specific forms of targeting. Our ppc experts can target ads towards certain demographics, locations, or with only fixed keywords. Our ppc solution also target consumers based on their online interests and behaviours. PPC ads have the advantage of greater precision than the traditional marketing methods
+                </p>
+            </div>
+        </div>
+
+        <!-- View More & Subsection -->
+        <div class="row">
+            <div class="col-12">
+                <div class="mumbai-view-more-container mt-2 mb-4">
+                    <a href="javascript:void(0);" class="mumbai-btn-view-more">
+                        <span>View More</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                
+                
             </div>
         </div>
     </div>

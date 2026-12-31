@@ -42,4 +42,28 @@
         <div class="new-client-logo-wrap"><img src="<?= base_url('assets/images/clients/logo-13.webp')?>" alt="Our beloved client - Uno Capital" class="new-client-logo" loading="lazy" decoding="async" width="140" height="50"></div>
       </div>
     </div>
+    <style>
+      .bs-see-all-clients-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        background: rgba(133, 91, 255, 0.14);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      }
+      .bs-see-all-clients-btn:hover {
+        background: #855BFF;
+        border-color: #855BFF;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(133, 91, 255, 0.35);
+      }
+    </style>
 

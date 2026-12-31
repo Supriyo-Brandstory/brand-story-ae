@@ -4,21 +4,33 @@ $bcCleanPath = trim(parse_url($bcCurrentUrl, PHP_URL_PATH) ?? '', '/');
 $bcIsArabic = function_exists('is_arabic_route') && is_arabic_route();
 $bcNormPath = $bcIsArabic ? ltrim(preg_replace('#^ar(?:/|$)#', '', $bcCleanPath), '/') : $bcCleanPath;
 
-// Exclude Home and Blog pages
-$isHomePage = ($bcNormPath === '' || $bcNormPath === 'index.php');
-$isBlogPage = (
-    $bcNormPath === 'blog'
-    || $bcNormPath === 'blogs'
-    || strpos($bcNormPath, 'blog/') === 0
-    || strpos($bcNormPath, 'blogs/') === 0
-);
+// Check for Admin-configured Manual Breadcrumb override first
+$manualBcRecord = function_exists('getManualBreadcrumbForPage') ? getManualBreadcrumbForPage() : null;
+$manualBcItems = null;
+if ($manualBcRecord && !empty($manualBcRecord['items_json'])) {
+    $decodedManual = json_decode((string)$manualBcRecord['items_json'], true);
+    if (is_array($decodedManual) && !empty($decodedManual)) {
+        $manualBcItems = $decodedManual;
+    }
+}
 
-if ($isHomePage || $isBlogPage) {
-    return;
+if ($manualBcItems === null) {
+    // Exclude Home and Blog pages for automatic breadcrumbs
+    $isHomePage = ($bcNormPath === '' || $bcNormPath === 'index.php');
+    $isBlogPage = (
+        $bcNormPath === 'blog'
+        || $bcNormPath === 'blogs'
+        || strpos($bcNormPath, 'blog/') === 0
+        || strpos($bcNormPath, 'blogs/') === 0
+    );
+
+    if ($isHomePage || $isBlogPage) {
+        return;
+    }
 }
 
 $bcSegments = array_values(array_filter(explode('/', $bcNormPath), static fn($s) => $s !== ''));
-if (empty($bcSegments)) {
+if ($manualBcItems === null && empty($bcSegments)) {
     return;
 }
 
@@ -139,37 +151,41 @@ $bcMenuParents = [
     'digital-marketing-agency-in-ras-al-khaimah' => $locParent,
 ];
 
-$bcItems = [
-    ['label' => $bcHomeLabel, 'url' => $bcHomeUrl],
-];
+if ($manualBcItems !== null) {
+    $bcItems = $manualBcItems;
+} else {
+    $bcItems = [
+        ['label' => $bcHomeLabel, 'url' => $bcHomeUrl],
+    ];
 
-if (count($bcSegments) === 1 && isset($bcMenuParents[$bcNormPath])) {
-    foreach ($bcMenuParents[$bcNormPath] as $parentItem) {
-        $bcItems[] = $parentItem;
-    }
-}
-
-$accPath = '';
-$bcSegCount = count($bcSegments);
-foreach ($bcSegments as $idx => $seg) {
-    $accPath .= ($accPath === '' ? '' : '/') . $seg;
-    $isLast = ($idx === $bcSegCount - 1);
-    $label = $bcFormatSegment($seg);
-
-    if ($isLast && $bcIsArabic) {
-        $candidateTitle = !empty($page['title']) ? trim((string)$page['title']) : trim((string)($meta['title'] ?? ''));
-        if ($candidateTitle !== '') {
-            $candidateTitle = trim(explode('|', $candidateTitle)[0]);
-            if (mb_strlen($candidateTitle) <= 70) {
-                $label = $candidateTitle;
-            }
+    if (count($bcSegments) === 1 && isset($bcMenuParents[$bcNormPath])) {
+        foreach ($bcMenuParents[$bcNormPath] as $parentItem) {
+            $bcItems[] = $parentItem;
         }
     }
 
-    $bcItems[] = [
-        'label' => $label,
-        'url'   => $isLast ? null : ($bcPrefix . $accPath . '/'),
-    ];
+    $accPath = '';
+    $bcSegCount = count($bcSegments);
+    foreach ($bcSegments as $idx => $seg) {
+        $accPath .= ($accPath === '' ? '' : '/') . $seg;
+        $isLast = ($idx === $bcSegCount - 1);
+        $label = $bcFormatSegment($seg);
+
+        if ($isLast && $bcIsArabic) {
+            $candidateTitle = !empty($page['title']) ? trim((string)$page['title']) : trim((string)($meta['title'] ?? ''));
+            if ($candidateTitle !== '') {
+                $candidateTitle = trim(explode('|', $candidateTitle)[0]);
+                if (mb_strlen($candidateTitle) <= 70) {
+                    $label = $candidateTitle;
+                }
+            }
+        }
+
+        $bcItems[] = [
+            'label' => $label,
+            'url'   => $isLast ? null : ($bcPrefix . $accPath . '/'),
+        ];
+    }
 }
 ?>
 <nav class="bs-global-breadcrumb" aria-label="Breadcrumb">

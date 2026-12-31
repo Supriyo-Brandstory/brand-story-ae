@@ -21,9 +21,9 @@ Route::get('/api/blogs/search', 'FrontendController@searchBlogs', 'api.blogs.sea
 Route::get('/services', 'FrontendController@services', 'services');
 Route::get('/social-media-marketing-agency-in-dubai', 'FrontendController@socialMediaMarketingDubai', 'socialmediamarketingdubai');
 // Route::get('/digital-marketing-strategy-dubai', 'FrontendController@digitalMarketingStrategyDubai', 'digitalmarketingstrategydubai');
-Route::get('/customlayout-1', 'FrontendController@customlayout_1', 'customlayout_1');
-Route::get('/customlayout-2', 'FrontendController@customlayout_2', 'customlayout_2');
-Route::get('/ecommerce-new', 'FrontendController@ecommerce2', 'ecommerce2');
+// Route::get('/customlayout-1', 'FrontendController@customlayout_1', 'customlayout_1');
+// Route::get('/customlayout-2', 'FrontendController@customlayout_2', 'customlayout_2');
+// Route::get('/ecommerce-new', 'FrontendController@ecommerce2', 'ecommerce2');
 
 Route::get('/seo-services-in-dubai', 'FrontendController@seoServicesDubai', 'seoservicesdubai');
 // Route::get('/seo-services-company-in-dubai', 'FrontendController@seoServicesCompanyDubai', 'seoservicescompanydubai');
@@ -70,10 +70,10 @@ Route::get('/facebook-marketing-agency-in-dubai', 'FrontendController@facebookMa
 
 Route::get('/instagram-advertising-agency-in-dubai', 'FrontendController@instagramMarketingDubai', 'instagrammarketingdubai');
 // Route::get('/instagram-advertising-agency-in-dubai-2', 'FrontendController@instagramMarketingDubai2', 'instagrammarketingdubai2');
-Route::get('/twitter-advertising-dubai', 'FrontendController@twitterMarketingDubai', 'twittermarketingdubai');
-Route::get('/twitter-advertising-dubai-2', 'FrontendController@twitterMarketingDubai2', 'twittermarketingdubai2');
-Route::get('/pinterest-advertising-services-in-dubai', 'FrontendController@pinterestMarketingDubai', 'pinterestmarketingdubai');
-Route::get('/pinterest-advertising-services-in-dubai-2', 'FrontendController@pinterestMarketingDubai2', 'pinterestmarketingdubai2');
+// Route::get('/twitter-advertising-dubai', 'FrontendController@twitterMarketingDubai', 'twittermarketingdubai');
+Route::get('/twitter-advertising-dubai', 'FrontendController@twitterMarketingDubai2', 'twittermarketingdubai2');
+// Route::get('/pinterest-advertising-services-in-dubai', 'FrontendController@pinterestMarketingDubai', 'pinterestmarketingdubai');
+Route::get('/pinterest-advertising-services-in-dubai', 'FrontendController@pinterestMarketingDubai2', 'pinterestmarketingdubai2');
 Route::get('/tiktok-marketing-agency-in-dubai', 'FrontendController@tiktokMarketingDubai', 'tiktokmarketingdubai');
 // Route::get('/seo-audit-services-in-dubai', 'FrontendController@seoAuditServicesInDubai', 'seoauditservicesdubai');
 Route::get('/online-reputation-management-services-in-dubai', 'FrontendController@onlineReputationManagementServicesInDubai', 'onlinereputationmanagementservicesindubai');
@@ -86,8 +86,8 @@ Route::get('/creative-advertising-agency-in-dubai', 'FrontendController@creative
 // Route::get('/creative-advertising-agency-in-dubai-2', 'FrontendController@creativeAdvertisingAgencyDubai2', 'creativeadvertisingagencydubai2');
 Route::get('/wordpress-development-company-in-dubai', 'FrontendController@wordpressDevelopmentCompanyInDubai', 'wordpressdevelopmentcompanyindubai');
 // Route::get('/wordpress-development-company-in-dubai-2', 'FrontendController@wordpressDevelopmentCompanyInDubai2', 'wordpressdevelopmentcompanyindubai2');
-Route::get('/laravel-development-company-in-dubai', 'FrontendController@laravelDevelopmentCompanyInDubai', 'laraveldevelopmentcompanyindubai');
-Route::get('/laravel-development-company-in-dubai-2', 'FrontendController@laravelDevelopmentCompanyInDubai2', 'laraveldevelopmentcompanyindubai2');
+// Route::get('/laravel-development-company-in-dubai', 'FrontendController@laravelDevelopmentCompanyInDubai', 'laraveldevelopmentcompanyindubai');
+Route::get('/laravel-development-company-in-dubai', 'FrontendController@laravelDevelopmentCompanyInDubai2', 'laraveldevelopmentcompanyindubai2');
 Route::get('/angular-development-company-in-dubai', 'FrontendController@angularDevelopmentCompanyInDubai', 'angulardevelopmentcompanyindubai');
 Route::get('/nextjs-development-company-in-dubai', 'FrontendController@nextjsDevelopmentCompanyInDubai', 'nextjsdevelopmentcompanyindubai');
 Route::get('/shopify-development-company-in-dubai', 'FrontendController@shopifyDevelopmentCompanyInDubai', 'shopifydevelopmentcompanyindubai');
@@ -425,6 +425,14 @@ Route::group(['prefix' => '/admin'], function () {
         Route::get('/related-services/{id}/edit', 'Admin\AdminRelatedServiceController@edit', 'admin.related_services.edit');
         Route::post('/related-services/{id}', 'Admin\AdminRelatedServiceController@update', 'admin.related_services.update');
         Route::post('/related-services/{id}/delete', 'Admin\AdminRelatedServiceController@destroy', 'admin.related_services.destroy');
+
+        // Manual Breadcrumbs Management
+        Route::get('/breadcrumbs', 'Admin\AdminBreadcrumbController@index', 'admin.breadcrumbs.index');
+        Route::get('/breadcrumbs/create', 'Admin\AdminBreadcrumbController@create', 'admin.breadcrumbs.create');
+        Route::post('/breadcrumbs', 'Admin\AdminBreadcrumbController@store', 'admin.breadcrumbs.store');
+        Route::get('/breadcrumbs/{id}/edit', 'Admin\AdminBreadcrumbController@edit', 'admin.breadcrumbs.edit');
+        Route::post('/breadcrumbs/{id}', 'Admin\AdminBreadcrumbController@update', 'admin.breadcrumbs.update');
+        Route::post('/breadcrumbs/{id}/delete', 'Admin\AdminBreadcrumbController@destroy', 'admin.breadcrumbs.destroy');
 
         // Enquiries Management
         Route::get('/enquiries', 'Admin\AdminEnquiryController@index', 'admin.enquiries.index');

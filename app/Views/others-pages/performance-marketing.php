@@ -424,7 +424,10 @@
 </section>
 <section class="new-client-section">
     <div class="container">
-        <h2 class="text-left mb-5 text-white">Trusted by Visionary Brands</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+            <h2 class="text-left mb-0 text-white">Trusted by Visionary Brands</h2>
+            <a href="/our-clients/" class="bs-see-all-clients-btn">See All Clients <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <?php include __DIR__ . '/../component/client_section.php' ?>
     </div>
 </section>
