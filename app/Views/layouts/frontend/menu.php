@@ -55,7 +55,7 @@
 
                             </ul>
                             <ul class="w-100">
-                                <li class="li-headeing"><a href="https://www.brandstory.ae/seo-agencies-in-dubai/">Branding Services</a></li>
+                                <li class="li-headeing"><a href="https://www.brandstory.ae/branding-agency-in-dubai/">Branding Services</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/uiux-design.png" alt="UI/UX Design" width="30" height="30" loading="lazy" decoding="async"><a href="/ui-ux-design-company-in-dubai/">UI/UX Design</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/logo-design.png" alt="Logo Design" width="30" height="30" loading="lazy" decoding="async"><a href="/logo-designing-dubai/">Logo Design</a></li>
                                 <li class="d-flex gap-2 align-items-center"><img src="/assets/images/menu/creative-advertising.png" alt="Creative Advertising" width="30" height="30" loading="lazy" decoding="async"><a href="/creative-advertising-agency-in-dubai/">Creative Advertising</a></li>
